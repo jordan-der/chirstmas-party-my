@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const PORT = 8791, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 execSync("rm -rf /tmp/sleep-state");
 let output = "";
-const server = spawn("npx", ["wrangler", "dev", "--port", String(PORT), "--local", "--persist-to", "/tmp/sleep-state", "--var", "LOG_WAKE:1"], { detached: true });
+const server = spawn("npx", ["wrangler", "dev", "--port", String(PORT), "--inspector-port", String(PORT + 1000), "--local", "--persist-to", "/tmp/sleep-state", "--var", "LOG_WAKE:1"], { detached: true });
 server.stdout.on("data", (d) => (output += d)); server.stderr.on("data", (d) => (output += d));
 const wakes = () => output.split("room awake").length - 1;
 function client(code) {

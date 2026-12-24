@@ -9276,7 +9276,7 @@
   "id": "name-that-carol",
   "name": "Name That Carol",
   "nameZh": "听歌猜曲",
-  "type": "new",
+  "type": "tune",
   "icon": "🎹",
   "tagline": "Buzz in before your KTV rival",
   "rules": [
@@ -9372,13 +9372,13 @@
   "id": "harga-guess",
   "name": "Guess the Christmas Harga",
   "nameZh": "圣诞猜价钱",
-  "type": "new",
+  "type": "known",
   "icon": "🏷️",
   "tagline": "How much ah, Santa?",
   "rules": [
-   "The host shows a real thing",
-   "Type what you think it cost in ringgit",
-   "Closest without going over wins"
+   "Take turns to show one thing you bought",
+   "The owner types the price in secret",
+   "Closest guess without going over wins"
   ],
   "minPlayers": 2,
   "tags": [
@@ -9390,15 +9390,16 @@
   ],
   "options": {
    "rounds": 4,
-   "seconds": 20,
-   "noOver": true
+   "seconds": 25,
+   "noOver": true,
+   "unit": "RM"
   },
   "content": [],
   "note": "Number type with noOver, but the host types the item and its real price on the host screen just before each round. Good items: a gift, a kopi receipt, a durian, last week's grocery bill.",
   "taglineZh": "圣诞老人，这个多少钱？",
   "rulesZh": [
-   "主持人拿出一样真的东西",
-   "猜多少令吉",
+   "轮流拿出一样自己买的东西",
+   "主人偷偷输入价钱",
    "最接近又没超过的赢"
   ],
   "minutes": 4,
@@ -9409,11 +9410,11 @@
   "id": "guess-the-jar",
   "name": "Guess the Jar",
   "nameZh": "猜糖果",
-  "type": "new",
+  "type": "known",
   "icon": "🍬",
   "tagline": "How many White Rabbit sweets are in there?",
   "rules": [
-   "Look at the jar in the room",
+   "The host fills a jar and counts first",
    "Type how many sweets you think it holds",
    "Closest guess wins"
   ],
@@ -9424,13 +9425,18 @@
   ],
   "options": {
    "rounds": 1,
-   "seconds": 60
+   "seconds": 60,
+   "by": "host",
+   "ask": "Show everyone the jar\n把罐子给大家看",
+   "secret": "How many are really inside?\n里面到底有几粒？",
+   "guess": "How many sweets are in the jar?\n罐子里有几粒糖？",
+   "unit": "粒"
   },
   "content": [],
   "note": "Number type where the host types the real answer. Guessing can stay open while people arrive. Needs: a jar of counted sweets.",
   "taglineZh": "里面有几粒大白兔？",
   "rulesZh": [
-   "看看现场的罐子",
+   "主持人先数好糖果放进罐子",
    "猜里面有几粒糖",
    "猜得最接近的赢"
   ],
@@ -9442,7 +9448,7 @@
   "id": "read-the-room",
   "name": "Santa Knows, Do You?",
   "nameZh": "圣诞老人都知道",
-  "type": "new",
+  "type": "headcount",
   "icon": "🙋",
   "tagline": "Secret answers, honest numbers",
   "rules": [
@@ -9506,7 +9512,7 @@
   "id": "stack-the-tiffin",
   "name": "Stack the Presents",
   "nameZh": "叠礼物",
-  "type": "new",
+  "type": "stack",
   "icon": "🎁",
   "tagline": "One box at a time, steady ah",
   "rules": [
@@ -9539,7 +9545,7 @@
   "id": "one-line-wonder",
   "name": "One-Line Wonder",
   "nameZh": "一笔画",
-  "type": "new",
+  "type": "draw",
   "icon": "✏️",
   "tagline": "You may not lift your finger",
   "rules": [
@@ -9554,7 +9560,8 @@
   ],
   "options": {
    "rounds": 4,
-   "seconds": 45
+   "seconds": 45,
+   "oneLine": true
   },
   "content": [
    "durian\n榴莲",
@@ -9583,7 +9590,7 @@
   "id": "doodle-contest",
   "name": "Doodle Contest",
   "nameZh": "画画大赛",
-  "type": "new",
+  "type": "doodle",
   "icon": "🏅",
   "tagline": "Everyone draws the same thing",
   "rules": [
@@ -9623,7 +9630,7 @@
   "id": "frankensnowman",
   "name": "Frankensnowman",
   "nameZh": "拼凑雪人",
-  "type": "new",
+  "type": "franken",
   "icon": "🧟",
   "tagline": "Head, body, legs, three artists",
   "rules": [
@@ -9657,7 +9664,7 @@
   "id": "shopping-list",
   "name": "Santa's Shopping List",
   "nameZh": "圣诞老人的购物清单",
-  "type": "new",
+  "type": "memory",
   "icon": "📝",
   "tagline": "He said it once, he will not say it again",
   "rules": [
@@ -9811,7 +9818,7 @@
   "id": "who-wrote-that",
   "name": "Letters to Santa",
   "nameZh": "写给圣诞老人的信",
-  "type": "new",
+  "type": "letters",
   "icon": "🖊️",
   "tagline": "Whose letter is this?",
   "rules": [
@@ -9863,7 +9870,7 @@
   "id": "two-truths-one-bluff",
   "name": "Two Truths, One Bluff",
   "nameZh": "两真一假",
-  "type": "new",
+  "type": "truths",
   "icon": "🎭",
   "tagline": "Confess to Santa, but lie once",
   "rules": [
@@ -9896,7 +9903,7 @@
   "id": "snowball-royale",
   "name": "Snowball Royale",
   "nameZh": "雪球大战",
-  "type": "new",
+  "type": "royale",
   "icon": "⚔️",
   "tagline": "The only snow you will get this year",
   "rules": [
@@ -9911,7 +9918,7 @@
    "seated"
   ],
   "options": {
-   "seconds": 120
+   "seconds": 12
   },
   "content": [],
   "note": "Everyone picks one action every 6 seconds: throw at a player, duck, or make a snowball. A throw uses one snowball. Out players become ghosts who can throw one last snowball. Last one standing wins.",
@@ -9929,20 +9936,22 @@
   "id": "secret-mission",
   "name": "Secret Santa Mission",
   "nameZh": "神秘圣诞任务",
-  "type": "new",
+  "type": "mission",
   "icon": "🤵",
   "tagline": "A secret job for the whole night",
   "rules": [
    "Your phone gives you a secret mission",
-   "Do it during the party, unnoticed",
-   "Get someone to confirm it and score"
+   "You have 3 minutes to do it unnoticed",
+   "The other person confirms, and you score"
   ],
   "minPlayers": 4,
   "tags": [
    "crazy",
    "seated"
   ],
-  "options": {},
+  "options": {
+   "seconds": 180
+  },
   "content": [
    {
     "q": "Get someone to say \"eaten already\"\n让别人说出“吃饱了”"
@@ -9979,10 +9988,10 @@
   "taglineZh": "整晚的秘密工作",
   "rulesZh": [
    "手机给你一个秘密任务",
-   "派对中偷偷完成",
+   "三分钟内偷偷完成",
    "请对方确认就得分"
   ],
-  "minutes": 2,
+  "minutes": 5,
   "ready": false,
   "cat": "bluff"
  },
@@ -9990,7 +9999,7 @@
   "id": "gift-snatch",
   "name": "The Great Gift Snatch",
   "nameZh": "抢礼物大战",
-  "type": "new",
+  "type": "snatch",
   "icon": "🦹",
   "tagline": "Open it, or steal theirs",
   "rules": [
@@ -10006,7 +10015,7 @@
    "gifts"
   ],
   "options": {
-   "seconds": 10
+   "seconds": 12
   },
   "content": [],
   "note": "White elephant with virtual gifts on the TV. Hidden values from -20 to 100. Each gift can be stolen twice. With more than 10 players, draw 10 at random and let the rest bet on who ends up best.",
@@ -10016,7 +10025,7 @@
    "可以抢已经打开的礼物",
    "最后才揭晓礼物的分数"
   ],
-  "minutes": 1,
+  "minutes": 4,
   "ready": false,
   "cat": "luck"
  },
@@ -10024,7 +10033,7 @@
   "id": "sleigh-steer",
   "name": "Santa Dodges KLCC",
   "nameZh": "圣诞老人飞越双峰塔",
-  "type": "new",
+  "type": "dodge",
   "icon": "🕹️",
   "tagline": "He has never flown over KL at night",
   "rules": [
@@ -14797,7 +14806,8 @@
    "gifts"
   ],
   "options": {
-   "pairs": 10
+   "pairs": 8,
+   "cols": 4
   },
   "content": [],
   "note": "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. 4 by 5 cards, ten pairs. Suggested faces: 🎅 🦌 ⛄ 🧧 🏮 🦁 🍜 🍢 🥟 🀄.",

@@ -152,7 +152,7 @@ export const DUEL_TYPES = {
     const up = [];
     const view = () => deck.map((f, i) => (owner[i] || up.includes(i) ? f : null));
     const head = { scene: "pairs", cols, rows, order };
-    for (let side = 0; owner.includes(null);) {
+    for (let side = 0; owner.includes(null) && Math.max(...score.values()) <= n / 2;) { // over once nobody can catch up
       const pid = order[side];
       up.length = 0;
       for (let k = 0; k < 2; k++) {

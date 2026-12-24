@@ -539,7 +539,9 @@ export class Room {
       challenges: Score.openDuels(this.s, now).map((d) => ({ ...d, left: d.status === "asked" ? d.at + Score.ASK_MS - now : null })),
     };
     for (const [ws, c] of this.sockets) {
-      if (c.role === "tv") this.send(ws, { ...base, tv: l?.tv, hidden: !!l?.hidden, judge: l?.judge, custom: this.s.custom });
+      // Drawings are large, so each laptop gets them once a step.
+      const seen = l?.tv?.art && c.art === l.step; if (c.role === "tv") c.art = l?.step;
+      if (c.role === "tv") this.send(ws, { ...base, tv: seen ? { ...l.tv, art: undefined } : l?.tv, hidden: !!l?.hidden, judge: l?.judge, custom: this.s.custom });
       else if (c.role === "phone") {
         const host = !!c.pid && c.pid === this.s.hostId;
         const inGame = this.run?.players.has(c.pid);

@@ -269,3 +269,4 @@ body { display: grid; place-items: center; }
 #panel button { font-family: var(--font-display); }
 .tv .note { display: block; color: var(--snow); border: 0; }
 .tv .tabs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .7rem .5rem; flex: 0 1 152rem; } .tv .tabs button { flex: none; gap: .6rem; font-size: 1.9rem; line-height: 1.12; padding: .3rem 1rem .3rem .7rem; overflow: visible; } .tv .tabs .ic { font-size: 2.8rem; }
+.tv .top .love { flex: none; white-space: nowrap; } .tv .love > * { flex: none; white-space: nowrap; } .tv .top h1.inl { flex: 0 1 auto; }

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const PORT = 8790, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let server;
 async function start() {
-  server = spawn("npx", ["wrangler", "dev", "--port", String(PORT), "--local", "--persist-to", "/tmp/break-state"], { detached: true, stdio: "ignore" });
+  server = spawn("npx", ["wrangler", "dev", "--port", String(PORT), "--inspector-port", String(PORT + 1000), "--local", "--persist-to", "/tmp/break-state"], { detached: true, stdio: "ignore" });
   for (let i = 0; i < 60; i++) { try { if ((await fetch(`http://localhost:${PORT}/tv`)).ok) return; } catch {} await sleep(500); }
   throw new Error("server did not start");
 }
@@ -26,7 +26,7 @@ try {
   for (let i = 0; i < 20; i++) { const p = await client(code); p.send({ t: "hello", secret: secret(i) }); p.send({ t: "join", name: `Guest ${i}`, secret: secret(i) }); phones.push(p); }
   await sleep(600);
   for (const p of tv.s.players) for (let k = 0; k < Number(p.name.split(" ")[1]) % 7; k++) tv.send({ t: "host", cmd: "medal", pid: p.id, place: 1 + (k % 3), by: 1 });
-  await sleep(600);
+  await sleep(2500);
   const before = tv.s.players.map((p) => [p.name, p.char, p.first, p.second, p.third]), hostId = tv.s.hostId;
   for (const p of phones) p.ws.terminate(); tv.ws.terminate(); await sleep(500);
   await stop(); await start();

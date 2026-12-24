@@ -63,7 +63,10 @@
  },
  "duel-matching-presents": {
   "type": "pairs",
-  "options": {}
+  "options": {
+   "pairs": 8,
+   "cols": 4
+  }
  },
  "duel-liars-dice": {
   "type": "dice",
@@ -75,6 +78,116 @@
  },
  "duel-snowball-pingpong": {
   "type": "pong",
+  "options": {}
+ },
+ "name-that-carol": {
+  "type": "tune",
+  "options": {}
+ },
+ "harga-guess": {
+  "type": "known",
+  "options": {
+   "unit": "RM",
+   "seconds": 25
+  },
+  "rules": [
+   "Take turns to show one thing you bought",
+   "The owner types the price in secret",
+   "Closest guess without going over wins"
+  ],
+  "rulesZh": [
+   "轮流拿出一样自己买的东西",
+   "主人偷偷输入价钱",
+   "最接近又没超过的赢"
+  ]
+ },
+ "guess-the-jar": {
+  "type": "known",
+  "options": {
+   "by": "host",
+   "rounds": 1,
+   "ask": "Show everyone the jar\n把罐子给大家看",
+   "secret": "How many are really inside?\n里面到底有几粒？",
+   "guess": "How many sweets are in the jar?\n罐子里有几粒糖？",
+   "unit": "粒"
+  },
+  "rules": [
+   "The host fills a jar and counts first",
+   "Type how many sweets you think it holds",
+   "Closest guess wins"
+  ],
+  "rulesZh": [
+   "主持人先数好糖果放进罐子",
+   "猜里面有几粒糖",
+   "猜得最接近的赢"
+  ]
+ },
+ "read-the-room": {
+  "type": "headcount",
+  "options": {}
+ },
+ "stack-the-tiffin": {
+  "type": "stack",
+  "options": {}
+ },
+ "one-line-wonder": {
+  "type": "draw",
+  "options": {
+   "oneLine": true
+  }
+ },
+ "doodle-contest": {
+  "type": "doodle",
+  "options": {}
+ },
+ "frankensnowman": {
+  "type": "franken",
+  "options": {}
+ },
+ "shopping-list": {
+  "type": "memory",
+  "options": {}
+ },
+ "who-wrote-that": {
+  "type": "letters",
+  "options": {}
+ },
+ "two-truths-one-bluff": {
+  "type": "truths",
+  "options": {}
+ },
+ "snowball-royale": {
+  "type": "royale",
+  "options": {
+   "seconds": 12
+  }
+ },
+ "secret-mission": {
+  "type": "mission",
+  "options": {
+   "seconds": 180
+  },
+  "rules": [
+   "Your phone gives you a secret mission",
+   "You have 3 minutes to do it unnoticed",
+   "The other person confirms, and you score"
+  ],
+  "rulesZh": [
+   "手机给你一个秘密任务",
+   "三分钟内偷偷完成",
+   "请对方确认就得分"
+  ],
+  "minutes": 5
+ },
+ "gift-snatch": {
+  "type": "snatch",
+  "options": {
+   "seconds": 12
+  },
+  "minutes": 4
+ },
+ "sleigh-steer": {
+  "type": "dodge",
   "options": {}
  }
 }

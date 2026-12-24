@@ -11,7 +11,7 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join("data", f), "utf8"));
 // One-on-one games may be marked either way; the engine reads `duel`.
 // Games written before their type existed get it here, until games.json says so itself.
 const late = read("overrides.json");
-const marked = read("games.json").map((g) => (g.type === "new" && late[g.id] ? { ...g, type: late[g.id].type, options: { ...g.options, ...late[g.id].options } } : g))
+const marked = read("games.json").map((g) => (g.type === "new" && late[g.id] ? { ...g, ...late[g.id], options: { ...g.options, ...late[g.id].options } } : g))
   .map((g) => (g.mode === "duel" ? { ...g, duel: true } : g));
 fs.writeFileSync("data/games.json", JSON.stringify(marked, null, 1));
 const games = marked, characters = read("characters.json");

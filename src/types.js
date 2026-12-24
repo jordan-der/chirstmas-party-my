@@ -1,4 +1,5 @@
 import { DUEL_TYPES } from "./duels.js";
+import { EXTRA_TYPES } from "./extra.js";
 import { clean, matches, shuffle } from "./util.js";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -13,6 +14,7 @@ const lines = (g, got, f) => [...got].map(([pid, a]) => ({ pid, ...f(a, pid) }))
 
 export const TYPES = {
   ...DUEL_TYPES,
+  ...EXTRA_TYPES,
 
   async choice(g) {
     const seconds = g.opt("seconds", 15);
@@ -106,10 +108,10 @@ export const TYPES = {
       await g.show({ ...head, stage: "ready" }, 4, (pid) => (pid === artist ? { ui: "secret", label: "准备画 Get ready to draw", text: word } : { ui: "look" }));
       await g.stream({
         tv: { ...head, stage: "draw", strokes, right: [], letters: word.replace(/\S/g, "_") }, seconds, noPause: false,
-        phone: (pid, inGame) => (!inGame ? { ui: "look" } : pid === artist ? { ui: "draw", word, strokes } : right.has(pid) ? { ui: "sent" } : { ui: "text", q: "画的是什么？ What is it?", max: 40, retry: true }),
+        phone: (pid, inGame) => (!inGame ? { ui: "look" } : pid === artist ? { ui: "draw", word, strokes, one: g.opt("oneLine", false) } : right.has(pid) ? { ui: "sent" } : { ui: "text", q: "画的是什么？ What is it?", max: 40, retry: true }),
         onAct: (pid, v, live) => {
           if (pid === artist) {
-            if (v?.clear) { strokes.length = 0; g.tv({ t: "clear" }); }
+            if (v?.clear && !g.opt("oneLine", false)) { strokes.length = 0; g.tv({ t: "clear" }); }
             else if (Array.isArray(v?.line) && v.line.length <= 200 && v.line.every(Number.isFinite) && strokes.length < 3000) {
               const stroke = { line: v.line, c: Math.trunc(v.c) || 0, w: v.w === 2 ? 2 : 1 };
               strokes.push(stroke); g.tv({ t: "stroke", stroke });

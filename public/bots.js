@@ -18,6 +18,8 @@ export function moves(u, state, clue) {
       return [[l && (l.n > 5 || !u.canBid || next.n > u.max || !higher(next, l) || !rnd(5)) ? "call" : next, 900 + rnd(1200)]];
     }
     case "draw": { const x = 200 + rnd(400), y = 200 + rnd(400), c = 1 + rnd(5); return Array.from({ length: 24 }, (_, k) => [{ line: [0, 1].flatMap((d) => [Math.round(x + 170 * Math.cos((k + d) / 4)), Math.round(y + 170 * Math.sin((k + d) / 3))]), c, w: 1 }, 300 + k * 120]); }
+    case "stack": return Array.from({ length: 4 + rnd(14) }, (_, k) => [k + 1, 1800 * (k + 1)]);
+    case "dodge": { const end = 6 + rnd(40); return [...Array.from({ length: end }, (_, k) => [1, 1000 * k]), ["out", 1000 * end]]; }
     default: return [];
   }
 }

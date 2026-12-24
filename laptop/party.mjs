@@ -13151,7 +13151,7 @@ var init_games = __esm({
         id: "name-that-carol",
         name: "Name That Carol",
         nameZh: "\u542C\u6B4C\u731C\u66F2",
-        type: "new",
+        type: "tune",
         icon: "\u{1F3B9}",
         tagline: "Buzz in before your KTV rival",
         rules: [
@@ -13247,13 +13247,13 @@ var init_games = __esm({
         id: "harga-guess",
         name: "Guess the Christmas Harga",
         nameZh: "\u5723\u8BDE\u731C\u4EF7\u94B1",
-        type: "new",
+        type: "known",
         icon: "\u{1F3F7}\uFE0F",
         tagline: "How much ah, Santa?",
         rules: [
-          "The host shows a real thing",
-          "Type what you think it cost in ringgit",
-          "Closest without going over wins"
+          "Take turns to show one thing you bought",
+          "The owner types the price in secret",
+          "Closest guess without going over wins"
         ],
         minPlayers: 2,
         tags: [
@@ -13265,15 +13265,16 @@ var init_games = __esm({
         ],
         options: {
           rounds: 4,
-          seconds: 20,
-          noOver: true
+          seconds: 25,
+          noOver: true,
+          unit: "RM"
         },
         content: [],
         note: "Number type with noOver, but the host types the item and its real price on the host screen just before each round. Good items: a gift, a kopi receipt, a durian, last week's grocery bill.",
         taglineZh: "\u5723\u8BDE\u8001\u4EBA\uFF0C\u8FD9\u4E2A\u591A\u5C11\u94B1\uFF1F",
         rulesZh: [
-          "\u4E3B\u6301\u4EBA\u62FF\u51FA\u4E00\u6837\u771F\u7684\u4E1C\u897F",
-          "\u731C\u591A\u5C11\u4EE4\u5409",
+          "\u8F6E\u6D41\u62FF\u51FA\u4E00\u6837\u81EA\u5DF1\u4E70\u7684\u4E1C\u897F",
+          "\u4E3B\u4EBA\u5077\u5077\u8F93\u5165\u4EF7\u94B1",
           "\u6700\u63A5\u8FD1\u53C8\u6CA1\u8D85\u8FC7\u7684\u8D62"
         ],
         minutes: 4,
@@ -13284,11 +13285,11 @@ var init_games = __esm({
         id: "guess-the-jar",
         name: "Guess the Jar",
         nameZh: "\u731C\u7CD6\u679C",
-        type: "new",
+        type: "known",
         icon: "\u{1F36C}",
         tagline: "How many White Rabbit sweets are in there?",
         rules: [
-          "Look at the jar in the room",
+          "The host fills a jar and counts first",
           "Type how many sweets you think it holds",
           "Closest guess wins"
         ],
@@ -13299,13 +13300,18 @@ var init_games = __esm({
         ],
         options: {
           rounds: 1,
-          seconds: 60
+          seconds: 60,
+          by: "host",
+          ask: "Show everyone the jar\n\u628A\u7F50\u5B50\u7ED9\u5927\u5BB6\u770B",
+          secret: "How many are really inside?\n\u91CC\u9762\u5230\u5E95\u6709\u51E0\u7C92\uFF1F",
+          guess: "How many sweets are in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u7C92\u7CD6\uFF1F",
+          unit: "\u7C92"
         },
         content: [],
         note: "Number type where the host types the real answer. Guessing can stay open while people arrive. Needs: a jar of counted sweets.",
         taglineZh: "\u91CC\u9762\u6709\u51E0\u7C92\u5927\u767D\u5154\uFF1F",
         rulesZh: [
-          "\u770B\u770B\u73B0\u573A\u7684\u7F50\u5B50",
+          "\u4E3B\u6301\u4EBA\u5148\u6570\u597D\u7CD6\u679C\u653E\u8FDB\u7F50\u5B50",
           "\u731C\u91CC\u9762\u6709\u51E0\u7C92\u7CD6",
           "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
         ],
@@ -13317,7 +13323,7 @@ var init_games = __esm({
         id: "read-the-room",
         name: "Santa Knows, Do You?",
         nameZh: "\u5723\u8BDE\u8001\u4EBA\u90FD\u77E5\u9053",
-        type: "new",
+        type: "headcount",
         icon: "\u{1F64B}",
         tagline: "Secret answers, honest numbers",
         rules: [
@@ -13381,7 +13387,7 @@ var init_games = __esm({
         id: "stack-the-tiffin",
         name: "Stack the Presents",
         nameZh: "\u53E0\u793C\u7269",
-        type: "new",
+        type: "stack",
         icon: "\u{1F381}",
         tagline: "One box at a time, steady ah",
         rules: [
@@ -13414,7 +13420,7 @@ var init_games = __esm({
         id: "one-line-wonder",
         name: "One-Line Wonder",
         nameZh: "\u4E00\u7B14\u753B",
-        type: "new",
+        type: "draw",
         icon: "\u270F\uFE0F",
         tagline: "You may not lift your finger",
         rules: [
@@ -13429,7 +13435,8 @@ var init_games = __esm({
         ],
         options: {
           rounds: 4,
-          seconds: 45
+          seconds: 45,
+          oneLine: true
         },
         content: [
           "durian\n\u69B4\u83B2",
@@ -13458,7 +13465,7 @@ var init_games = __esm({
         id: "doodle-contest",
         name: "Doodle Contest",
         nameZh: "\u753B\u753B\u5927\u8D5B",
-        type: "new",
+        type: "doodle",
         icon: "\u{1F3C5}",
         tagline: "Everyone draws the same thing",
         rules: [
@@ -13498,7 +13505,7 @@ var init_games = __esm({
         id: "frankensnowman",
         name: "Frankensnowman",
         nameZh: "\u62FC\u51D1\u96EA\u4EBA",
-        type: "new",
+        type: "franken",
         icon: "\u{1F9DF}",
         tagline: "Head, body, legs, three artists",
         rules: [
@@ -13532,7 +13539,7 @@ var init_games = __esm({
         id: "shopping-list",
         name: "Santa's Shopping List",
         nameZh: "\u5723\u8BDE\u8001\u4EBA\u7684\u8D2D\u7269\u6E05\u5355",
-        type: "new",
+        type: "memory",
         icon: "\u{1F4DD}",
         tagline: "He said it once, he will not say it again",
         rules: [
@@ -13686,7 +13693,7 @@ var init_games = __esm({
         id: "who-wrote-that",
         name: "Letters to Santa",
         nameZh: "\u5199\u7ED9\u5723\u8BDE\u8001\u4EBA\u7684\u4FE1",
-        type: "new",
+        type: "letters",
         icon: "\u{1F58A}\uFE0F",
         tagline: "Whose letter is this?",
         rules: [
@@ -13738,7 +13745,7 @@ var init_games = __esm({
         id: "two-truths-one-bluff",
         name: "Two Truths, One Bluff",
         nameZh: "\u4E24\u771F\u4E00\u5047",
-        type: "new",
+        type: "truths",
         icon: "\u{1F3AD}",
         tagline: "Confess to Santa, but lie once",
         rules: [
@@ -13771,7 +13778,7 @@ var init_games = __esm({
         id: "snowball-royale",
         name: "Snowball Royale",
         nameZh: "\u96EA\u7403\u5927\u6218",
-        type: "new",
+        type: "royale",
         icon: "\u2694\uFE0F",
         tagline: "The only snow you will get this year",
         rules: [
@@ -13786,7 +13793,7 @@ var init_games = __esm({
           "seated"
         ],
         options: {
-          seconds: 120
+          seconds: 12
         },
         content: [],
         note: "Everyone picks one action every 6 seconds: throw at a player, duck, or make a snowball. A throw uses one snowball. Out players become ghosts who can throw one last snowball. Last one standing wins.",
@@ -13804,20 +13811,22 @@ var init_games = __esm({
         id: "secret-mission",
         name: "Secret Santa Mission",
         nameZh: "\u795E\u79D8\u5723\u8BDE\u4EFB\u52A1",
-        type: "new",
+        type: "mission",
         icon: "\u{1F935}",
         tagline: "A secret job for the whole night",
         rules: [
           "Your phone gives you a secret mission",
-          "Do it during the party, unnoticed",
-          "Get someone to confirm it and score"
+          "You have 3 minutes to do it unnoticed",
+          "The other person confirms, and you score"
         ],
         minPlayers: 4,
         tags: [
           "crazy",
           "seated"
         ],
-        options: {},
+        options: {
+          seconds: 180
+        },
         content: [
           {
             q: 'Get someone to say "eaten already"\n\u8BA9\u522B\u4EBA\u8BF4\u51FA\u201C\u5403\u9971\u4E86\u201D'
@@ -13854,10 +13863,10 @@ var init_games = __esm({
         taglineZh: "\u6574\u665A\u7684\u79D8\u5BC6\u5DE5\u4F5C",
         rulesZh: [
           "\u624B\u673A\u7ED9\u4F60\u4E00\u4E2A\u79D8\u5BC6\u4EFB\u52A1",
-          "\u6D3E\u5BF9\u4E2D\u5077\u5077\u5B8C\u6210",
+          "\u4E09\u5206\u949F\u5185\u5077\u5077\u5B8C\u6210",
           "\u8BF7\u5BF9\u65B9\u786E\u8BA4\u5C31\u5F97\u5206"
         ],
-        minutes: 2,
+        minutes: 5,
         ready: false,
         cat: "bluff"
       },
@@ -13865,7 +13874,7 @@ var init_games = __esm({
         id: "gift-snatch",
         name: "The Great Gift Snatch",
         nameZh: "\u62A2\u793C\u7269\u5927\u6218",
-        type: "new",
+        type: "snatch",
         icon: "\u{1F9B9}",
         tagline: "Open it, or steal theirs",
         rules: [
@@ -13881,7 +13890,7 @@ var init_games = __esm({
           "gifts"
         ],
         options: {
-          seconds: 10
+          seconds: 12
         },
         content: [],
         note: "White elephant with virtual gifts on the TV. Hidden values from -20 to 100. Each gift can be stolen twice. With more than 10 players, draw 10 at random and let the rest bet on who ends up best.",
@@ -13891,7 +13900,7 @@ var init_games = __esm({
           "\u53EF\u4EE5\u62A2\u5DF2\u7ECF\u6253\u5F00\u7684\u793C\u7269",
           "\u6700\u540E\u624D\u63ED\u6653\u793C\u7269\u7684\u5206\u6570"
         ],
-        minutes: 1,
+        minutes: 4,
         ready: false,
         cat: "luck"
       },
@@ -13899,7 +13908,7 @@ var init_games = __esm({
         id: "sleigh-steer",
         name: "Santa Dodges KLCC",
         nameZh: "\u5723\u8BDE\u8001\u4EBA\u98DE\u8D8A\u53CC\u5CF0\u5854",
-        type: "new",
+        type: "dodge",
         icon: "\u{1F579}\uFE0F",
         tagline: "He has never flown over KL at night",
         rules: [
@@ -18672,7 +18681,8 @@ var init_games = __esm({
           "gifts"
         ],
         options: {
-          pairs: 10
+          pairs: 8,
+          cols: 4
         },
         content: [],
         note: "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. 4 by 5 cards, ten pairs. Suggested faces: \u{1F385} \u{1F98C} \u26C4 \u{1F9E7} \u{1F3EE} \u{1F981} \u{1F35C} \u{1F362} \u{1F95F} \u{1F004}.",
@@ -25926,7 +25936,7 @@ Open another? \u518D\u5F00\u4E00\u4E2A\uFF1F`, options: ["\u{1F9E7} Open\n\u5F00
       },
       /** options: cols, rows, line, keep (only the last few pieces stay), drop (pieces fall), marks */
       async board(g) {
-        const cols = g.opt("cols", 3), rows = g.opt("rows", 3), line = g.opt("line", 3), keep = g.opt("keep", 0), drop = g.opt("drop", false), marks = g.opt("marks", ["\u{1F385}", "\u{1F98C}"]);
+        const cols = g.opt("cols", 3), rows = g.opt("rows", 3), line2 = g.opt("line", 3), keep = g.opt("keep", 0), drop = g.opt("drop", false), marks = g.opt("marks", ["\u{1F385}", "\u{1F98C}"]);
         const cells = Array(cols * rows).fill(0), order2 = shuffle(pair(g)), mine = [[], []];
         const land = (i) => {
           if (!drop) return cells[i] ? -1 : i;
@@ -25954,7 +25964,7 @@ Open another? \u518D\u5F00\u4E00\u4E2A\uFF1F`, options: ["\u{1F9E7} Open\n\u5F00
           cells[last2] = side + 1;
           mine[side].push(last2);
           if (keep && mine[side].length > keep) cells[mine[side].shift()] = 0;
-          const win = lineOf(cells, cols, rows, line);
+          const win = lineOf(cells, cols, rows, line2);
           if (win) {
             g.add(pid, 1);
             return void await g.show({ ...head, cells: [...cells], stage: "over", win, last: last2, won: pid, note: `${g.name(pid)} \u8D62\u4E86 wins!` }, 5, (p) => ({ ui: "verdict", good: p === pid, text: `${g.name(pid)} \u8D62\u4E86 wins!` }));
@@ -25968,7 +25978,7 @@ Open another? \u518D\u5F00\u4E00\u4E2A\uFF1F`, options: ["\u{1F9E7} Open\n\u5F00
         const up = [];
         const view = () => deck.map((f, i) => owner[i] || up.includes(i) ? f : null);
         const head = { scene: "pairs", cols, rows, order: order2 };
-        for (let side = 0; owner.includes(null); ) {
+        for (let side = 0; owner.includes(null) && Math.max(...score.values()) <= n / 2; ) {
           const pid = order2[side];
           up.length = 0;
           for (let k = 0; k < 2; k++) {
@@ -26110,11 +26120,362 @@ Open another? \u518D\u5F00\u4E00\u4E2A\uFF1F`, options: ["\u{1F9E7} Open\n\u5F00
   }
 });
 
+// src/extra.js
+async function closest(g, head, { q, unit = "", answer, noOver = false, seconds, who }) {
+  const tv = { ...head, scene: "number", q, unit, noOver };
+  const got = await g.ask({ tv, who, seconds, phone: () => ({ ui: "number", q, unit, noOver }), check: amount });
+  const order2 = [...got].map(([pid, a]) => ({ pid, v: a.v, off: Math.abs(a.v - answer), bust: noOver && a.v > answer })).sort((a, b) => a.bust - b.bust || a.off - b.off);
+  const good = order2.filter((o) => !o.bust);
+  for (const o of good) g.add(o.pid, Math.round(1e3 * (1 - good.findIndex((x) => x.off === o.off) / good.length)));
+  await g.show({ ...tv, answer, picks: order2.map((o) => ({ pid: o.pid, text: String(o.v), bust: o.bust })) }, 8, (pid) => ({ ui: "verdict", good: good[0]?.off === order2.find((o) => o.pid === pid)?.off && !!good.length, text: `${answer} ${line(unit)}` }));
+}
+async function drawAll(g, tv, seconds, task, oneLine = false) {
+  const art = new Map(g.phones.map((pid) => [pid, []]));
+  await g.stream({
+    tv: { ...tv, scene: "say" },
+    seconds,
+    noPause: false,
+    phone: (pid, inGame) => inGame && art.has(pid) ? { ui: "draw", ...task(pid), one: oneLine, strokes: art.get(pid) } : { ui: "look" },
+    onAct: (pid, v) => {
+      const mine = art.get(pid);
+      if (!mine) return;
+      if (v?.clear) mine.length = 0;
+      else if (Array.isArray(v?.line) && v.line.length <= 200 && v.line.every(Number.isFinite) && mine.length < 900) {
+        const last2 = mine.at(-1), c = Math.trunc(v.c) || 0, w = v.w === 2 ? 2 : 1, pts = v.line.map((n) => Math.round(Math.min(1e3, Math.max(0, n))));
+        if (last2 && last2.c === c && last2.w === w && last2.line.length < 400 && last2.line.at(-2) === pts[0] && last2.line.at(-1) === pts[1]) last2.line.push(...pts.slice(2));
+        else mine.push({ line: pts, c, w });
+      }
+    }
+  });
+  return art;
+}
+async function gallery(g, head, art, authors, q) {
+  const options = art.map((_, k) => "ABCDEFGH"[k]), tv = { ...head, scene: "gallery", q, art, options };
+  const own = (pid) => authors.flatMap((a, k) => a.includes(pid) ? [k] : []);
+  const got = await g.ask({ tv, seconds: 20, phone: (pid) => ({ ui: "buttons", q, options, off: own(pid) }), check: (v, pid) => {
+    const k = oneOf(art.length)(v);
+    return own(pid).includes(k) ? void 0 : k;
+  } });
+  const counts = art.map((_, k) => [...got.values()].filter((a) => a.v === k).length), best = Math.max(...counts), winners = counts.flatMap((c, k) => c && c === best ? [k] : []);
+  authors.forEach((a, k) => a.forEach((pid) => g.add(pid, Math.round(1e3 * counts[k] / Math.max(1, got.size)))));
+  await g.show({ ...tv, counts, authors, winners }, 7);
+}
+var oneOf, speed, amount, line, CAROLS, GIFTS, EXTRA_TYPES;
+var init_extra = __esm({
+  "src/extra.js"() {
+    init_util();
+    oneOf = (n) => (v) => Number.isInteger(v) && v >= 0 && v < n ? v : void 0;
+    speed = (ms, seconds) => Math.round(500 + 500 * Math.max(0, 1 - ms / (seconds * 1e3)));
+    amount = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v < 1e9 ? v : void 0;
+    line = (t) => String(t).split("\n").join(" ");
+    CAROLS = {
+      "jingle bells": ["\u94C3\u513F\u54CD\u53EE\u5F53", "\u53EE\u53EE\u5F53", "\u5723\u8BDE\u94C3\u58F0"],
+      "joy to the world": ["\u666E\u4E16\u6B22\u817E", "\u666E\u5929\u540C\u5E86"],
+      "silent night": ["\u5E73\u5B89\u591C"],
+      "we wish you a merry christmas": ["\u5723\u8BDE\u5FEB\u4E50\u6B4C", "\u795D\u4F60\u5723\u8BDE\u5FEB\u4E50", "\u6211\u4EEC\u795D\u4F60\u5723\u8BDE\u5FEB\u4E50", "\u5723\u8BDE\u5FEB\u4E50"],
+      "deck the halls": ["\u88C5\u9970\u5927\u5385", "\u95EA\u4EAE\u7684\u5723\u8BDE\u8282"],
+      "o christmas tree": ["\u5723\u8BDE\u6811"],
+      "o come all ye faithful": ["\u9F50\u6765\u5D07\u62DC"],
+      "hark the herald angels sing": ["\u542C\u554A\u5929\u4F7F\u9AD8\u58F0\u5531", "\u5929\u4F7F\u6B4C\u5531"],
+      "good king wenceslas": ["\u597D\u56FD\u738B\u6E29\u745F\u62C9"],
+      "the first noel": ["\u5723\u8BDE\u4F73\u97F3", "\u7B2C\u4E00\u4E2A\u5723\u8BDE"],
+      "away in a manger": ["\u9A6C\u69FD\u5723\u5A74"]
+    };
+    GIFTS = [
+      ["\u{1FA74} Slippers \u62D6\u978B", 3],
+      ["\u{1F96D} A box of mangoes \u4E00\u7BB1\u8292\u679C", 7],
+      ["\u{1F9E6} One sock \u4E00\u53EA\u889C\u5B50", 1],
+      ["\u{1F48D} Gold ring \u91D1\u6212\u6307", 12],
+      ["\u{1F35C} Instant noodles \u6CE1\u9762", 4],
+      ["\u{1F4F1} New phone \u65B0\u624B\u673A", 15],
+      ["\u{1F9E7} Mystery ang pow \u795E\u79D8\u7EA2\u5305", 14],
+      ["\u{1FAA8} A rock \u77F3\u5934", 0],
+      ["\u{1F357} Whole roast chicken \u6574\u53EA\u70E7\u9E21", 8],
+      ["\u{1F9F4} Hotel shampoo \u9152\u5E97\u6D17\u53D1\u6C34", 2],
+      ["\u{1F96E} Last year's mooncake \u53BB\u5E74\u7684\u6708\u997C", 1],
+      ["\u{1F3A4} Home KTV set \u5BB6\u5EADKTV", 11],
+      ["\u2708\uFE0F Trip to Penang \u69DF\u57CE\u65C5\u884C", 13],
+      ["\u{1F9FB} Toilet paper \u5395\u7EB8", 5],
+      ["\u2615 Kopi for a year \u4E00\u5E74\u5496\u5561", 10],
+      ["\u{1F41F} Salted fish \u54B8\u9C7C", 3],
+      ["\u{1F9F8} Giant teddy \u5927\u718A", 6],
+      ["\u{1F965} Coconut \u6930\u5B50", 2],
+      ["\u{1F34D} Pineapple tarts \u9EC4\u68A8\u997C", 9],
+      ["\u{1F50B} Old battery \u65E7\u7535\u6C60", 0],
+      ["\u{1F6F5} A scooter \u5C0F\u6469\u6258", 16],
+      ["\u{1F9C2} Salt \u76D0", 1],
+      ["\u{1F3A7} Headphones \u8033\u673A", 9],
+      ["\u{1F990} Prawn crackers \u867E\u997C", 5],
+      ["\u{1F9F9} Broom \u626B\u628A", 2],
+      ["\u{1F4A1} Fairy lights \u5F69\u706F", 4],
+      ["\u{1F37E} Fancy juice \u9AD8\u7EA7\u679C\u6C41", 7],
+      ["\u{1F39F}\uFE0F Durian buffet \u69B4\u83B2\u81EA\u52A9\u9910", 12],
+      ["\u{1FA72} Red underwear \u7EA2\u5185\u88E4", 6],
+      ["\u{1F414} A live chicken \u6D3B\u9E21", 8]
+    ];
+    EXTRA_TYPES = {
+      /** content: { tune: "E4:1 E4:1 ...", answers }. The TV plays the tune over and over. */
+      async tune(g) {
+        const seconds = g.opt("seconds", 30), items = g.content(g.opt("rounds", 4)), q = "\u{1F3B5} Which song is this?\n\u8FD9\u662F\u4EC0\u4E48\u6B4C\uFF1F";
+        for (const [i, item] of items.entries()) {
+          const zh = CAROLS[item.answers[0].toLowerCase()] ?? [], answers = [...item.answers, ...zh], head = { scene: "guess", q, hints: [], round: i + 1, rounds: items.length };
+          const got = await g.ask({ tv: { ...head, tune: item.tune }, seconds, phone: () => ({ ui: "text", q, max: 40, retry: true }), check: (v) => matches(v, answers) ? clean(v, 40) : void 0 });
+          for (const [pid, a] of got) g.add(pid, speed(a.ms, seconds));
+          const answer = [item.answers[0].replace(/\b[a-z]/g, (c) => c.toUpperCase()), zh[0]].filter(Boolean).join("\n");
+          await g.show({ ...head, answer, picks: [...got].map(([pid, a]) => ({ pid, text: (a.ms / 1e3).toFixed(1) + "s" })) }, 6, (pid) => ({ ui: "verdict", good: got.has(pid), text: answer }));
+        }
+      },
+      /** Somebody in the room knows the number and types it in secret. options: by ("host" or each player in turn), unit, noOver, ask, guess. */
+      async known(g) {
+        const rounds = g.opt("rounds", 4), unit = g.opt("unit", ""), hostId = g.room.s.hostId, line_ = shuffle([...g.phones]);
+        for (let i = 0; i < rounds; i++) {
+          const pid = g.opt("by") === "host" && hostId && g.room.online(hostId) ? hostId : line_[i % line_.length];
+          const head = { round: i + 1, rounds }, title = g.opt("ask", "Show everyone one thing you bought\n\u62FF\u51FA\u4E00\u6837\u4F60\u4E70\u7684\u4E1C\u897F\u7ED9\u5927\u5BB6\u770B");
+          const got = await g.ask({
+            tv: { ...head, scene: "say", pids: [pid], title, text: `${g.name(pid)} types the answer in secret
+${g.name(pid)} \u5077\u5077\u8F93\u5165\u7B54\u6848` },
+            who: [pid],
+            crowd: true,
+            seconds: 90,
+            phone: () => ({ ui: "number", q: g.opt("secret", "What did it cost? Keep it secret\n\u591A\u5C11\u94B1\uFF1F\u522B\u8BA9\u4EBA\u770B\u5230"), unit }),
+            check: (v) => amount(v) ? v : void 0
+          });
+          if (!got.has(pid)) continue;
+          await closest(g, head, { q: g.opt("guess", "What did it cost?\n\u731C\u731C\u591A\u5C11\u94B1\uFF1F"), unit, answer: got.get(pid).v, noOver: g.opt("noOver", false), seconds: g.opt("seconds", 25), who: g.phones.filter((p) => p !== pid) });
+        }
+      },
+      /** content: { q }, a yes or no question. Then everyone guesses how many said yes. */
+      async headcount(g) {
+        const items = g.content(g.opt("rounds", 5)), options = ["Yes\n\u6709", "No\n\u6CA1\u6709"];
+        for (const [i, item] of items.entries()) {
+          const head = { round: i + 1, rounds: items.length };
+          const said = await g.ask({ tv: { ...head, scene: "say", title: item.q, text: "Answer honestly. Nobody will see it.\n\u8001\u5B9E\u56DE\u7B54\uFF0C\u6CA1\u6709\u4EBA\u4F1A\u770B\u5230\u3002" }, seconds: g.opt("seconds", 20), phone: () => ({ ui: "buttons", q: item.q, options }), check: oneOf(2) });
+          if (!said.size) continue;
+          const yes = [...said.values()].filter((a) => a.v === 0).length;
+          await closest(g, head, { q: `${item.q}
+${said.size} answered. How many said yes? ${said.size} \u4E2A\u4EBA\u56DE\u7B54\uFF0C\u51E0\u4E2A\u8BF4\u201C\u6709\u201D\uFF1F`, unit: "\u4EBA", answer: yes, seconds: 20 });
+        }
+      },
+      /** The stacking happens on each phone; phones report their height. */
+      async stack(g) {
+        const seconds = g.opt("seconds", 45), best = new Map(g.phones.map((pid) => [pid, 0])), at = /* @__PURE__ */ new Map(), head = { scene: "race", runner: "\u{1F381}", goal: 20, gesture: "stack" };
+        await g.show({ ...head, stage: "ready", progress: {} }, 4, () => ({ ui: "ready", text: "Tap to drop each present\n\u70B9\u4E00\u4E0B\uFF0C\u653E\u4E0B\u793C\u7269" }));
+        await g.stream({
+          tv: { ...head, stage: "go", progress: {} },
+          seconds,
+          phone: (pid, inGame) => inGame ? { ui: "stack" } : { ui: "look" },
+          onAct: (pid, v) => {
+            if (!best.has(pid) || Date.now() - (at.get(pid) ?? 0) < 150) return;
+            at.set(pid, Date.now());
+            if (v === best.get(pid) + 1) best.set(pid, v);
+          },
+          tick: (live) => {
+            live.tv.progress = Object.fromEntries(best);
+            g.tv({ t: "progress", progress: live.tv.progress });
+          }
+        });
+        for (const [pid, n] of best) g.add(pid, n);
+        g.unit = "presents";
+        await g.show({ ...head, stage: "done", progress: Object.fromEntries(best) }, 5);
+      },
+      /** Flying happens on each phone. A phone says it is still flying once a second, and "out" when it crashes. */
+      async dodge(g) {
+        const seconds = g.opt("seconds", 90), secs = new Map(g.phones.map((pid) => [pid, 0])), alive = new Set(g.phones), head = { scene: "race", runner: "\u{1F6F7}", goal: seconds, gesture: "steer" };
+        await g.show({ ...head, stage: "ready", progress: {} }, 4, () => ({ ui: "ready", text: "Hold left or right to steer\n\u6309\u4F4F\u5DE6\u6216\u53F3\u6765\u63A7\u5236\u96EA\u6A47" }));
+        const t0 = Date.now(), beat = new Map([...alive].map((pid) => [pid, t0 + 3e3])), many = alive.size > 1;
+        await g.stream({
+          tv: { ...head, stage: "go", progress: {} },
+          seconds,
+          phone: (pid, inGame) => !inGame ? { ui: "look" } : alive.has(pid) ? { ui: "dodge" } : { ui: "calm", text: "You hit something! Watch the others\n\u4F60\u649E\u5230\u4E86\uFF01\u770B\u522B\u4EBA\u98DE" },
+          onAct: (pid, v) => {
+            if (!alive.has(pid)) return;
+            beat.set(pid, Date.now());
+            if (v === "out") {
+              alive.delete(pid);
+              g.sync();
+            }
+          },
+          tick: (live) => {
+            const now = Date.now();
+            for (const pid of alive) {
+              secs.set(pid, (now - t0) / 1e3);
+              if (now - beat.get(pid) > 5e3 || !g.players.includes(pid)) {
+                alive.delete(pid);
+                g.sync();
+              }
+            }
+            live.tv.progress = Object.fromEntries([...secs].map(([p, s]) => [p, Math.round(s * 10) / 10]));
+            g.tv({ t: "progress", progress: live.tv.progress });
+            if (alive.size < (many ? 2 : 1)) live.finish();
+          }
+        });
+        for (const [pid, s] of secs) g.add(pid, Math.round(s * 10) + (alive.has(pid) ? 10 : 0));
+        g.unit = "points";
+        await g.show({ ...head, stage: "done", progress: Object.fromEntries(secs) }, 5);
+      },
+      /** Everyone draws the same word, then the drawings meet in pairs. */
+      async doodle(g) {
+        const items = g.content(g.opt("rounds", 2));
+        for (const [i, word] of items.entries()) {
+          const head = { round: i + 1, rounds: items.length };
+          const art = await drawAll(g, { ...head, title: word, text: "Everyone draws this on their phone\n\u5927\u5BB6\u5728\u624B\u673A\u4E0A\u753B\u8FD9\u4E2A" }, g.opt("seconds", 40), () => ({ word: line(word) }));
+          const done = shuffle([...art].filter(([, s]) => s.length));
+          if (done.length === 1) g.add(done[0][0], 500);
+          const size = Math.max(2, Math.ceil(done.length / 6)), groups = [];
+          for (let k = 0; k < done.length; k += size) groups.push(done.slice(k, k + size));
+          if (groups.length > 1 && groups.at(-1).length === 1) groups.at(-2).push(...groups.pop());
+          for (const group of groups) if (group.length > 1) await gallery(g, head, group.map(([, s]) => [s]), group.map(([pid]) => [pid]), `${word}
+Which is better? \u54EA\u4E2A\u753B\u5F97\u597D\uFF1F`);
+        }
+      },
+      /** Three people draw one snowman without seeing each other's part. Always at least two snowmen, so there is something to vote on. */
+      async franken(g) {
+        const PARTS = [["The head\n\u5934", "Neck at the bottom, in the middle\n\u8116\u5B50\u5728\u4E0B\u9762\u6B63\u4E2D\u95F4"], ["The body\n\u8EAB\u4F53", "Neck at the top, waist at the bottom\n\u4E0A\u9762\u63A5\u8116\u5B50\uFF0C\u4E0B\u9762\u63A5\u811A"], ["The legs\n\u811A", "Waist at the top, in the middle\n\u4E0A\u9762\u6B63\u4E2D\u95F4\u63A5\u8EAB\u4F53"]];
+        for (let i = 0, rounds = g.opt("rounds", 1); i < rounds; i++) {
+          const people = shuffle([...g.phones]), n = Math.max(2, Math.min(7, Math.ceil(people.length / 3))), spot = new Map(people.map((pid, k) => [pid, [k % n, Math.floor(k / n) % 3]]));
+          const head = { round: i + 1, rounds };
+          const art = await drawAll(g, { ...head, title: "Draw your part of a snowman!\n\u753B\u96EA\u4EBA\u7684\u4E00\u90E8\u5206\uFF01", text: "Check your phone: head, body or legs?\n\u770B\u624B\u673A\uFF1A\u4F60\u753B\u5934\u3001\u8EAB\u4F53\u8FD8\u662F\u811A\uFF1F" }, g.opt("seconds", 45), (pid) => {
+            const [word, tip] = PARTS[spot.get(pid)[1]];
+            return { word: line(word), tip };
+          });
+          const men = Array.from({ length: n }, () => [[], [], []]), authors = men.map(() => []);
+          for (const [pid, [k, part]] of spot) {
+            men[k][part].push(...art.get(pid));
+            authors[k].push(pid);
+          }
+          await gallery(g, head, men, authors, "Which snowman is the best?\n\u54EA\u4E2A\u96EA\u4EBA\u6700\u68D2\uFF1F");
+        }
+      },
+      /** content: { items }. One disappears; the wrong choices were never there, so only memory helps. */
+      async memory(g) {
+        const items = g.content(g.opt("rounds", 5)), all = [...new Set((g.def.content ?? []).flatMap((c) => c.items))], seconds = g.opt("seconds", 12);
+        for (const [i, item] of items.entries()) {
+          const head = { round: i + 1, rounds: items.length }, list2 = shuffle([...item.items]), gone = list2[Math.floor(Math.random() * list2.length)];
+          await g.show({ ...head, scene: "say", big: list2, title: "Remember these!\n\u8BB0\u4F4F\u8FD9\u4E9B\uFF01" }, Math.max(4, 9 - i));
+          const options = shuffle([gone, ...shuffle(all.filter((x) => !list2.includes(x))).slice(0, 3)]), answer = options.indexOf(gone);
+          const tv = { ...head, scene: "choice", q: `Which one is gone? \u5C11\u4E86\u54EA\u4E00\u6837\uFF1F
+${shuffle(list2.filter((x) => x !== gone)).join(" ")}`, options };
+          const got = await g.ask({ tv, seconds, phone: () => ({ ui: "buttons", q: "Which one is gone?\n\u5C11\u4E86\u54EA\u4E00\u6837\uFF1F", options }), check: oneOf(options.length) });
+          for (const [pid, a] of got) if (a.v === answer) g.add(pid, speed(a.ms, seconds));
+          await g.show({ ...tv, answer, picks: [...got].map(([pid, a]) => ({ pid, v: a.v })) }, 5, (pid) => ({ ui: "verdict", good: got.get(pid)?.v === answer, text: gone }));
+        }
+      },
+      /** content: { q }. Letters go up without names; four people could have written each one. */
+      async letters(g) {
+        const items = g.content(g.opt("rounds", 1));
+        for (const item of items) {
+          const wrote = await g.ask({ tv: { scene: "say", title: item.q, text: "Write to Santa on your phone\n\u7528\u624B\u673A\u5199\u7ED9\u5723\u8BDE\u8001\u4EBA" }, seconds: g.opt("seconds", 45), phone: () => ({ ui: "text", q: item.q, max: 80, label: "Your name stays hidden\n\u4E0D\u4F1A\u663E\u793A\u4F60\u7684\u540D\u5B57" }), check: (v) => clean(v, 80) || void 0 });
+          const letters = shuffle([...wrote]).slice(0, g.opt("letters", 6));
+          for (const [k, [author, a]] of letters.entries()) {
+            const maybe = shuffle([author, ...shuffle(g.players.filter((p) => p !== author)).slice(0, 3)]), answer = maybe.indexOf(author), options = maybe.map((p) => g.name(p));
+            const tv = { scene: "choice", q: `\u{1F48C} \u201C${a.v}\u201D`, options, nominees: maybe, round: k + 1, rounds: letters.length };
+            const got = await g.ask({ tv, who: g.phones.filter((p) => p !== author), seconds: 18, phone: () => ({ ui: "buttons", q: "Who wrote this?\n\u8FD9\u662F\u8C01\u5199\u7684\uFF1F", options, nominees: maybe }), check: oneOf(maybe.length) });
+            for (const [pid, x] of got) if (x.v === answer) g.add(pid, 1e3);
+            else g.add(author, 200);
+            await g.show({ ...tv, answer, picks: [...got].map(([pid, x]) => ({ pid, v: x.v })) }, 6, (pid) => ({ ui: "verdict", good: pid === author || got.get(pid)?.v === answer, text: `It was ${g.name(author)}
+\u662F ${g.name(author)}` }));
+          }
+        }
+      },
+      /** Two true things and a lie from everyone, then up to `rounds` people on the TV. */
+      async truths(g) {
+        const ASK = [["Something true about you", "\u5173\u4E8E\u4F60\u7684\u4E00\u4EF6\u771F\u4E8B"], ["Another true thing", "\u53E6\u4E00\u4EF6\u771F\u4E8B"], ["Now a lie people will believe", "\u73B0\u5728\u7F16\u4E00\u4E2A\u5927\u5BB6\u4F1A\u4FE1\u7684\u8C0E\u8BDD"]], mine = new Map(g.phones.map((pid) => [pid, []]));
+        for (const [k, [en, zh]] of ASK.entries()) {
+          const got = await g.ask({ tv: { scene: "say", title: `${en}
+${zh}`, text: `${k + 1} / 3` }, seconds: g.opt("seconds", 60), phone: () => ({ ui: "text", q: `${en}
+${zh}`, max: 60, label: `${k + 1} / 3` }), check: (v) => clean(v, 60) || void 0 });
+          for (const [pid, a] of got) mine.get(pid)?.push(a.v);
+        }
+        const ready = shuffle([...mine].filter(([pid, l]) => l.length === 3 && g.players.includes(pid))).slice(0, g.opt("rounds", 5));
+        for (const [i, [pid, list2]] of ready.entries()) {
+          const order2 = shuffle([0, 1, 2]), options = order2.map((k) => list2[k]), answer = order2.indexOf(2), name = g.name(pid);
+          const tv = { scene: "choice", q: `Which one is ${name}'s lie?
+\u54EA\u4E00\u4E2A\u662F ${name} \u7684\u8C0E\u8BDD\uFF1F`, options, round: i + 1, rounds: ready.length };
+          const got = await g.ask({ tv, who: g.phones.filter((p) => p !== pid), seconds: 25, phone: () => ({ ui: "buttons", q: tv.q, options }), check: oneOf(3) });
+          for (const [p, a] of got) if (a.v === answer) g.add(p, 1e3);
+          else g.add(pid, 200);
+          await g.show({ ...tv, answer, picks: [...got].map(([p, a]) => ({ pid: p, v: a.v })) }, 7, (p) => ({ ui: "verdict", good: p === pid || got.get(p)?.v === answer, text: `The lie: ${options[answer]}
+\u8C0E\u8BDD\uFF1A${options[answer]}` }));
+        }
+      },
+      /** Everyone picks a target or ducks; all throws land at once. One life a turn at most, and no ducking twice in a row. */
+      async royale(g) {
+        const people = shuffle([...g.phones]), lives = new Map(people.map((pid) => [pid, 3])), ducked = /* @__PURE__ */ new Set();
+        const alive = () => people.filter((pid) => lives.get(pid) > 0 && g.players.includes(pid));
+        for (let turn = 1; turn <= 10 && alive().length > 1; turn++) {
+          const up = alive(), duck = up.length, options = [...up.map((pid) => g.name(pid)), "Duck! \u8EB2\u5F00"], nominees = [...up, null], head = { scene: "royale", order: people, round: turn, rounds: 10 };
+          const off = (pid) => [up.indexOf(pid), ...ducked.has(pid) ? [duck] : []];
+          const got = await g.ask({
+            tv: { ...head, stage: "pick", lives: Object.fromEntries(lives) },
+            who: up,
+            seconds: g.opt("seconds", 12) > 30 ? 12 : g.opt("seconds", 12),
+            phone: (pid) => ({ ui: "buttons", q: "Throw at someone, or duck\n\u4E22\u8C01\uFF1F\u8FD8\u662F\u8EB2\u5F00\uFF1F", options, nominees, off: off(pid) }),
+            rest: () => ({ ui: "calm", text: "You're a snowman now. Cheer!\n\u4F60\u53D8\u6210\u96EA\u4EBA\u4E86\uFF0C\u7ED9\u5927\u5BB6\u52A0\u6CB9\uFF01" }),
+            check: (v, pid) => {
+              const k = oneOf(options.length)(v);
+              return off(pid).includes(k) ? void 0 : k;
+            }
+          });
+          const hiding = new Set([...got].filter(([, a]) => a.v === duck).map(([pid]) => pid)), throws = [...got].filter(([, a]) => a.v !== duck).map(([from, a]) => ({ from, to: up[a.v], hit: !hiding.has(up[a.v]) }));
+          ducked.clear();
+          for (const pid of hiding) ducked.add(pid);
+          const hit = new Set(throws.filter((t) => t.hit).map((t) => t.to));
+          for (const pid of hit) lives.set(pid, lives.get(pid) - 1);
+          for (const t of throws) if (t.hit) g.add(t.from, 10);
+          for (const pid of alive()) g.add(pid, 1e3);
+          await g.show({ ...head, stage: "reveal", lives: Object.fromEntries(lives), throws, ducked: [...hiding] }, 5, (pid) => up.includes(pid) ? { ui: "verdict", good: !hit.has(pid), text: hiding.has(pid) ? "You ducked\n\u4F60\u8EB2\u5F00\u4E86" : hit.has(pid) ? "You got hit!\n\u4F60\u88AB\u6253\u4E2D\u4E86\uFF01" : "Nobody hit you\n\u6CA1\u4EBA\u6253\u4E2D\u4F60" } : { ui: "look" });
+        }
+        for (const pid of alive()) g.add(pid, 500);
+      },
+      /** content: { q }, a mission. A few minutes to do it, then the other person confirms. */
+      async mission(g) {
+        const people = [...g.phones], items = g.content(Math.min(people.length, g.def.content.length)), task = new Map(people.map((pid, k) => [pid, items[k % items.length].q])), secret = (pid) => ({ ui: "secret", label: "Your secret mission\n\u4F60\u7684\u79D8\u5BC6\u4EFB\u52A1", text: task.get(pid) ?? "" });
+        await g.show({ scene: "say", title: "Everyone has a secret mission\n\u6BCF\u4E2A\u4EBA\u90FD\u6709\u79D8\u5BC6\u4EFB\u52A1", text: "Do it before time runs out, and don't get noticed\n\u65F6\u95F4\u5230\u4E4B\u524D\u5077\u5077\u5B8C\u6210\uFF0C\u522B\u88AB\u53D1\u73B0", pids: people }, g.opt("seconds", 180), secret);
+        const options = [...people.map((pid) => g.name(pid)), "I didn't manage \u6CA1\u5B8C\u6210"], nominees = [...people, null], none = people.length;
+        const claims = await g.ask({ tv: { scene: "say", title: "Did you do it?\n\u5B8C\u6210\u4E86\u5417\uFF1F", text: "Pick the person who can confirm it\n\u9009\u4E00\u4E2A\u53EF\u4EE5\u4F5C\u8BC1\u7684\u4EBA" }, who: people, seconds: 40, phone: (pid) => ({ ui: "buttons", q: `${task.get(pid)}
+Who did you do it with? \u8DDF\u8C01\u5B8C\u6210\u7684\uFF1F`, options, nominees, off: [people.indexOf(pid)] }), check: (v, pid) => {
+          const k = oneOf(options.length)(v);
+          return k === people.indexOf(pid) ? void 0 : k;
+        } });
+        let open2 = [...claims].filter(([, a]) => a.v !== none).map(([pid, a]) => ({ pid, by: people[a.v] }));
+        const done = /* @__PURE__ */ new Set();
+        for (let k = 0; k < 4 && open2.length; k++) {
+          const now = new Map(open2.map((c) => [c.by, c]));
+          const got = await g.ask({ tv: { scene: "say", title: "Is it true?\n\u662F\u771F\u7684\u5417\uFF1F", text: "Witnesses, check your phones\n\u8BC1\u4EBA\u8BF7\u770B\u624B\u673A", pids: [...now.keys()] }, who: [...now.keys()], seconds: 25, phone: (pid) => ({ ui: "buttons", q: `${g.name(now.get(pid).pid)}: ${task.get(now.get(pid).pid)}`, options: ["Yes, it happened\n\u662F\u771F\u7684", "No way\n\u6CA1\u6709"] }), check: oneOf(2) });
+          for (const [by, a] of got) if (a.v === 0) done.add(now.get(by).pid);
+          open2 = open2.filter((c) => now.get(c.by) !== c);
+        }
+        for (const pid of done) g.add(pid, 1e3);
+        await g.show({ scene: "list", stage: "reveal", title: "The secret missions\n\u79D8\u5BC6\u4EFB\u52A1", rows: people.map((pid) => ({ pid, text: line(task.get(pid)), good: done.has(pid) })).sort((a, b) => b.good - a.good) }, 14, (pid) => ({ ui: "verdict", good: done.has(pid), text: done.has(pid) ? "Mission done!\n\u4EFB\u52A1\u5B8C\u6210\uFF01" : "Not confirmed\n\u6CA1\u6709\u4EBA\u4F5C\u8BC1" }));
+      },
+      /** On your turn, open a new present or take one that is open. Whoever loses theirs opens a new one. */
+      async snatch(g) {
+        const order2 = shuffle([...g.phones]), pile = shuffle([...GIFTS]), has = /* @__PURE__ */ new Map(), fresh = () => pile.pop() ?? ["\u{1F381} Mystery box \u795E\u79D8\u76D2", 5];
+        const view = () => Object.fromEntries([...has].map(([pid, x]) => [pid, x[0]]));
+        for (const [i, pid] of order2.entries()) {
+          if (!g.players.includes(pid)) continue;
+          const others = [...has.keys()], options = ["\u{1F381} Open a new one \u62C6\u65B0\u7684", ...others.map((p) => `${has.get(p)[0]} (${g.name(p)})`)], nominees = [null, ...others], head = { scene: "snatch", order: order2, turn: pid, round: i + 1, rounds: order2.length };
+          const got = others.length ? await g.ask({ tv: { ...head, stage: "turn", has: view() }, who: [pid], seconds: g.opt("seconds", 12), phone: () => ({ ui: "buttons", q: "Open a new present, or take one?\n\u62C6\u65B0\u7684\uFF0C\u8FD8\u662F\u62A2\u522B\u4EBA\u7684\uFF1F", options, nominees }), check: oneOf(options.length) }) : /* @__PURE__ */ new Map();
+          const from = nominees[got.get(pid)?.v ?? 0];
+          if (from) {
+            has.set(pid, has.get(from));
+            has.set(from, fresh());
+          } else has.set(pid, fresh());
+          await g.show({ ...head, stage: "look", has: view(), from }, from ? 4 : 3);
+        }
+        for (const [pid, x] of has) g.add(pid, x[1]);
+        await g.show({ scene: "snatch", stage: "reveal", order: [...has.keys()].sort((a, b) => has.get(b)[1] - has.get(a)[1]), has: view(), worth: Object.fromEntries([...has].map(([pid, x]) => [pid, x[1]])) }, 12, (pid) => ({ ui: "verdict", good: (has.get(pid)?.[1] ?? 0) >= 9, text: has.has(pid) ? `${has.get(pid)[0]}: ${has.get(pid)[1]}` : "" }));
+      }
+    };
+  }
+});
+
 // src/types.js
-var wait, HAN, both, speed, oneOf, lines, TYPES;
+var wait, HAN, both, speed2, oneOf2, lines, TYPES;
 var init_types = __esm({
   "src/types.js"() {
     init_duels();
+    init_extra();
     init_util();
     wait = (ms) => new Promise((r) => setTimeout(r, ms));
     HAN = /\p{Script=Han}/u;
@@ -26123,11 +26484,12 @@ var init_types = __esm({
       return zh && !HAN.test(answers[0]) ? `${answers[0]}
 ${zh}` : answers[0];
     };
-    speed = (ms, seconds) => Math.round(500 + 500 * Math.max(0, 1 - ms / (seconds * 1e3)));
-    oneOf = (n) => (v) => Number.isInteger(v) && v >= 0 && v < n ? v : void 0;
+    speed2 = (ms, seconds) => Math.round(500 + 500 * Math.max(0, 1 - ms / (seconds * 1e3)));
+    oneOf2 = (n) => (v) => Number.isInteger(v) && v >= 0 && v < n ? v : void 0;
     lines = (g, got, f) => [...got].map(([pid, a]) => ({ pid, ...f(a, pid) }));
     TYPES = {
       ...DUEL_TYPES,
+      ...EXTRA_TYPES,
       async choice(g) {
         const seconds = g.opt("seconds", 15);
         const items = g.content(g.opt("rounds", 6));
@@ -26137,8 +26499,8 @@ ${zh}` : answers[0];
           const options = order2.map((k) => item.options[k]);
           const answer = order2.indexOf(item.answer);
           const head = { scene: "choice", q: item.q, options, round: i + 1, rounds: items.length };
-          const got = await g.ask({ tv: head, seconds, phone: () => ({ ui: "buttons", q: item.q, options }), check: oneOf(options.length) });
-          for (const [pid, a] of got) if (a.v === answer) g.add(pid, speed(a.ms, seconds));
+          const got = await g.ask({ tv: head, seconds, phone: () => ({ ui: "buttons", q: item.q, options }), check: oneOf2(options.length) });
+          for (const [pid, a] of got) if (a.v === answer) g.add(pid, speed2(a.ms, seconds));
           await g.show(
             { ...head, answer, note: item.note, picks: lines(g, got, (a) => ({ v: a.v })) },
             6,
@@ -26158,7 +26520,7 @@ ${zh}` : answers[0];
             phone: () => ({ ui: "text", q: item.prompt, max: 40, retry: true }),
             check: (v) => matches(v, item.answers) ? clean(v, 40) : void 0
           });
-          for (const [pid, a] of got) g.add(pid, speed(a.ms, seconds));
+          for (const [pid, a] of got) g.add(pid, speed2(a.ms, seconds));
           await g.show(
             { ...head, hints, answer: both(item.answers), picks: lines(g, got, (a) => ({ text: (a.ms / 1e3).toFixed(1) + "s" })) },
             6,
@@ -26219,7 +26581,7 @@ ${zh}` : answers[0];
             seconds: 25,
             phone: (pid) => ({ ui: "buttons", q: "\u54EA\u4E2A\u662F\u771F\u7684\uFF1F Which one is true?", options, off: cards.flatMap((c, k) => c.by?.includes(pid) ? [k] : []) }),
             check: (v, pid) => {
-              const k = oneOf(cards.length)(v);
+              const k = oneOf2(cards.length)(v);
               return k === void 0 || cards[k].by?.includes(pid) ? void 0 : k;
             }
           });
@@ -26252,10 +26614,10 @@ ${zh}` : answers[0];
             tv: { ...head, stage: "draw", strokes, right: [], letters: word.replace(/\S/g, "_") },
             seconds,
             noPause: false,
-            phone: (pid, inGame) => !inGame ? { ui: "look" } : pid === artist ? { ui: "draw", word, strokes } : right.has(pid) ? { ui: "sent" } : { ui: "text", q: "\u753B\u7684\u662F\u4EC0\u4E48\uFF1F What is it?", max: 40, retry: true },
+            phone: (pid, inGame) => !inGame ? { ui: "look" } : pid === artist ? { ui: "draw", word, strokes, one: g.opt("oneLine", false) } : right.has(pid) ? { ui: "sent" } : { ui: "text", q: "\u753B\u7684\u662F\u4EC0\u4E48\uFF1F What is it?", max: 40, retry: true },
             onAct: (pid, v, live) => {
               if (pid === artist) {
-                if (v?.clear) {
+                if (v?.clear && !g.opt("oneLine", false)) {
                   strokes.length = 0;
                   g.tv({ t: "clear" });
                 } else if (Array.isArray(v?.line) && v.line.length <= 200 && v.line.every(Number.isFinite) && strokes.length < 3e3) {
@@ -26273,7 +26635,7 @@ ${zh}` : answers[0];
               if (g.present().every((p) => p === artist || right.has(p))) setTimeout(live.finish, 700);
             }
           });
-          for (const [pid, ms] of right) g.add(pid, speed(ms, seconds));
+          for (const [pid, ms] of right) g.add(pid, speed2(ms, seconds));
           if (right.size) g.add(artist, 400 + Math.round(600 * right.size / Math.max(1, g.phones.length - 1)));
           await g.show(
             { ...head, stage: "reveal", strokes, answer: word, right: [...right.keys()] },
@@ -26290,7 +26652,7 @@ ${zh}` : answers[0];
           const nominees = people ? shuffle([...g.players]).slice(0, 4) : null;
           const options = people ? nominees.map((pid) => g.name(pid)) : item.options;
           const head = { scene: "vote", q: item.q, options, nominees, minority, round: i + 1, rounds: items.length };
-          const got = await g.ask({ tv: head, seconds: g.opt("seconds", 15), clock: true, phone: () => ({ ui: "buttons", q: item.q, options, nominees }), check: oneOf(options.length) });
+          const got = await g.ask({ tv: head, seconds: g.opt("seconds", 15), clock: true, phone: () => ({ ui: "buttons", q: item.q, options, nominees }), check: oneOf2(options.length) });
           const counts = options.map((_, k) => [...got.values()].filter((a) => a.v === k).length);
           const used = counts.filter((c) => c > 0);
           const target = used.length ? minority ? Math.min(...used) : Math.max(...used) : -1;
@@ -26325,7 +26687,7 @@ ${zh}` : answers[0];
               ...g.run.duel && { who: g.crowd, crowd: true },
               phone: (pid) => ({ ui: "buttons", q: "\u54EA\u4E2A\u66F4\u597D\u7B11\uFF1F Which is funnier?", options, off: group.flatMap((e, k) => e.pid === pid ? [k] : []) }),
               check: (v, pid) => {
-                const k = oneOf(group.length)(v);
+                const k = oneOf2(group.length)(v);
                 return k === void 0 || group[k].pid === pid ? void 0 : k;
               }
             });
@@ -26450,7 +26812,7 @@ ${zh}` : answers[0];
         for (const [i, item] of items.entries()) {
           const options = item.options;
           const head = { scene: "spot", q: item.q, options, round: i + 1, rounds: items.length };
-          const got = await g.ask({ tv: head, seconds: g.opt("seconds", 15), change: true, clock: true, phone: () => ({ ui: "buttons", q: item.q, options, keep: true }), check: oneOf(options.length) });
+          const got = await g.ask({ tv: head, seconds: g.opt("seconds", 15), change: true, clock: true, phone: () => ({ ui: "buttons", q: item.q, options, keep: true }), check: oneOf2(options.length) });
           const bad = shuffle(options.map((_, k) => k)).slice(0, Math.min(options.length - 1, g.opt("bad", 1)));
           for (const [pid, a] of got) if (!bad.includes(a.v)) g.add(pid, 100);
           await g.show(
@@ -26477,7 +26839,7 @@ ${zh}` : answers[0];
             seconds: 25,
             phone: (pid) => ({ ui: "buttons", q: "\u8C01\u7684\u8BCD\u4E0D\u4E00\u6837\uFF1F Who has a different word?", options, nominees: people, off: [people.indexOf(pid)] }),
             check: (v, pid) => {
-              const k = oneOf(people.length)(v);
+              const k = oneOf2(people.length)(v);
               return k === void 0 || people[k] === pid ? void 0 : k;
             }
           });
@@ -26539,7 +26901,7 @@ ${zh}` : answers[0];
               ...g.run.duel && { who: g.crowd, crowd: true },
               phone: (pid) => ({ ui: "buttons", q: "\u8C01\u8D62\u4E86\uFF1F Who won that?", options, nominees: people, off: [people.indexOf(pid)] }),
               check: (v, pid) => {
-                const k = oneOf(people.length)(v);
+                const k = oneOf2(people.length)(v);
                 return k === void 0 || people[k] === pid ? void 0 : k;
               }
             });
@@ -27480,7 +27842,9 @@ var init_room = __esm({
           challenges: openDuels(this.s, now).map((d) => ({ ...d, left: d.status === "asked" ? d.at + ASK_MS - now : null }))
         };
         for (const [ws, c] of this.sockets) {
-          if (c.role === "tv") this.send(ws, { ...base, tv: l?.tv, hidden: !!l?.hidden, judge: l?.judge, custom: this.s.custom });
+          const seen = l?.tv?.art && c.art === l.step;
+          if (c.role === "tv") c.art = l?.step;
+          if (c.role === "tv") this.send(ws, { ...base, tv: seen ? { ...l.tv, art: void 0 } : l?.tv, hidden: !!l?.hidden, judge: l?.judge, custom: this.s.custom });
           else if (c.role === "phone") {
             const host = !!c.pid && c.pid === this.s.hostId;
             const inGame = this.run?.players.has(c.pid);

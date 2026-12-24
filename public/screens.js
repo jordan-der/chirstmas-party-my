@@ -1,5 +1,6 @@
 // The TV screens. Each one is a function from the server's state to HTML; `draw` patches the page in place,
 // so bars, races and characters keep moving between updates. tv.js connects this to the room.
+import { moreScenes, paintArt } from './screens-more.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => Math.round(n || 0).toLocaleString('en');
 const short = (n, k = 14) => { const a = [...String(n ?? '')]; return a.length > k ? a.slice(0, k - 1).join('') + '…' : a.join(''); };
@@ -80,7 +81,7 @@ const watchers = () => S.players.filter(p => !(S.playing || []).includes(p.id) &
 function goodOnes(t) { const p = t.picks || [], v = f => new Set(p.filter(f).map(x => x.pid));
   switch (t.scene) { case 'choice': case 'bluff': return v(x => x.v === t.answer); case 'vote': return v(x => (t.winners || []).includes(x.v)); case 'spot': return v(x => !(t.bad || []).includes(x.v));
     case 'guess': return v(() => true); case 'number': case 'react': case 'timing': return v((x, i) => !x.bust && i < 3);
-    case 'caption': return new Set((t.winners || []).flatMap(k => t.authors?.[k] || [])); case 'draw': return new Set([...(t.right || []), t.right?.length ? t.artist : null]);
+    case 'list': return new Set((t.rows || []).filter(x => x.good).map(x => x.pid)); case 'gallery': case 'caption': return new Set((t.winners || []).flatMap(k => t.authors?.[k] || [])); case 'draw': return new Set([...(t.right || []), t.right?.length ? t.artist : null]);
     case 'room': return new Set(t.winners || []); default: return new Set(); } }
 function band() { const t = S.tv || {}, l = crewIn(); if (!revealed()) { const a = t.answered || t.right || []; return crowd(l, p => p.noPhone || a.includes(p.id) || p.id === t.artist || p.id === t.star || !t.answered && !t.right, undefined, watchers()); }
   const ok = goodOnes(t); return crowd(l, () => true, p => t.scene === 'imposter' ? '' : ok.has(p.id) ? 'happy' : p.noPhone ? 'idle' : 'sad', watchers()); }
@@ -183,9 +184,17 @@ function demo(g) { const c = (g.content || [])[0] || {}, o = g.options || {}, r 
  dice: [[T('Secret dice<br>秘密骰子', 6), T('🎲🎲<br>🎲🎲🎲', 6)], [T('Three fours!<br>三个四!', 7), T('Bid higher<br>喊更多', 4)], [T('Open!<br>开!', 9), yes('Caught! 抓到了')]],
  bomb: [[T('💣<br>1 – 100', 9), inp('50')], [T('💣<br>50 – 100', 9), inp('73')], [T('💥', 20), T('Said the bomb? You lose<br>说中炸弹就输', 3.6)]],
  pong: [[T('🏓', 20), T('Slide your thumb<br>滑动手指', 4)], [T('❄️ → 🏓', 10), T('Hit it back<br>打回去', 4)], [T('5 : 3', 14), yes('Winner! 赢了')]],
+ stack: [['<div style="font-size:16rem;line-height:1">🎁</div>', rb('Drop<br>放', 'tap')], ['<div style="font-size:11rem;line-height:1">🎁<br>🎁<br>🎁</div>', rb('Drop<br>放', 'tap')], [T('12 high<br>叠了 12 个', 8), yes('Tallest! 最高')]],
+ dodge: [['<div style="font-size:18rem;line-height:1">🛷</div>', T('Hold left or right<br>按住左或右', 4)], ['<div style="font-size:16rem;line-height:1.1">🏢 🏗️<br>🛷</div>', T('← 🛷 →', 7)], [T('Still flying!<br>还在飞！', 7), yes('Winner! 赢了')]],
+ doodle: [[T('Everyone draws the same thing<br>大家画同一个', 5.4), T('Draw 画', 3) + '<div style="font-size:14rem;line-height:1">✏️</div>'], [T('A 🎨 B', 12), bt('A', 0, 'sel') + bt('B', 1)], [T('They picked yours!<br>大家选了你!', 5.4), yes('Winner! 赢了')]],
+ franken: [[T('Head, body or legs?<br>头、身体、脚？', 6), T('Draw the head<br>画头', 4) + '<div style="font-size:12rem;line-height:1">✏️</div>'], [ch('snowman', 'laugh', 34), T('The TV joins them<br>电视拼起来', 4)], [T('Vote for the best<br>投票选最好的', 6), yes('Our snowman! 我们赢了')]],
+ memory: [[T('🥚 🍚<br>🐟 🍊', 12), T('Remember!<br>记住', 6)], [T('🥚 ❓<br>🐟 🍊', 12), bt('🍚', 0, 'sel') + bt('🥩', 1)], [T('🍚', 18), yes('Right! 答对了')]],
+ royale: [[crew(), four(['Santa', 'Snowman', 'Duck! 躲开'], 1, 1)], [T('❄️ ❄️ ❄️', 12), T('All at once!<br>一起丢！', 6)], ['<div style="font-size:24rem;line-height:1">⛄</div>', T('Three hits and you are a snowman<br>中三次就变雪人', 4)]],
+ mission: [[T('Your phone has a mission<br>任务在你的手机上', 5.4), T('Make someone sing<br>让别人唱歌', 4.6)], [T('Do it quietly<br>偷偷完成', 8), T('🤫', 14)], [T('They confirm it<br>对方作证', 7), yes('Mission done! 完成')]],
+ snatch: [[T('🎁', 22), four(['Open 拆', 'Take 抢'], 0, 1)], [T('🩴 → 📱', 11), four(['Open 拆', 'Take 抢'], 1, 1)], [T('📱 = 15', 11), yes('Best gift! 最好的礼物')]],
  room: [[T('Get ready<br>准备', 8), T('Look at the TV<br>看电视', 4)], [`<div style="font-size:20rem;line-height:1">${esc(g.icon || '🎭')}</div>`, T('Play in the room<br>在客厅玩', 4)], [T(o.judge === 'vote' ? 'Everyone votes<br>大家投票' : 'The host picks<br>主持人选', 6), yes('Winner! 赢了')]]
  };
- return (D[g.type] || D.room).map(x => ({tv: x[0], ph: x[1], shake: x[2]})); }
+ return (D[g.type] || D[{tune: 'guess', known: 'number', headcount: 'number', letters: 'choice', truths: 'bluff'}[g.type]] || D.room).map(x => ({tv: x[0], ph: x[1], shake: x[2]})); }
 
 
 /* ---------- screens ---------- */
@@ -203,6 +212,7 @@ const asks = () => (S.challenges || []).filter(c => by.has(c.from) && by.has(c.t
 const rec = (n, one, many, zh) => `${n} ${n === 1 ? one : many} ${zh}`;
 const fight = (d, mood, n, mid, foot, top = lights()) => { const side = (id, k) => `<div class="fighter f${k}"><div class="cr">${mood[k] === 'win' ? crown : ''}</div>${av(P(id), 42, mood[k])}<h1>${esc(short(P(id).name, 12))}</h1><div class="d wins">${num(n?.[k])}</div></div>`;
   return top + `<div class="halfs"><i></i><i></i></div><div class="top"><span class="ic">${esc(S.game?.icon)}</span>${name1(S.game?.name, 110, 6)}<span class="sp"></span>${clock()}</div><div class="versus">${side(d.a, 0)}<div class="mid3">${mid}</div>${side(d.b, 1)}</div>${foot ? `<div class="note big2 vfoot">${foot}</div>` : ''}`; };
+Object.assign(SCENES, moreScenes({esc, fit, short, av, P, B, tint, title, tiles, band, revealed, votes, counted}));
 const VIEW = {
  lobby() { const l = S.players, n = Math.max(l.length, 10), cap = r => r * (r + 3) / 2; let rows = 3; while (cap(rows) < n && rows < 7) rows++;
   const show = l.slice(-cap(rows)), gap = 71 / rows, s = Math.min(14.5, gap * .74, 78 / (rows + 1)), spots = [];
@@ -262,7 +272,7 @@ const acting = new Map();
 function acts() { if (!play2) return; const l = [...view.querySelectorAll('.av[data-emote]')], want = new Map(l.map(a => [a.firstElementChild, a.dataset.emote + a.dataset.char]));
   for (const [img, x] of acting) if (want.get(img) !== x.k) { const src = img.getAttribute('src'); x.stop?.(); img.setAttribute('src', src); acting.delete(img); }
   for (const a of l) { const img = a.firstElementChild; if (!acting.has(img)) acting.set(img, {k: want.get(img), stop: play2(img, a.dataset.char, a.dataset.emote, {loop: a.dataset.emote === 'win', small: l.length > 2})}); } }
-function paint() { const c = view.querySelector('canvas.paper'), st = S.tv?.strokes; if (!c || !st) return; if (c._n == null || c._n > st.length) { c._n = 0; c.getContext('2d').clearRect(0, 0, 1000, 1000); }
+function paint() { paintArt(view, S.tv, S.step); const c = view.querySelector('canvas.paper'), st = S.tv?.strokes; if (!c || !st) return; if (c._n == null || c._n > st.length) { c._n = 0; c.getContext('2d').clearRect(0, 0, 1000, 1000); }
   const x = c.getContext('2d'); for (; c._n < st.length; c._n++) { const s = st[c._n], l = s.line; x.strokeStyle = INK[s.c] || INK[0]; x.lineWidth = s.w === 2 ? 22 : 9; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(l[0], l[1]); for (let i = 2; i < l.length; i += 2) x.lineTo(l[i], l[i + 1]); if (l.length === 2) x.lineTo(l[0] + .1, l[1]); x.stroke(); } }
 
 /** Set up once. `character(id, mood)` returns an image address; `onAction(name, value)` gets clicks from the laptop. */

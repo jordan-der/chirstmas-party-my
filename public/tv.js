@@ -19,7 +19,7 @@ function character(id, mood) {
   return art.get(k);
 }
 
-let s, send, room, update = () => {}, known = 0, lastStep = -1, lastTick = 0;
+let s, send, room, update = () => {}, known = 0, lastStep = -1, lastTick = 0, paused = false;
 const categories = await fetch("/shelves.json").then((r) => r.json()).then((d) => d.categories ?? d).catch(() => []);
 TV.mount(root, { games: [...data.games.values()], categories, character, emote, onAction });
 const cast = createCast(root); // guests' emotes, snowballs and cheers
@@ -90,6 +90,7 @@ function onMessage(m) {
     known = m.players.length;
     const def = data.games.get(m.game?.id);
     const fresh = m.step !== lastStep;
+    if (m.tv?.art === undefined && m.step === s?.step && s.tv?.art) m.tv.art = s.tv.art; // drawings come once a step
     s = { ...m, at: Date.now(), room, options: def?.options ?? {} };
     if (fresh && m.step) {
       if (["result", "duelround", "duelresult"].includes(m.screen)) sound.win();
@@ -97,7 +98,8 @@ function onMessage(m) {
       else if (m.tv?.answer != null || m.tv?.stage === "reveal" || m.tv?.counts) sound.reveal();
       else sound.start();
     }
-    lastStep = m.step;
+    if (fresh || m.paused !== paused) sound.tune(m.paused ? null : m.tv?.tune);
+    lastStep = m.step; paused = m.paused;
     update(s);
     TV.draw(s);
     return cast.update(s);

@@ -1,5 +1,6 @@
 import { data, connect, snow, paintStroke, clearCanvas, inks } from "./common.js";
 import { hostPanel } from "./host.js";
+import { stackPad, dodgePad } from "./pads.js";
 import { gameFinder, loveCard } from "./finder.js";
 import { h, lines, face, toast, gameName, gameTag, gameRules, icon, shape, pic, btn, ib, nth, num, charName, CHARACTERS, medal, medals, EMOTES, playEmote, feel, between, faceOff, matchSetup } from "./kit.js";
 
@@ -277,7 +278,7 @@ const UI = {
   buttons: (u) => {
     const pick = (i) => () => { buzz(20); answered = u.options[i].replace("\n", " "); act(i); }, state = (i) => ({ type: "button", disabled: u.off?.includes(i), "aria-pressed": String(!!u.keep && u.sent === i), onClick: pick(i) });
     if (u.nominees) return h("div.ctl", {}, ask(u.q), h("div.who", { class: u.options.length > 4 ? "many" : "" }, u.options.map((o, i) => h("button", state(i), pic(s.players.find((p) => p.id === u.nominees[i])?.char ?? "santa"), h("span", {}, o)))));
-    return h("div.ctl", {}, ask(u.q, u.keep && (u.sent == null ? "Keep your screen hidden" : "You can still move")), h("div.opts", { class: u.options.length > 6 ? "many" : "" }, u.options.map((o, i) => h("button.opt", { class: `c${i % 6}`, ...state(i) }, shape(i), h("span", {}, o)))));
+    return h("div.ctl", {}, ask(u.q, u.keep && (u.sent == null ? "Keep your screen hidden" : "You can still move")), h("div.opts", { class: u.options.length > 6 ? "many" : "" }, u.options.map((o, i) => h("button.opt", { class: `c${i % 6}${/[\p{L}\p{N}]/u.test(o) ? "" : " emo"}`, ...state(i) }, shape(i), h("span", {}, o)))));
   },
   text: (u) => {
     const f = h(u.retry ? "input.field.centre" : "textarea.field", { id: `t${s.step}`, maxLength: u.max, autocomplete: "off", enterKeyHint: "send", placeholder: u.retry ? "Type your guess" : "Type here", "aria-label": u.q });
@@ -342,6 +343,8 @@ const UI = {
     const timer = setInterval(() => { if (v !== sent) act(sent = v); }, 70); cleanup = () => clearInterval(timer);
     return h("div.ctl", {}, ask("Slide up and down", u.side ? "You're on the right" : "You're on the left"), pad);
   },
+  stack: () => h("div.ctl", {}, stackPad(h, act, buzz, (f) => { cleanup = f; })),
+  dodge: () => h("div.ctl", {}, dodgePad(h, act, buzz, (f) => { cleanup = f; })),
   draw: (u) => {
     const canvas = h("canvas.paper", { width: 700, height: 700, "aria-label": "Drawing area" });
     u.strokes?.forEach((x) => paintStroke(canvas, x));
@@ -349,10 +352,11 @@ const UI = {
     const at = (e) => { const r = canvas.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 1000), Math.round((e.clientY - r.top) / r.height * 1000)]; };
     const flush = () => { if (line && line.length > (last ? 2 : 0)) { act({ line, c, w }); line = line.slice(-2); last = line; } };
     const timer = setInterval(flush, 80); cleanup = () => clearInterval(timer);
-    canvas.onpointerdown = (e) => { e.preventDefault(); canvas.setPointerCapture(e.pointerId); line = at(e); last = null; paintStroke(canvas, { line, c, w }); };
+    let done = u.one && u.strokes?.length > 0;
+    canvas.onpointerdown = (e) => { e.preventDefault(); if (done) return; canvas.setPointerCapture(e.pointerId); line = at(e); last = null; paintStroke(canvas, { line, c, w }); };
     canvas.onpointermove = (e) => { if (!line || line.length > 190) return; const p = at(e); paintStroke(canvas, { line: [...line.slice(-2), ...p], c, w }); line.push(...p); };
-    canvas.onpointerup = canvas.onpointercancel = () => { flush(); line = last = null; };
+    canvas.onpointerup = canvas.onpointercancel = () => { flush(); if (u.one && line) done = true; line = last = null; };
     const pens = inks.map((col, i) => h("button.ink", { type: "button", style: { "--c": col }, "aria-pressed": String(!i), "aria-label": ["Black", "Red", "Green", "Yellow", "Blue", "Brown"][i], onClick: () => { c = i; pens.forEach((p, k) => p.setAttribute("aria-pressed", String(k === i))); } }));
-    return h("div.ctl", {}, ask(`Draw: ${u.word}`, "No letters or numbers"), canvas, h("div.pens", {}, pens), h("div.pens", {}, btn("Thick line", "sm plain", (e) => { w = 3 - w; e.currentTarget.lastChild.replaceChildren(...lines(w === 2 ? "Thin line" : "Thick line")); }), btn("Start again", "sm plain", () => { clearCanvas(canvas); act({ clear: true }); })));
+    return h("div.ctl", {}, ask(`Draw: ${u.word}`, u.tip ?? (u.one ? "One line only! Don't lift your finger" : "No letters or numbers")), canvas, h("div.pens", {}, pens), h("div.pens", {}, btn("Thick line", "sm plain", (e) => { w = 3 - w; e.currentTarget.lastChild.replaceChildren(...lines(w === 2 ? "Thin line" : "Thick line")); }), !u.one && btn("Start again", "sm plain", () => { clearCanvas(canvas); act({ clear: true }); })));
   },
 };
