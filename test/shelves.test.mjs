@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { shelves, search, fits } from "../public/shelves.js";
+const lists = { categories: [{ id: "luck", name: "Luck", nameZh: "运气", icon: "🍀" }, { id: "quiz", name: "Quiz", nameZh: "问答", icon: "🧠" }, { id: "draw", name: "Drawing", nameZh: "画画", icon: "🎨" }], tags: [{ id: "food", name: "Food", nameZh: "美食" }, { id: "easy", name: "Easy for everyone", nameZh: "老少都会" }] };
+const games = [{ id: "tree", name: "Ang Pow Tree", nameZh: "抽红包", cat: "luck", tags: ["easy"], tagline: "Two are empty", minutes: 2 }, { id: "sticks", name: "Chopstick Relay", nameZh: "筷子接力", cat: "quiz", tags: ["food"], tagline: "Win an ang pow", minutes: 4, options: { needs: ["Chopsticks"] } }, { id: "odd", name: "Mystery", tags: [], tagline: "No shelf yet", duel: true }];
+const find = (q) => search(games, q, lists).map((g) => g.id);
+test("shelves skip empty categories and keep games without one", () => assert.deepEqual(shelves(games, lists.categories).map((c) => [c.id, c.games]), [["luck", ["tree"]], ["quiz", ["sticks"]], ["other", ["odd"]]]));
+test("search works in both languages, names before taglines", () => { assert.deepEqual(find("ang pow"), ["tree", "sticks"]); assert.deepEqual(find("红包"), ["tree"]); assert.deepEqual(find("美食"), ["sticks"]); assert.deepEqual(find("单挑"), ["odd"]); });
+test("small typos and half-typed words still find it", () => { assert.deepEqual(find("chopstik"), ["sticks"]); assert.deepEqual(find("mys"), ["odd"]); });
+test("every word counts, but one strange word does not empty the list", () => { assert.deepEqual(find("food chopstick"), ["sticks"]); assert.deepEqual(find("chopstick zebra"), ["sticks"]); assert.deepEqual(find("zebra"), []); });
+test("filters add up", () => { const s = { played: ["tree"], loves: { tree: ["p1"] } }; assert(fits(games[0], ["easy", "loved", "quick", "bare"], s)); assert(!fits(games[0], ["new"], s)); assert(!fits(games[1], ["bare"], s)); });

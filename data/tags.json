@@ -1,0 +1,142 @@
+[
+ {
+  "id": "competitive",
+  "name": "Competitive",
+  "nameZh": "够竞争",
+  "icon": "🏆",
+  "kind": "mood"
+ },
+ {
+  "id": "easy",
+  "name": "Easy for everyone",
+  "nameZh": "老少都会",
+  "icon": "🙂",
+  "kind": "mood"
+ },
+ {
+  "id": "crazy",
+  "name": "Go crazy",
+  "nameZh": "疯狂",
+  "icon": "🤪",
+  "kind": "mood"
+ },
+ {
+  "id": "funny",
+  "name": "Laugh out loud",
+  "nameZh": "笑到肚子痛",
+  "icon": "🤣",
+  "kind": "mood"
+ },
+ {
+  "id": "teams",
+  "name": "Team up",
+  "nameZh": "组队",
+  "icon": "🤝",
+  "kind": "mood"
+ },
+ {
+  "id": "calm",
+  "name": "Take a breather",
+  "nameZh": "轻松休息",
+  "icon": "☕",
+  "kind": "mood"
+ },
+ {
+  "id": "food",
+  "name": "Food",
+  "nameZh": "美食",
+  "icon": "🍜",
+  "kind": "about"
+ },
+ {
+  "id": "family",
+  "name": "Family and relatives",
+  "nameZh": "家人亲戚",
+  "icon": "👵",
+  "kind": "about"
+ },
+ {
+  "id": "local",
+  "name": "Very Malaysian",
+  "nameZh": "大马味",
+  "icon": "🇲🇾",
+  "kind": "about"
+ },
+ {
+  "id": "childhood",
+  "name": "Childhood memories",
+  "nameZh": "童年回忆",
+  "icon": "🪀",
+  "kind": "about"
+ },
+ {
+  "id": "gifts",
+  "name": "Presents",
+  "nameZh": "礼物",
+  "icon": "🎁",
+  "kind": "about"
+ },
+ {
+  "id": "money",
+  "name": "Money and ang pow",
+  "nameZh": "钱和红包",
+  "icon": "🧧",
+  "kind": "about"
+ },
+ {
+  "id": "chinese",
+  "name": "Chinese words",
+  "nameZh": "中文",
+  "icon": "🀄",
+  "kind": "about"
+ },
+ {
+  "id": "shows",
+  "name": "Songs, films and TV",
+  "nameZh": "歌影视",
+  "icon": "🎬",
+  "kind": "about"
+ },
+ {
+  "id": "animals",
+  "name": "Animals",
+  "nameZh": "动物",
+  "icon": "🦌",
+  "kind": "about"
+ },
+ {
+  "id": "active",
+  "name": "Moving around",
+  "nameZh": "动来动去",
+  "icon": "🏃",
+  "kind": "how"
+ },
+ {
+  "id": "seated",
+  "name": "Stay seated",
+  "nameZh": "坐着玩",
+  "icon": "🛋️",
+  "kind": "how"
+ },
+ {
+  "id": "music",
+  "name": "Music",
+  "nameZh": "音乐",
+  "icon": "🎵",
+  "kind": "how"
+ },
+ {
+  "id": "luck",
+  "name": "Luck",
+  "nameZh": "运气",
+  "icon": "🍀",
+  "kind": "how"
+ },
+ {
+  "id": "talking",
+  "name": "Talking",
+  "nameZh": "动口",
+  "icon": "💬",
+  "kind": "how"
+ }
+]

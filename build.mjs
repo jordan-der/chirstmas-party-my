@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 const from = process.argv[2];
-for (const f of ["games.json", "characters.json", "theme.css", "demos.json"]) {
+for (const f of ["games.json", "characters.json", "theme.css", "demos.json", "categories.json", "tags.json"]) {
   const src = from && path.join(from, f);
   if (src && fs.existsSync(src)) fs.copyFileSync(src, path.join("data", f));
 }
@@ -44,13 +44,16 @@ for (const c of characters) {
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 
 const playable = games.filter((g) => TYPES[g.type]);
-fs.writeFileSync("public/catalog.json", JSON.stringify(playable.map(({ id, name, nameZh, icon, tagline, taglineZh, rules, rulesZh, type, tags, minPlayers, options, duel }) =>
-  ({ id, name, nameZh, icon, tagline, taglineZh, rules, rulesZh, type, tags: tags ?? [], minPlayers: minPlayers ?? 1, options: options ?? {}, duel: !!duel }))));
-fs.writeFileSync("public/characters.json", JSON.stringify(characters.map(({ id, name, group, svg }) => ({ id, name, group, svg }))));
+fs.writeFileSync("public/catalog.json", JSON.stringify(playable.map(({ id, name, nameZh, icon, tagline, taglineZh, rules, rulesZh, type, tags, minPlayers, options, duel, cat, minutes, find }) =>
+  ({ id, name, nameZh, icon, tagline, taglineZh, rules, rulesZh, type, tags: tags ?? [], minPlayers: minPlayers ?? 1, options: options ?? {}, duel: !!duel, cat, minutes, find }))));
+const lists = (f) => (fs.existsSync(path.join("data", f)) ? read(f) : []);
+fs.writeFileSync("public/shelves.json", JSON.stringify({ categories: lists("categories.json"), tags: lists("tags.json") }));
+fs.writeFileSync("data/character-ids.json", JSON.stringify(characters.map((c) => c.id)));
 // Chinese text uses each device's own Chinese font; naming them avoids Japanese letter shapes on Windows.
 const HAN = '"PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui';
 fs.writeFileSync("public/theme.css", fs.existsSync("data/theme.css") ? fs.readFileSync("data/theme.css", "utf8").replace(/system-ui/g, HAN) : "");
 if (from && fs.existsSync(path.join(from, "fonts"))) fs.cpSync(path.join(from, "fonts"), "public/fonts", { recursive: true });
 fs.writeFileSync("public/demos.json", fs.existsSync("data/demos.json") ? fs.readFileSync("data/demos.json") : "null");
+for (const f of ["characters.js", "stickers.js"]) if (from && fs.existsSync(path.join(from, f))) fs.copyFileSync(path.join(from, f), path.join("public", f));
 fs.copyFileSync("node_modules/qrcode-generator/dist/qrcode.js", "public/qrcode.js");
 console.log(`${playable.length} of ${games.length} games ready, ${characters.length} characters`);

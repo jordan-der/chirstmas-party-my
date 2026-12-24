@@ -12,14 +12,23 @@ import { WebSocketServer } from "ws";
 
 /** One end of a WebSocketPair. It becomes a real connection once the browser's socket is attached. */
 class Side {
-  waiting = [];
-  accept() {}
-  attach(ws) { this.ws = ws; for (const [type, fn] of this.waiting) ws.addEventListener(type, fn); }
-  addEventListener(type, fn) { if (this.ws) this.ws.addEventListener(type, fn); else this.waiting.push([type, fn]); }
+  note = null;
+  attach(ws) {
+    this.ws = ws;
+    ws.on("message", (data) => {
+      const text = String(data);
+      if (this.room?.auto && text === this.room.auto.request) return ws.send(this.room.auto.response);
+      this.room?.it.webSocketMessage(this, text);
+    });
+    ws.on("close", (code, reason) => { this.room?.sides.delete(this); this.room?.it.webSocketClose?.(this, code, String(reason), true); });
+  }
   send(data) { this.ws.send(data); }
   close(code, reason) { this.ws.close(code, reason); }
+  serializeAttachment(v) { this.note = structuredClone(v); }
+  deserializeAttachment() { return structuredClone(this.note); }
 }
 globalThis.WebSocketPair = class { constructor() { this[0] = this[1] = new Side(); } };
+globalThis.WebSocketRequestResponsePair = class { constructor(request, response) { this.request = request; this.response = response; } };
 const PlainResponse = globalThis.Response;
 globalThis.Response = class extends PlainResponse {
   constructor(body, init) {
@@ -52,15 +61,22 @@ const quit = () => { for (const f of flushers) try { f(); } catch {} process.exi
 for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(s, quit);
 
 const rooms = new Map();
+/** Opens a party. On Cloudflare a quiet room sleeps; here it simply stays open. */
 async function room(name) {
   if (!rooms.has(name)) {
-    let ready;
-    const r = new Room({ storage: storage(name), blockConcurrencyWhile: (fn) => (ready = fn()) }, env);
-    rooms.set(name, { r, ready });
+    const box = { sides: new Set(), auto: null, ready: null, it: null };
+    rooms.set(name, box);
+    box.it = new Room({
+      storage: storage(name),
+      blockConcurrencyWhile: (fn) => (box.ready = fn()),
+      acceptWebSocket: (side) => { side.room = box; box.sides.add(side); },
+      getWebSockets: () => [...box.sides],
+      setWebSocketAutoResponse: (pair) => { box.auto = pair; },
+    }, env);
   }
-  const { r, ready } = rooms.get(name);
-  await ready;
-  return r;
+  const box = rooms.get(name);
+  await box.ready;
+  return box.it;
 }
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".mp4": "video/mp4", ".webp": "image/webp" };

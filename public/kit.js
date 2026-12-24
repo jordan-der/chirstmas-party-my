@@ -1,7 +1,8 @@
 // Small pieces shared by the phone screens and the host's controls.
 import { h as plain, data, toast as say } from "./common.js";
 import { zh, both } from "./zh.js";
-import { CHARACTERS, characterURI } from "./characters.js";
+import { CHARACTERS, EMOTES, characterURI } from "./characters.js";
+import { emote, alive } from "./stickers.js";
 
 /** Same as common.js h(), but any English text found in zh.js gets its Chinese beside it. */
 export function h(tag, props = {}, ...kids) {
@@ -23,7 +24,8 @@ const ICON = {
   games: '<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C6 9 6 3 9 3s3 6 3 6 0-6 3-6 3 6-3 6"/>', me: '<circle cx="12" cy="8" r="4.500"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',
   host: '<path d="M4 17C5 9 9 4 14 4c4 0 5 4 6 8M3 17h15v4H3z"/><circle cx="20" cy="14" r="2"/>', x: '<path d="M5 5l14 14M19 5 5 19"/>', back: '<path d="m15 4-8 8 8 8"/>', dice: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01"/>',
   check: '<path d="m4 13 5 5L20 6"/>', pause: '<path d="M8 4v16M16 4v16"/>', go: '<path d="m7 4 13 8-13 8z"/>', plus: '<path d="M12 4v16M4 12h16"/>', minus: '<path d="M4 12h16"/>', stop: '<rect x="5" y="5" width="14" height="14" rx="3"/>',
-  del: '<path d="M21 5H9l-6 7 6 7h12zM12 9l6 6M18 9l-6 6"/>', heart: '<path d="M12 20C2 13 3 5 8 5c2 0 4 2 4 3 0-1 2-3 4-3 5 0 6 8-4 15z"/>', up: '<path d="m5 15 7-7 7 7"/>', qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v6h-6v-2"/>',
+  del: '<path d="M21 5H9l-6 7 6 7h12zM12 9l6 6M18 9l-6 6"/>', hand: '<path d="M7 12V6a1.6 1.6 0 0 1 3.200 0v5V4a1.6 1.6 0 0 1 3.200 0v7V5.500a1.6 1.6 0 0 1 3.200 0V13l1.400-2a1.700 1.700 0 0 1 3 1.600L18 18c-1 2-2.500 3-5 3-4 0-6-2.500-6-6z"/>', up: '<path d="m5 15 7-7 7 7"/>', qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v6h-6v-2"/>',
+  duel: '<path d="M4 3l11 11M20 3 9 14M4 3v3l9 9M20 3v3l-9 9M6 13l5 5M18 13l-5 5M7 17l-4 4M17 17l4 4"/>', undo: '<path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/>', cal: '<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>',
   eye: '<path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0z"/><circle cx="12" cy="12" r="3"/>', blind: '<path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0zM4 21 20 3"/>', vote: '<path d="M4 11h16v10H4zM8 11l2-8h7l-1 8M8 15h8"/>', bin: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
 };
 /* The same six shapes and colours sit beside the answers on the TV: star, tree, bauble, gift, moon, heart. */
@@ -34,25 +36,45 @@ export const icon = (n) => svg(ICON[n], "ic");
 export const shape = (i) => svg(SHAPE[i % 6], "");
 
 const names = new Map(CHARACTERS.map((c) => [c.id, c.name])), cache = {};
-export { CHARACTERS };
+export { EMOTES, CHARACTERS };
 export const charName = (id) => names.get(id) ?? "Someone festive";
 /** Moods: idle, happy, sad, sleep. */
-export const pic = (id, mood = "idle", cls = "") => h("img.pic", { class: cls, alt: "", draggable: false, src: cache[id + mood] ??= characterURI(id, mood) });
+export const pic = (id, mood = "idle", cls = "") => h("img.pic", { class: cls, alt: "", draggable: false, "data-char": id, src: cache[id + mood] ??= characterURI(id, mood) });
 /** Icons first, then the words as one block, so Chinese sits beside the English or drops under it. */
 export const face = (label) => { const all = [label].flat(9), pics = all.filter((x) => x?.nodeName === "svg"); return [pics, h("span", {}, all.filter((x) => !pics.includes(x)))]; };
 export const btn = (label, cls, onClick, more = {}) => h("button.btn", { type: "button", class: cls, onClick, ...more }, face(label));
 export const ib = (name, label, onClick, more = {}) => h("button.ib", { type: "button", "aria-label": label, onClick, ...more }, icon(name));
 export const nth = (n) => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th");
 export const num = (n) => Number(n).toLocaleString("en");
-const KIND = [["", "All"], ["mash react timing hot", "Fast fingers"], ["choice guess number", "Quiz"], ["bluff draw caption", "Make it up"], ["vote imposter spot", "Votes and secrets"], ["room", "In the room"]];
-/** Search box, filter chips and a list that updates without losing the keyboard. */
-export function gameFinder(find, row, keep) {
-  const list = h("div.list"), chips = h("div.chips");
+/** A character with feelings: "win" celebrates, "lose" slumps under a snow cloud, "idle" blinks and breathes, any other mood is a still picture that bobs. */
+export function feel(id, mood, cls = "", small = false) {
+  const big = mood === "win" || mood === "lose", img = pic(id, big ? "idle" : mood, `${cls} ${big || mood === "idle" ? "" : "bob"}`);
+  if (big) img.act = () => emote(img, id, mood, { loop: mood === "win", small });
+  requestAnimationFrame(() => { if (!img.isConnected) return; if (mood === "idle") alive(img, id); img.act?.(); });
+  img.mood = big ? "idle" : mood;
+  return img;
+}
+/** Plays an emote, then goes back to celebrating or slumping if that is what it was doing. */
+export function playEmote(img, name) {
+  if (!img) return;
+  const turn = img.turn = (img.turn ?? 0) + 1;
+  emote(img, img.dataset.char, name, { after: img.mood ?? "happy" }).done.then(() => { if (img.isConnected && img.turn === turn) img.act?.(); });
+}
+/** 1st, 2nd and 3rd places as medals with a count. */
+export const medal = (place, label = place) => h("i.medal", { class: `m${place}` }, String(label));
+export const medals = (p) => h("span.medals", { "aria-label": `${p.first} first, ${p.second} second, ${p.third} third` }, [[1, p.first], [2, p.second], [3, p.third]].map(([k, n]) => h("span", { class: n ? "" : "none" }, medal(k), String(n))));
+/** Record between two people as [mine, theirs, draws]. */
+export const between = (s, a, b) => { const r = s.rivals.find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a)); return !r ? [0, 0, 0] : r.a === a ? [...r.wins, r.draws] : [r.wins[1], r.wins[0], r.draws]; };
+export const faceOff = (s, a, b, mid = "VS", mood = () => "idle") => { const one = (id) => { const p = s.players.find((x) => x.id === id); return h("div", {}, feel(p?.char, mood(id), id === s.me ? "star" : "", id !== s.me), h("b", {}, p?.name ?? "?")); }; return h("div.faceoff", {}, one(a), h("strong", {}, mid), one(b)); };
+export const BEST = [[1, "1 round"], [3, "Best of 3"], [5, "Best of 5"]];
+/** Pick a one-on-one game (or a surprise) and how long the match is. `m` is { game, bestOf }. */
+export function matchSetup(s, m, find) {
+  const list = h("div.list"), seg = h("div.seg.dark");
   const fill = () => {
-    const q = (find.q ?? "").toLowerCase(), hits = [...data.games.values()].filter((g) => (!find.kind || find.kind.split(" ").includes(g.type)) && `${g.name} ${g.tagline} ${g.nameZh ?? ""}`.toLowerCase().includes(q) && (!keep || keep(g)));
-    list.replaceChildren(...(hits.length ? hits.map(row) : [h("p", { style: { padding: "18px" } }, "No game matches that. Try another word.")]));
-    chips.replaceChildren(...KIND.map(([v, l]) => h("button.pill", { type: "button", "aria-pressed": String((find.kind ?? "") === v), onClick: () => { find.kind = v; const x = chips.scrollLeft; fill(); chips.scrollLeft = x; } }, l)));
+    seg.replaceChildren(...BEST.map(([n, l]) => h("button", { type: "button", "aria-pressed": String(m.bestOf === n), onClick: () => { m.bestOf = n; fill(); } }, l)));
+    const row = (id, ic, name, text) => h("button.row", { type: "button", class: m.game === id ? "mine" : "", "aria-pressed": String(m.game === id), onClick: () => { m.game = id; fill(); } }, h("span.gi", {}, ic), h("span.t", {}, h("b", {}, name), h("small", {}, text)), m.game === id && icon("check"));
+    list.replaceChildren(row(null, "🎲", "Surprise us", "The TV picks a game"), ...s.duelGames.map((id) => data.games.get(id)).filter(Boolean).map((g) => row(g.id, g.icon, gameName(g), gameTag(g))));
   };
   fill();
-  return [h("input.field", { type: "search", "aria-label": "Search games", placeholder: `Search ${data.games.size} games`, value: find.q ?? "", onInput: (e) => { find.q = e.target.value; fill(); } }), chips, list];
+  return [h("h3", {}, "How long?"), seg, h("h3", {}, "Which game?"), list];
 }

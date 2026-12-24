@@ -1,14 +1,14 @@
 import games from "../data/games.json";
-import characters from "../data/characters.json";
+import CHARACTER_IDS from "../data/character-ids.json";
 import { TYPES } from "./types.js";
 import { shuffle, clean } from "./util.js";
 import * as Score from "./scoring.js";
+import { suggestions } from "../public/suggest.js";
 
-const CHARACTER_IDS = characters.map((c) => c.id);
 const PLAYABLE = games.filter((g) => TYPES[g.type]);
 const card = (g) => ({ id: g.id, name: g.name, nameZh: g.nameZh, icon: g.icon, tagline: g.tagline, taglineZh: g.taglineZh,
   rules: g.rules ?? [], rulesZh: g.rulesZh, type: g.type,
-  tags: g.tags ?? [], minPlayers: g.minPlayers ?? 1, duel: !!g.duel });
+  tags: g.tags ?? [], minPlayers: g.minPlayers ?? 1, duel: !!g.duel, cat: g.cat, minutes: g.minutes });
 const CATALOG = PLAYABLE.map(card);
 /** Group games that also work for two, used only while there are no games marked `duel`. */
 const TWO_PLAYER_TYPES = ["mash", "choice", "guess", "number", "react", "timing"];
@@ -32,14 +32,19 @@ class Aborted extends Error {}
 
 /** One party. Holds every connection, profile and score, and runs one game at a time. */
 export class Room {
-  constructor(ctx) {
+  constructor(ctx, env) {
+    if (env?.LOG_WAKE) console.log("room awake");
     this.ctx = ctx;
     this.sockets = new Map(); // socket -> { role: "tv" | "phone", pid }
     this.s = null;            // saved state
     this.live = null;         // the step on screen now; not saved
     this.run = null;          // the running game
+    this.stepNo = Math.floor(Date.now() / 1000); // keeps rising after a sleep, so phones never mistake a new step for an old one
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('{"t":"ping"}', '{"t":"pong"}'));
     ctx.blockConcurrencyWhile(async () => {
       this.s = (await ctx.storage.get("state")) ?? this.fresh();
+      for (const ws of ctx.getWebSockets()) this.sockets.set(ws, ws.deserializeAttachment() ?? { role: null });
+      this.live = this.s.view ?? null;
     });
   }
 
@@ -51,22 +56,33 @@ export class Room {
 
   async fetch() {
     const [client, server] = Object.values(new WebSocketPair());
-    server.accept();
-    this.sockets.set(server, { role: null });
-    server.addEventListener("message", (e) => {
-      try { this.onMessage(server, JSON.parse(String(e.data).slice(0, 20000))); }
-      catch (err) { console.error("message failed", err); }
-    });
-    const gone = () => {
-      const c = this.sockets.get(server);
-      if (!this.sockets.delete(server)) return;
-      const p = this.s.players[c.pid];
-      if (p && !this.online(p.id)) { p.seen = Date.now(); this.save(); }
-      this.syncSoon();
-    };
-    server.addEventListener("close", gone);
-    server.addEventListener("error", gone);
+    this.ctx.acceptWebSocket(server);
+    this.mark(server, { role: null });
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  // Between games the room sleeps while everyone stays connected, and any message wakes it. A sleeping room
+  // forgets everything outside `this.s` and the note kept on each connection, and costs nothing.
+
+  webSocketMessage(ws, data) {
+    try { this.onMessage(ws, JSON.parse(String(data).slice(0, 20000))); }
+    catch (err) { console.error("message failed", err); }
+  }
+  webSocketClose(ws) {
+    const c = this.sockets.get(ws);
+    if (!this.sockets.delete(ws)) return;
+    const p = this.s.players[c.pid];
+    if (p && !this.online(p.id)) { p.seen = Date.now(); this.save(); }
+    this.syncSoon();
+  }
+  webSocketError(ws) { this.webSocketClose(ws); }
+
+  /** Changes what we know about a connection, and keeps it for when the room wakes up. */
+  mark(ws, changes) {
+    const c = { ...this.sockets.get(ws), ...changes };
+    this.sockets.set(ws, c);
+    try { ws.serializeAttachment(c); } catch {}
+    return c;
   }
 
   // ---------- connections ----------
@@ -75,7 +91,7 @@ export class Room {
   toTV(msg) { for (const [ws, c] of this.sockets) if (c.role === "tv") this.send(ws, msg); }
   toPlayer(pid, msg) { for (const [ws, c] of this.sockets) if (c.pid === pid) this.send(ws, msg); }
   online(pid) { for (const c of this.sockets.values()) if (c.pid === pid) return true; return false; }
-  playerBySecret(secret) { return Object.values(this.s.players).find((p) => p.secret === secret); }
+  playerBySecret(secret) { return secret && Object.values(this.s.players).find((p) => p.secret === secret); }
 
   onMessage(ws, m) {
     const c = this.sockets.get(ws);
@@ -84,21 +100,19 @@ export class Room {
     if (m.t === "tv") {
       if (!this.s.tvKey) { this.s.tvKey = String(m.key).slice(0, 64); this.save(); }
       if (m.key !== this.s.tvKey) return this.send(ws, { t: "denied" });
-      c.role = "tv";
+      this.mark(ws, { role: "tv" });
       return this.sync();
     }
     // A laptop that lost its key asks for this party back; the host says yes on their phone.
     if (m.t === "tvAsk") {
       if (!this.s.tvKey) return this.send(ws, { t: "noroom" });
-      c.asking = true;
+      this.mark(ws, { asking: true });
       this.send(ws, { t: "waiting" });
       return this.sync();
     }
     if (m.t === "hello") {
       if (!this.s.tvKey) return this.send(ws, { t: "noroom" });
-      c.role = "phone";
-      const p = this.playerBySecret(m.secret);
-      if (p) c.pid = p.id;
+      this.mark(ws, { role: "phone", pid: this.playerBySecret(m.secret)?.id });
       return this.sync();
     }
     if (m.t === "join" && c.role === "phone") return this.join(ws, c, m);
@@ -110,8 +124,9 @@ export class Room {
     if (m.t === "edit") return this.editProfile(c.pid, m);
     if (m.t === "in") return this.signup(c.pid, m.on !== false);
     if (m.t === "pick") return this.pickVote(c.pid, m.id);
-    if (m.t === "cheer") { const v = [0, 1, 2, 3].indexOf(m.v); if (v >= 0 && Date.now() - (c.cheeredAt ?? 0) > 400) { c.cheeredAt = Date.now(); this.toTV({ t: "cheer", pid: c.pid, v }); } return; }
+    if (m.t === "emote" || m.t === "cheer") return this.emote(c.pid, m);
     if (m.t === "wish") return this.wish(c.pid, m.id);
+    if (m.t === "love") return this.love(c.pid, m.id, m.on !== false);
     if (m.t === "challenge") return this.challenge(c.pid, m);
     if (m.t === "answer") return this.answerChallenge(c.pid, m);
     if (m.t === "act") return this.live?.onAct?.(c.pid, m.v, m.step);
@@ -133,10 +148,10 @@ export class Room {
     if (same && (this.online(same.id) || !m.reclaim)) {
       return this.send(ws, { t: "nametaken", name: same.name, char: same.char, canReclaim: !this.online(same.id) });
     }
-    if (same) { same.secret = secret; c.pid = same.id; }
+    if (same) { same.secret = secret; this.mark(ws, { pid: same.id }); }
     else {
       const p = this.addPlayer(name, m.char, secret);
-      c.pid = p.id;
+      this.mark(ws, { pid: p.id });
       if (!this.s.hostId) this.s.hostId = p.id;
     }
     this.save();
@@ -158,6 +173,16 @@ export class Room {
     this.sync();
   }
 
+  /** A guest's character acts on the TV. `to` aims it at someone. Too many too fast are dropped. */
+  emote(pid, m) {
+    if (this.s.emotes === false) return;
+    const cheer = m.t === "cheer", now = Date.now(), last = (this.emoted ??= new Map()), key = `${m.t}/${pid}`;
+    if (cheer ? ![0, 1, 2, 3].includes(m.v) : !/^[a-z-]{2,20}$/.test(m.v)) return;
+    if (now - (last.get(key) ?? 0) < (cheer ? 400 : 1200)) return;
+    last.set(key, now);
+    this.toTV({ t: m.t, pid, v: m.v, to: typeof m.to === "string" && Object.hasOwn(this.s.players, m.to) ? m.to : undefined });
+  }
+
   /** A guest asks for a game, or takes it back. The host sees the hearts. */
   wish(pid, id) {
     if (!PLAYABLE.some((g) => g.id === id)) return;
@@ -166,6 +191,24 @@ export class Room {
     if (!w.length) delete all[id];
     this.save();
     this.syncSoon();
+  }
+
+  /** A heart for a game that was played tonight, from anyone, also those who only watched. */
+  love(pid, id, on) {
+    if (!this.s.played.includes(id)) return;
+    const all = (this.s.loves ??= {}), rest = (all[id] ?? []).filter((x) => x !== pid);
+    if (on) rest.push(pid);
+    if (rest.length) all[id] = rest; else delete all[id];
+    this.save();
+    this.syncSoon();
+  }
+
+  /** Games like the loved ones, once a few others have been played in between. In a crowd one heart is not enough. */
+  suggest() {
+    const { loves = {}, played, queue = [], custom, family } = this.s, crowd = Object.keys(this.s.players).length;
+    const key = JSON.stringify([loves, played.length, queue, family, crowd, Object.keys(custom).filter((id) => custom[id].off)]);
+    if (this.suggested?.key !== key) this.suggested = { key, list: suggestions({ all: CATALOG, pool: this.catalog().filter((g) => !g.duel && !queue.includes(g.id) && g.minPlayers <= crowd), played, loves, enough: crowd > 3 ? 2 : 1 }) };
+    return this.suggested.list;
   }
 
   // ---------- host ----------
@@ -184,17 +227,18 @@ export class Room {
         const q = (this.s.queue ??= []), i = q.indexOf(m.game);
         if (m.cmd === "queueUp") { if (i > 0) [q[i - 1], q[i]] = [q[i], q[i - 1]]; }
         else if (i >= 0) q.splice(i, 1);
-        else if (PLAYABLE.some((g) => g.id === m.game)) q.push(m.game);
+        else if (PLAYABLE.some((g) => g.id === m.game && !g.duel)) q.push(m.game);
         break;
       }
       case "tvAnswer":
-        for (const [ws, c] of this.sockets) if (c.asking) { c.asking = false; this.send(ws, m.yes ? { t: "tvKey", key: this.s.tvKey } : { t: "denied" }); }
+        for (const [ws, c] of this.sockets) if (c.asking) { this.mark(ws, { asking: false }); this.send(ws, m.yes ? { t: "tvKey", key: this.s.tvKey } : { t: "denied" }); }
         return this.sync();
-      case "double": this.double = !this.double; return this.sync();
+      case "double": this.s.double = !this.s.double; break;
+      case "emotes": this.s.emotes = this.s.emotes === false; break;
       case "family": this.s.family = !this.s.family; break;
-      case "board": if (!this.run) this.live = { screen: "board" }; break;
-      case "awards": if (!this.run) this.live = { screen: "awards", awards: this.awards() }; break;
-      case "lobby": if (!this.run) this.live = null; break;
+      case "board": if (!this.run) this.show({ screen: "board" }); break;
+      case "awards": if (!this.run) this.show({ screen: "awards", awards: this.awards() }); break;
+      case "lobby": if (!this.run) this.show(null); break;
       case "custom": {
         if (!PLAYABLE.some((g) => g.id === m.game)) return;
         const c = (this.s.custom[m.game] ??= {});
@@ -222,6 +266,8 @@ export class Room {
       case "medal": if (p && [1, 2, 3].includes(m.place) && Math.abs(m.by) === 1) Score.recordFix(this.s, p.id, m.place, m.by); break;
       case "undo": if (!this.run) Score.undoLast(this.s); break;
       case "duel": {
+        // The host's choice replaces a match these two already had waiting.
+        for (const o of Score.openDuels(this.s)) if ([o.from, o.to].includes(m.a) && [o.from, o.to].includes(m.b)) Score.dropDuel(this.s, o.id);
         const d = Score.challenge(this.s, m.a, m.b, { game: this.duelGame(m.game), bestOf: m.bestOf, ready: true });
         if (!d) return this.toHost({ t: "toast", text: "他们已经有一场挑战在等 Those two already have a challenge waiting" });
         if (!this.run) return this.startDuel(d.id);
@@ -229,7 +275,7 @@ export class Room {
       }
       case "duelStart": return this.startDuel(m.id);
       case "duelDrop": Score.dropDuel(this.s, m.id); break;
-      case "duelBoard": if (!this.run) this.live = { screen: "duelboard" }; break;
+      case "duelBoard": if (!this.run) this.show({ screen: "duelboard" }); break;
       case "add": {
         const name = clean(m.name, 14);
         if (name && !Object.values(this.s.players).some((o) => o.name.toLowerCase() === name.toLowerCase())) this.addPlayer(name);
@@ -239,11 +285,12 @@ export class Room {
       case "resetScores":
         Score.resetScores(this.s);
         this.s.played = [];
+        this.s.loves = {};
         break;
       case "deleteParty":
         this.stopGame();
         this.s = { ...this.fresh(), tvKey: this.s.tvKey };
-        for (const c of this.sockets.values()) c.pid = undefined;
+        for (const ws of this.sockets.keys()) this.mark(ws, { pid: undefined });
         break;
       default: return;
     }
@@ -254,8 +301,9 @@ export class Room {
   removePlayer(pid) {
     if (this.run?.duel && this.run.players.has(pid)) this.stopGame();
     delete this.s.players[pid];
+    for (const [id, who] of Object.entries(this.s.loves ?? {})) if (who.includes(pid)) { const rest = who.filter((x) => x !== pid); if (rest.length) this.s.loves[id] = rest; else delete this.s.loves[id]; }
     this.run?.players.delete(pid);
-    for (const c of this.sockets.values()) if (c.pid === pid) c.pid = undefined;
+    for (const [ws, c] of this.sockets) if (c.pid === pid) this.mark(ws, { pid: undefined });
     if (this.s.hostId === pid) this.s.hostId = Object.values(this.s.players).find((q) => !q.noPhone && this.online(q.id))?.id ?? null;
     this.live?.check?.();
   }
@@ -286,7 +334,9 @@ export class Room {
     const recent = new Set(this.s.played.slice(-10));
     const pool = this.catalog();
     const fresh = pool.filter((g) => !recent.has(g.id));
-    const choices = shuffle(fresh.length >= 3 ? fresh : pool).slice(0, 3);
+    const idea = this.suggest()[0], liked = idea && pool.find((g) => g.id === idea.id);
+    const others = shuffle((fresh.length >= 3 ? fresh : pool).filter((g) => g !== liked)).slice(0, liked ? 2 : 3);
+    const choices = liked ? shuffle([...others, { ...liked, because: idea.because }]) : others;
     const votes = new Map();
     await this.guard(async () => {
       await this.step({ screen: "ballot", choices, votes: {} }, 20, (pid, v) => {
@@ -308,10 +358,20 @@ export class Room {
     this.syncSoon();
   }
 
+  /** What the TV shows between games. */
+  show(view) { this.live = this.s.view = view; this.save(); }
+
   /** Runs a scripted sequence; the host can stop it at any point. */
   async guard(script) {
     const run = { players: new Set(), stopped: false };
     this.run = run;
+    this.s.view = null;
+    // The timer keeps the room awake, so a paused game is not lost. A game everyone has left ends by itself.
+    let empty = 0;
+    const awake = setInterval(() => {
+      empty = this.sockets.size ? 0 : empty + 1;
+      if (empty >= 15 || Date.now() - (this.live?.pausedAt ?? Date.now()) > 3 * 3600e3) this.stopGame();
+    }, 20000);
     let after;
     try { after = await script(run); }
     catch (err) {
@@ -320,13 +380,14 @@ export class Room {
         this.toTV({ t: "toast", text: "游戏出了点问题，分数没事 That game hit a snag. Scores are safe." });
       }
     }
-    if (this.run === run) { this.run = null; this.live = after ? this.live : null; }
+    clearInterval(awake);
+    if (this.run === run) { this.run = null; this.live = null; }
     after?.();
     this.sync();
   }
 
   stopGame() {
-    if (!this.run) { this.live = null; return this.sync(); }
+    if (!this.run) { this.show(null); return this.sync(); }
     this.run.stopped = true;
     this.live?.abort?.();
   }
@@ -341,9 +402,10 @@ export class Room {
     return this.guard(async (run) => {
       const info = card(def);
       run.def = def;
-      for (;;) {
+      for (let tries = 1; ; tries++) {
         await this.step({ screen: "signup", game: info }, 25);
         if (run.players.size >= info.minPlayers) break;
+        if (tries === 6) throw new Aborted();
         this.toTV({ t: "toast", text: `至少要 ${info.minPlayers} 个人 Needs ${info.minPlayers} players` });
       }
       await this.step({ screen: "intro", game: info }, 15);
@@ -352,13 +414,13 @@ export class Room {
       await TYPES[def.type](g);
 
       const rows = Score.rankGame(g.results());
-      Score.recordGroup(this.s, def.id, rows, this.double ? 2 : 1);
+      Score.recordGroup(this.s, def.id, rows, this.s.double ? 2 : 1);
       this.s.played.push(def.id);
-      const double = this.double;
-      this.double = false;
+      const double = !!this.s.double;
+      this.s.double = false;
       this.save();
       await this.step({ screen: "result", game: info, rows, double, unit: g.unit }, 14);
-      return () => { this.live = { screen: "board" }; };
+      return () => this.show({ screen: "board" });
     });
   }
 
@@ -419,7 +481,7 @@ export class Room {
       duel.after = Score.headToHead(this.s, a, b);
       this.save();
       await this.step({ screen: "duelresult", game: info, unit: g.unit }, 14);
-      return () => { this.live = { screen: "duelboard" }; };
+      return () => this.show({ screen: "duelboard" });
     });
   }
 
@@ -428,7 +490,7 @@ export class Room {
     if (this.run?.stopped) return Promise.reject(new Aborted());
     return new Promise((resolve, reject) => {
       let timer;
-      const live = { ...fields, step: (this.stepNo = (this.stepNo ?? 0) + 1), startedAt: Date.now(), deadline: Date.now() + seconds * 1000, seconds };
+      const live = { ...fields, step: (++this.stepNo), startedAt: Date.now(), deadline: Date.now() + seconds * 1000, seconds };
       const end = (fn) => (v) => { clearTimeout(timer); live.finish = live.skip = live.abort = () => {}; live.onAct = undefined; fn(v); };
       live.finish = live.skip = end(resolve);
       live.hold = () => clearTimeout(timer);
@@ -469,10 +531,10 @@ export class Room {
     const l = this.live;
     const now = Date.now();
     const base = {
-      t: "state", now, players, hostId: this.s.hostId, family: this.s.family, double: !!this.double, running: !!this.run,
+      t: "state", now, players, hostId: this.s.hostId, family: this.s.family, double: !!this.s.double, running: !!this.run,
       screen: l?.screen ?? "lobby", off: Object.keys(this.s.custom).filter((id) => this.s.custom[id].off), step: l?.step ?? 0, left: l?.deadline ? l.deadline - (l.pausedAt ?? now) : null, seconds: l?.seconds,
       paused: !!l?.pausedAt, game: l?.game ?? (this.run?.def && card(this.run.def)), playing: this.run ? [...this.run.players] : [],
-      choices: l?.choices, votes: l?.votes, rows: l?.rows, awards: l?.awards, cheers: true, wishes: this.s.wishes ?? {}, queue: this.s.queue ?? [], unit: l?.unit, wasDouble: l?.double,
+      choices: l?.choices, votes: l?.votes, rows: l?.rows, awards: l?.awards, cheers: this.s.emotes !== false, emotes: this.s.emotes !== false, wishes: this.s.wishes ?? {}, loves: this.s.loves ?? {}, played: this.s.played, last: this.s.played.at(-1) ?? null, suggest: this.suggest(), queue: this.s.queue ?? [], unit: l?.unit, wasDouble: l?.double,
       won: l?.won, duel: this.run?.duel, rivals: Score.rivalries(this.s), duelGames: this.duelCatalog().map((g) => g.id),
       challenges: Score.openDuels(this.s, now).map((d) => ({ ...d, left: d.status === "asked" ? d.at + Score.ASK_MS - now : null })),
     };

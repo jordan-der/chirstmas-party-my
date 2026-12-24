@@ -1,6 +1,7 @@
-import { data, connect, snow, paintStroke, clearCanvas, inks, ranked } from "./common.js";
+import { data, connect, snow, paintStroke, clearCanvas, inks } from "./common.js";
 import { hostPanel } from "./host.js";
-import { h, lines, face, toast, gameName, gameTag, gameRules, icon, shape, pic, btn, ib, nth, num, charName, CHARACTERS, gameFinder } from "./kit.js";
+import { gameFinder, loveCard } from "./finder.js";
+import { h, lines, face, toast, gameName, gameTag, gameRules, icon, shape, pic, btn, ib, nth, num, charName, CHARACTERS, medal, medals, EMOTES, playEmote, feel, between, faceOff, matchSetup } from "./kit.js";
 
 const code = location.pathname.slice(1).toUpperCase();
 const app = document.getElementById("app");
@@ -11,6 +12,7 @@ if (!secret) store.set("secret", secret = Array.from(crypto.getRandomValues(new 
 
 let s, tab = location.hash === "#host" ? "host" : "play", drawn = "", cleanup = () => {}, motion = false;
 let picking = false, reading = null, answered = "", lastStep = 0;
+let aiming = false, looking = null, asking = null, finding = false, boardOf = "group"; // the person on screen, a challenge being set up, choosing who to challenge
 const draft = { name: store.get("name") ?? "", char: null }, find = {}, findChar = { q: "", group: "" };
 // Phones draw characters from characters.js, so they skip the 1 MB characters.json.
 for (const g of await fetch("/catalog.json").then((r) => r.json())) data.games.set(g.id, g);
@@ -24,7 +26,13 @@ const me = () => s?.players.find((p) => p.id === s.me);
 const hostName = () => s.players.find((p) => p.id === s.hostId)?.name ?? "The host";
 const act = (v) => send({ t: "act", v, step: s.step });
 const buzz = (n) => navigator.vibrate?.(n);
-const place = (p = me()) => ranked(s.players).filter((x) => x.score > p.score).length + 1;
+const player = (id) => s.players.find((p) => p.id === id);
+const isMe = (id) => id === s.me;
+const inDuel = () => !!s.duel && s.duel.a !== undefined;
+/** A challenge someone sent me that waits for an answer, and the one I sent. */
+const incoming = () => s.challenges.find((c) => isMe(c.to) && c.status === "asked");
+const outgoing = () => s.challenges.find((c) => isMe(c.from));
+const home1 = () => { looking = asking = reading = null; finding = aiming = false; };
 const redraw = () => { drawn = ""; draw(); };
 
 const hostRoot = h("div");
@@ -33,7 +41,7 @@ const updateHost = hostPanel(hostRoot, send);
 let autoJoined = !as;
 function onMessage(m) {
   if (m.t === "state" && !m.me && !autoJoined) { autoJoined = true; return send({ t: "join", name: new URLSearchParams(location.search).get("name") ?? "Guest", secret }); }
-  if (m.t === "state") { s = m; s.at = Date.now(); if (s.step !== lastStep) { lastStep = s.step; answered = ""; if (["signup", "ballot"].includes(s.screen) && me() && tab !== "host") { tab = "play"; picking = false; reading = null; } } return draw(); }
+  if (m.t === "state") { s = m; s.at = Date.now(); if (s.step !== lastStep) { lastStep = s.step; answered = ""; if (["signup", "ballot"].includes(s.screen) && me() && tab !== "host") { tab = "play"; picking = false; home1(); } } return draw(); }
   if (m.t === "toast" || m.t === "error") return toast(m.text);
   if (m.t === "nope") {
     const i = app.querySelector("form .field"), box = app.querySelector(".tried");
@@ -43,7 +51,7 @@ function onMessage(m) {
   if (m.t === "noroom") return app.replaceChildren(h("div.main.flush", {}, hero("snowman", "sleep", "No party here yet", `Check the code on the TV. You opened ${code}.`)));
   if (m.t === "nametaken") {
     if (!m.canReclaim) return toast(`${m.name} is already here. Try another name.`);
-    app.replaceChildren(h("div.main.flush", {}, hero(m.char, "happy", `Are you ${m.name}?`, `${m.name} joined earlier on another phone. Your points will still be there.`,
+    app.replaceChildren(h("div.main.flush", {}, hero(m.char, "happy", `Are you ${m.name}?`, `${m.name} joined earlier on another phone. Your medals will still be there.`,
       btn("Yes, that's me", "", () => send({ t: "join", name: m.name, secret, reclaim: true })), h("button.link", { onClick: redraw }, "No, I'll pick another name"))));
   }
 }
@@ -59,32 +67,50 @@ const top = (title, ...right) => h("header.top", {}, h("h2", {}, title), right);
 const clock = () => s.left != null && !s.paused && h("span.clock", { "data-until": s.at + s.left, "aria-label": "Seconds left" }, Math.ceil(s.left / 1000));
 setInterval(() => document.querySelectorAll(".clock").forEach((c) => c.classList.toggle("low", c.dataset.until - Date.now() < 5000)), 400);
 /** A character on a snowbank with a headline, a line of text and anything else. */
-const hero = (char, mood, title, text, ...more) => h("div.hero.grow", {}, pic(char, mood, mood === "happy" ? "cheer" : mood === "idle" ? "bob" : ""), h("div.bank", {}, h("div", {}, h("h1", {}, title), text && h("p", {}, text)), more));
-const cheers = () => s.cheers && h("div", {}, h("div.cheers", {}, [["❄️", "Snowball"], ["👏", "Clap"], ["😂", "Laugh"], ["🎉", "Cheer"]].map(([e, l], i) => h("button", { type: "button", onClick: (ev) => {
-  const r = ev.currentTarget.getBoundingClientRect(), f = h("i.fly", { style: { left: r.left + 14 + "px", top: r.top + "px" } }, e);
-  document.body.append(f); setTimeout(() => f.remove(), 900); buzz(20); send({ t: "cheer", v: i });
-} }, h("span", {}, e), l))));
+const hero = (char, mood, title, text, ...more) => h("div.hero.grow", {}, feel(char, mood, "star"), h("div.bank", {}, h("div", {}, h("h1", {}, title), text && h("p", {}, text)), more));
+let rest = 0;
+/** For when hands are free: make my character do something here and on the TV, throw snowballs, and cheer for a side in a match. */
+function emotes() {
+  if (s.emotes === false) return;
+  const tray = h("div.tray"), others = s.players.filter((x) => !isMe(x.id)), sides = inDuel() && !isMe(s.duel.a) && !isMe(s.duel.b) && s.screen !== "duelresult" && [s.duel.a, s.duel.b].map(player).filter(Boolean);
+  /** The server takes one emote every 1.2 seconds and one cheer every 0.4, so the buttons rest that long. */
+  const tap = (ms, m, then) => (ev) => { if (Date.now() < rest) return; rest = Date.now() + ms; buzz(20); send(m); then?.(ev.currentTarget); tray.classList.add("rest"); setTimeout(() => tray.classList.remove("rest"), ms); };
+  const throwIt = (b) => { const box = b.getBoundingClientRect(), f = h("i.fly", { style: { left: `${box.left + box.width / 2 - 24}px`, top: `${box.top}px` } }, "❄️"); document.body.append(f); setTimeout(() => f.remove(), 900); };
+  const flip = (v) => () => { aiming = v; fill(); };
+  const fill = () => tray.replaceChildren(...(aiming ? [
+    h("div.aim", {}, h("b", {}, "Tap who to hit"), ib("x", "Stop throwing", flip(false))),
+    h("div.targets", {}, h("button", { type: "button", onClick: tap(400, { t: "cheer", v: 0 }, throwIt) }, h("span.gi", {}, "📺"), "Whole TV"), others.map((p) => h("button", { type: "button", onClick: tap(400, { t: "cheer", v: 0, to: p.id }, throwIt) }, pic(p.char), p.name))),
+  ] : [
+    sides && h("div.two", {}, sides.map((p, i) => btn(`Cheer for ${p.name}`, `sm ${i ? "pine" : "berry"}`, tap(400, { t: "cheer", v: 1, to: p.id })))),
+    h("div.emotes", { role: "group", "aria-label": "Make your character move" }, EMOTES.map((e) => h("button", { type: "button", onClick: tap(1200, { t: "emote", v: e.id }, () => playEmote(app.querySelector(".star"), e.id)) }, h("span", {}, e.icon), e.name, h("i.zh", { lang: "zh-Hans" }, e.nameZh)))),
+    btn("❄️ Throw snowballs", "sm plain", flip(true)),
+  ]).filter(Boolean));
+  fill();
+  return tray;
+}
 
 function draw() {
   if (!s) return;
   updateHost(s);
-  const p = me(), playing = s.playing.includes(s.me);
-  const busy = p && (["signup", "ballot", "awards"].includes(s.screen) || (playing && ["intro", "play", "result"].includes(s.screen)));
-  const full = p && s.screen === "play" && playing && tab !== "host"; // no tab bar while playing, so thumbs can't slip
-  if (full) { picking = false; if (tab !== "host") tab = "play"; }
-  const showing = !p ? "join" : picking ? "picker" : tab !== "play" ? tab : busy ? "stage" : "home";
-  const key = JSON.stringify([showing, picking, reading, s.host, s.screen, full, showing === "host" ? 0 : [s.step, s.paused],
+  const p = me(), playing = s.playing.includes(s.me), voting = s.screen === "play" && !playing && s.ui && s.ui.ui !== "look"; // watchers can vote in a match
+  const busy = p && (["signup", "ballot", "awards", "versus", "duelround", "duelresult"].includes(s.screen) || voting || (playing && ["intro", "play", "result"].includes(s.screen)));
+  const full = p && s.screen === "play" && (playing || voting) && tab !== "host"; // no tab bar while playing, so thumbs can't slip
+  if (full) { picking = false; home1(); tab = "play"; }
+  const asked = p && !full && !picking && !asking && tab !== "host" && !["signup", "ballot"].includes(s.screen) && !(playing && s.running) && incoming();
+  const showing = !p ? "join" : picking ? "picker" : asked ? "invited" : asking ? "setup" : looking ? "person" : finding ? "rivals" : tab !== "play" ? tab : busy ? "stage" : "home";
+  const key = JSON.stringify([showing, picking, reading, looking, boardOf, asked?.id, asking && [asking.to, s.duelGames], ["home", "person"].includes(showing) && [s.challenges.map((c) => [c.id, c.status]), s.duel && s.playing], s.host, s.screen, full, showing === "host" ? 0 : [s.step, s.paused],
     ["stage"].includes(showing) ? [s.ui && { ...s.ui, strokes: 0 }, playing, s.votes, s.screen === "signup" && s.playing] : 0,
-    ["board", "me", "home", "join", "picker"].includes(showing) ? s.players.map((x) => [x.name, x.char, x.score]) : 0, showing === "games" ? [s.off, s.wishes] : 0]);
+    ["board", "me", "home", "join", "picker", "person", "rivals"].includes(showing) ? [s.players.map(({ online, ...x }) => x), s.history?.length] : 0, showing === "games" ? [s.off, s.wishes] : 0, ["games", "home", "stage"].includes(showing) ? [s.loves, s.last, s.played] : 0]);
   if (showing === "host") document.getElementById("here")?.replaceChildren(...lines(`${s.players.length} here`));
   if (key === drawn) return;
   const old = app.querySelector(".main"), same = app.dataset.view === showing, y = same ? old?.scrollTop : 0;
   const focus = same && document.activeElement?.id, value = focus && document.activeElement.value;
   drawn = key; app.dataset.view = showing;
   cleanup(); cleanup = () => {};
-  const view = { join, picker, stage, home, board, games, me: profile, host }[showing]();
-  const tabs = p && !picking && !full && h("nav", { "aria-label": "Main" }, [["play", "Play"], ["board", "Scores"], ["games", "Games"], ["me", "Me"], s.host && ["host", "Host"]].filter(Boolean).map(([id, label]) =>
-    h("button", { type: "button", "data-tab": id, "aria-current": tab === id ? "page" : null, onClick: () => { tab = id; reading = null; redraw(); } }, icon(id), label)));
+  const view = { join, picker, stage, home, board, games, me: profile, host, invited, setup, person, rivals }[showing]();
+  const tabs = p && !picking && !full && !asking && !asked && h("nav", { "aria-label": "Main" }, [["play", "Play"], ["board", "Scores"], ["games", "Games"], ["me", "Me"], s.host && ["host", "Host"]].filter(Boolean).map(([id, label]) =>
+    h("button", { type: "button", "data-tab": id, "aria-current": tab === id ? "page" : null, onClick: () => { tab = id; home1(); redraw(); } }, icon(id), label)));
+  document.querySelectorAll("body > div[aria-hidden]").forEach((x) => x.remove()); // stars and confetti left over from the last screen
   app.replaceChildren(...[view, tabs].flat().filter(Boolean));
   const main = app.querySelector(".main"); if (main && y) main.scrollTop = y;
   if (focus) { const f = document.getElementById(focus); if (f) { f.focus(); f.value = value; } }
@@ -104,7 +130,7 @@ function join() {
     h("div.hero.grow", {}, who, h("div.bank", {}, name,
       h("div.dice", {}, btn([icon("dice"), "Surprise me"], "sm plain", () => { draft.char = randomChar(); who.src = pic(draft.char).src; name.textContent = charName(draft.char); }), btn(`See all ${CHARACTERS.length}`, "sm plain", () => { picking = true; redraw(); })),
       h("input.field.centre", { id: "name", placeholder: "Your name", "aria-label": "Your name", maxLength: 14, autocomplete: "off", value: draft.name, onInput: (e) => { draft.name = e.target.value; } }),
-      h("button.btn.berry.capped", { type: "submit" }, face("I'm here!")), h("p", {}, "Lost your place? Type the same name to get your points back."))));
+      h("button.btn.berry.capped", { type: "submit" }, face("I'm here!")), h("p", {}, "Lost your place? Type the same name to get your medals back."))));
 }
 
 function picker() {
@@ -126,32 +152,73 @@ function picker() {
 
 // ---------- tabs ----------
 
-const points = () => h("span.pill", {}, `${num(me().score)} pts`);
+const back = (title, fn, ...right) => h("header.top", {}, ib("back", "Back", () => { fn(); redraw(); }), h("h2", {}, title), right);
+const wins = () => h("span.pill", {}, medal(1), String(me().first));
+const status = (c) => { const other = player(isMe(c.from) ? c.to : c.from); return c.status === "ready" ? `${other?.name} said yes! ${hostName()} will start it.` : `Waiting for ${other?.name} to answer`; };
+/** The heart for the game that just ended, while its result or the leaderboard is up. */
+const love = () => ["result", "duelresult", "board", "duelboard"].includes(s.screen) && loveCard(s, send);
 function home() {
-  const p = me(), on = s.running && s.game;
-  const [mood, title, text] = s.paused ? ["sleep", "Paused", "Back in a moment"] : on ? ["sleep", "You're watching this one", "Join in when the next game comes up."] : ["idle", "You're in the party!", `${hostName()} is choosing the next game. Watch the TV.`];
-  return [top(on ? gameName(s.game) : `Hi, ${p.name}`, points()), h("div.main.flush", {}, hero(p.char, mood, title, text, cheers()))];
+  const p = me(), on = s.running && s.game, mine = s.challenges.filter((c) => (isMe(c.from) || (isMe(c.to) && c.status === "ready")));
+  const [mood, title, text] = s.paused ? ["sleep", "Paused", "Back in a moment"] : inDuel() ? ["happy", `${player(s.duel.a)?.name} vs ${player(s.duel.b)?.name}`, "Watch the TV and cheer for your favourite."] : on ? ["sleep", "You're watching this one", "Join in when the next game comes up."] : ["idle", "You're in the party!", `${hostName()} is choosing the next game. Watch the TV.`];
+  return [top(on ? gameName(s.game) : `Hi, ${p.name}`, wins()), h("div.main.flush", {}, hero(p.char, mood, title, text, love(), on && emotes(),
+    mine.map((c) => h("div.note", { class: c.status === "ready" ? "good" : "" }, icon("duel"), h("span", {}, status(c)), isMe(c.from) && btn("Cancel", "sm plain", () => send({ t: "answer", id: c.id, yes: false })))),
+    !outgoing() && s.players.length > 1 && btn([icon("duel"), "Challenge someone"], "", () => { finding = true; redraw(); }), !on && emotes()))];
 }
+const moved = (p) => p.was && p.rank && p.was !== p.rank && h("span", { class: p.rank < p.was ? "up" : "down", "aria-label": p.rank < p.was ? "Moved up" : "Moved down" }, p.rank < p.was ? "▲" : "▼");
+const look = (p) => () => { looking = p.id; redraw(); };
 function board() {
-  const row = (p) => h("div.row", { class: p.id === s.me ? "mine" : "" }, h("span.n.pos", {}, place(p)), pic(p.char, place(p) === 1 && p.score ? "happy" : "idle"), h("span.t", {}, h("b", {}, p.name)), h("span.n", {}, num(p.score)));
-  const all = ranked(s.players);
-  return [top("Leaderboard"), h("div.main", {}, all.indexOf(me()) > 5 && h("div.list", {}, row(me())), h("div.list", {}, all.map(row)))];
+  const duel = boardOf === "duel", list = duel ? [...s.players].sort((a, b) => (a.duel.rank ?? 999) - (b.duel.rank ?? 999)) : s.players;
+  const row = (p) => { const rank = duel ? p.duel.rank : p.rank; return h("button.row", { type: "button", class: isMe(p.id) ? "mine" : "", onClick: isMe(p.id) ? () => { tab = "me"; redraw(); } : look(p) }, h("span.n.pos", {}, String(rank ?? "–"), !duel && moved(p)), pic(p.char, rank === 1 ? "happy" : "idle"),
+    h("span.t", {}, h("b", {}, p.name), duel ? h("small", {}, p.duel.rank ? `${p.duel.won} won, ${p.duel.lost} lost` : "No matches yet") : medals(p)), duel && p.duel.streak > 1 && h("span.pill", {}, `🔥 ${p.duel.streak}`), !isMe(p.id) && h("span.go", {}, icon("duel"))); };
+  return [top("Leaderboard"), h("div.main", {}, h("div.seg.dark", {}, [["group", "Everyone"], ["duel", "One-on-one"]].map(([v, l]) => h("button", { type: "button", "aria-pressed": String(boardOf === v), onClick: () => { boardOf = v; redraw(); } }, l))),
+    h("p.centre", {}, duel ? "Most one-on-one wins" : "Most 1st places"), list.indexOf(me()) > 4 && h("div.list", {}, row(me())), h("div.list", {}, list.map(row)))];
 }
+
+// ---------- one-on-one ----------
+
+const start = (id) => { asking = { to: id, game: null, bestOf: 1 }; redraw(); };
+function rivals() {
+  const row = (p) => { const [w, l] = between(s, s.me, p.id); return h("button.row", { type: "button", onClick: () => start(p.id) }, pic(p.char), h("span.t", {}, h("b", {}, p.name), w + l > 0 ? h("small", {}, `You ${w} : ${l} them`) : medals(p)), h("span.go", {}, icon("duel"))); };
+  const best = s.targets.map(player).filter(Boolean), rest = s.players.filter((p) => !isMe(p.id) && !best.includes(p));
+  return [back("Who do you want to challenge?", () => { finding = false; }), h("div.main", {}, best.length > 0 && [h("h3", {}, "Beat the best"), h("div.list", {}, best.map(row))], h("h3", {}, best.length ? "Everyone else" : "Everyone"), h("div.list", {}, rest.map(row)))];
+}
+function person() {
+  const p = player(looking); if (!p) { looking = null; return board(); }
+  const [w, l, d] = between(s, s.me, p.id), busy = outgoing() || s.challenges.some((c) => isMe(c.to) && c.from === p.id);
+  return [back(p.name, () => { looking = null; }), h("div.main.flush", {}, hero(p.char, p.rank === 1 ? "happy" : "idle", p.name, charName(p.char), places(p),
+    h("div.note", {}, h("span", {}, w + l + d ? `You ${w} : ${l} ${p.name}` : "You two haven't played yet")), busy ? h("p.strong", {}, "You already have a challenge waiting.") : btn([icon("duel"), `Challenge ${p.name}`], "berry", () => start(p.id))))];
+}
+function setup() {
+  const p = player(asking.to); if (!p) { asking = null; return home(); }
+  return [back("One-on-one", () => { asking = null; }), h("div.main", {}, faceOff(s, s.me, p.id), matchSetup(s, asking)),
+    h("footer.foot", {}, btn([icon("duel"), "Send the challenge"], "berry wide", () => { buzz(30); send({ t: "challenge", to: asking.to, game: asking.game ?? undefined, bestOf: asking.bestOf }); home1(); tab = "play"; redraw(); }))];
+}
+function invited() {
+  const c = incoming(), from = player(c.from), g = c.game && data.games.get(c.game), [w, l] = between(s, s.me, c.from), say = (yes) => () => { buzz(30); send({ t: "answer", id: c.id, yes }); };
+  return [top("One-on-one"), h("div.main.flush", {}, hero(from.char, "happy", `${from.name} challenges you!`, w + l ? `You ${w} : ${l} ${from.name}` : "Your first match together",
+    h("div.note", {}, h("span.gi", {}, g?.icon ?? "🎲"), h("span", {}, g ? gameName(g) : "Surprise game", h("br"), c.bestOf > 1 ? `Best of ${c.bestOf}` : "1 round")), btn("Bring it on!", "berry capped", say(true)), btn("Not now", "plain", say(false))))];
+}
+const places = (p) => h("div.stats", {}, [[1, p.first, "1st places"], [2, p.second, "2nd places"], [3, p.third, "3rd places"]].map(([k, n, l]) => h("div", {}, medal(k), h("b", {}, String(n)), l)));
 function games() {
   const want = (id) => s.wishes?.[id] ?? [];
   if (reading) {
     const g = data.games.get(reading), on = want(g.id).includes(s.me);
     return [h("header.top", {}, ib("back", "Back to games", () => { reading = null; redraw(); }), h("h2", {}, gameName(g))), h("div.main", {}, h("div.gi.big", {}, g.icon), h("p.centre.strong", {}, gameTag(g)),
-      h("div.card", {}, h("h3", {}, "How to play"), gameRules(g), h("p", {}, `${g.minPlayers} or more players. No limit.`)),
-      s.wishes && [btn([icon("heart"), on ? "You asked for this" : "I want to play this"], on ? "" : "berry", () => { buzz(20); send({ t: "wish", id: g.id }); }), h("p.centre", {}, want(g.id).length ? `${want(g.id).length} asked for it. ` : "", `${hostName()} picks what's next.`)])];
+      h("div.card", {}, h("h3", {}, "How to play"), gameRules(g), h("p", {}, g.duel ? "For two players" : `${g.minPlayers} or more players. No limit.`)), loveCard(s, send, g.id),
+      g.duel ? btn([icon("duel"), "Challenge someone"], "", () => { reading = null; finding = true; redraw(); }) : s.wishes && [btn([icon("hand"), on ? "You asked for this" : "I want to play this"], on ? "" : "berry", () => { buzz(20); send({ t: "wish", id: g.id }); }), h("p.centre", {}, want(g.id).length ? `${want(g.id).length} asked for it. ` : "", `${hostName()} picks what's next.`)])];
   }
-  return [top("Games"), h("div.main", {}, gameFinder(find, (g) => h("button.row", { type: "button", onClick: () => { reading = g.id; redraw(); } }, h("span.gi", {}, g.icon), h("span.t", {}, h("b", {}, gameName(g)), h("small", {}, gameTag(g))), want(g.id).length > 0 && h("span.pill", {}, icon("heart"), want(g.id).length)), (g) => !s.off.includes(g.id) && !(s.family && g.tags.includes("adults"))))];
+  return [top("Games"), h("div.main", {}, gameFinder(find, (g) => h("button.row", { type: "button", onClick: () => { reading = g.id; redraw(); } }, h("span.gi", {}, g.icon), h("span.t", {}, h("b", {}, gameName(g)), h("small", {}, gameTag(g))), want(g.id).length > 0 && h("span.pill", {}, icon("hand"), want(g.id).length)), (g) => !s.off.includes(g.id) && !(s.family && g.tags.includes("adults")), { s, mine: true, open: (id) => { reading = id; redraw(); } }))];
 }
 function profile() {
   const p = me();
   const name = h("input.field", { id: "rename", "aria-label": "Your name", value: p.name, maxLength: 14, autocomplete: "off" });
-  return [top("Me"), h("div.main.flush", {}, hero(p.char, "idle", p.name, charName(p.char), h("div.stats", {}, [[nth(place()), "tonight"], [num(p.score), "points"], [p.wins, `won of ${p.games}`]].map(([a, b]) => h("div", {}, h("b", {}, a), b))),
-    btn("Change my character", "", () => { picking = true; redraw(); }), h("form", { style: { display: "flex", gap: "8px" }, onSubmit: (e) => { e.preventDefault(); name.blur(); store.set("name", name.value); send({ t: "edit", name: name.value }); toast("Saved"); } }, name, h("button.btn.sm.plain", { type: "submit", style: { "min-height": "58px" } }, face("Save"))),
+  const theirs = s.rivals.filter((r) => isMe(r.a) || isMe(r.b)).map((r) => player(isMe(r.a) ? r.b : r.a)).filter(Boolean);
+  const result = (x) => { const g = data.games.get(x.game), v = x.vs && player(x.vs); return h("div.row", {}, x.kind === "duel" ? h("span.gi", {}, "⚔️") : h("span.gi", {}, g?.icon ?? "🎄"), h("span.t", {}, h("b", {}, g ? gameName(g) : x.game), h("small", {}, x.kind === "duel" ? `One-on-one with ${v?.name ?? "someone"}` : `${x.of} players`)),
+    x.kind === "duel" ? h("span.n", {}, x.result === "won" ? "Won" : x.result === "lost" ? "Lost" : "Draw", h("small", {}, x.score.join(" : "))) : x.place ? h("span.medals", {}, medal(x.place), x.times > 1 && `×${x.times}`) : h("span.n", {}, "–")); };
+  return [top("Me", h("span.pill", {}, p.rank ? `${nth(p.rank)} place` : "No rank yet")), h("div.main.flush", {}, hero(p.char, "idle", p.name, charName(p.char), emotes(), places(p), h("p", {}, `${p.games} group games played`),
+    h("div.sub", {}, h("h3", {}, "One-on-one"), h("p.strong", {}, `${p.duel.won} won, ${p.duel.lost} lost`), theirs.map((v) => { const [w, l] = between(s, s.me, v.id); return h("button.row", { type: "button", onClick: look(v) }, pic(v.char), h("span.t", {}, h("b", {}, v.name), h("small", {}, w > l ? "You're ahead" : w < l ? "They're ahead" : "All square")), h("span.n", {}, `${w} : ${l}`)); })),
+    s.history?.length > 0 && h("div.sub", {}, h("h3", {}, "My results"), s.history.slice(0, 12).map(result)),
+    btn("Change my character", "plain", () => { picking = true; redraw(); }), h("form", { style: { display: "flex", gap: "8px" }, onSubmit: (e) => { e.preventDefault(); name.blur(); store.set("name", name.value); send({ t: "edit", name: name.value }); toast("Saved"); } }, name, h("button.btn.sm.plain", { type: "submit", style: { "min-height": "58px" } }, face("Save"))),
     h("button.row.boxed", { type: "button", role: "switch", "aria-checked": String(!!store.get("big")), onClick: () => { bigText(!store.get("big")); redraw(); } }, h("span.t", {}, h("b", {}, "Bigger text"), h("small", {}, "Easier to read on this phone")), h("i.sw"))))];
 }
 const host = () => [top("Host", h("span.pill", { id: "here" }, `${s.players.length} here`)), h("div.main", {}, hostRoot)];
@@ -166,34 +233,41 @@ function stage() {
   if (s.screen === "signup") {
     const on = s.playing.includes(s.me), people = s.playing.map((id) => s.players.find((x) => x.id === id)).filter(Boolean);
     return [top("Next game", clock()), h("div.main", {}, h("div.grow.centre", { style: { display: "grid", "align-content": "center", gap: "10px" } }, h("div.gi.big", {}, s.game.icon), h("h1", {}, gameName(s.game)), h("p", { style: { "font-size": "19px" } }, gameTag(s.game)),
-      h("div.faces", {}, people.map((x) => pic(x.char, "happy"))), h("p.strong", {}, people.length ? `${people.length} playing so far` : "Be the first one in")),
-      on ? [h("div.note.good", {}, icon("check"), h("span", {}, "You're in! Watch the TV.")), btn("Sit this one out", "plain", () => send({ t: "in", on: false }))]
+      h("div.faces", {}, people.map((x) => pic(x.char, "happy", isMe(x.id) ? "star" : ""))), h("p.strong", {}, people.length ? `${people.length} playing so far` : "Be the first one in")),
+      on ? [h("div.note.good", {}, icon("check"), h("span", {}, "You're in! Watch the TV.")), emotes(), btn("Sit this one out", "plain", () => send({ t: "in", on: false }))]
         : btn("I'm in!", "berry capped", async () => { buzz(30); if (data.games.get(s.game.id)?.options?.gesture === "shake") await askMotion(); send({ t: "in", on: true }); }))];
   }
   if (s.screen === "intro") return [top(gameName(s.game), clock()), h("div.main", {}, h("div.grow", { style: { display: "grid" } }, h("div.gi.big", {}, s.game.icon)), h("div.card", {}, h("h2", {}, "How to play"), gameRules(s.game)), h("div.note", {}, h("span", {}, "Watch the demo on the TV")))];
   if (s.screen === "result") {
-    const r = s.rows?.find((x) => x.pid === s.me), above = ranked(s.players).filter((x) => x.score > p.score).at(-1);
-    if (!r) return home();
-    return [top(gameName(s.game)), h("div.main.flush", {}, h("div.centre", {}, h("div.big", {}, `+${r.points}`), h("p.strong", {}, s.wasDouble ? "Double points!" : "points for you")), hero(p.char, r.rank <= 3 ? "happy" : r.rank === s.rows.length && s.rows.length > 1 ? "sad" : "idle", r.rank === 1 ? "You won!" : `You came ${nth(r.rank)}`, r.rank === 1 ? "Take a bow." : `of ${s.rows.length} players`,
-      h("div.stats", {}, [[nth(place()), "tonight"], [num(p.score), "points"], above ? [num(above.score - p.score), `behind ${above.name}`] : ["Top", "of the tree"]].map(([a, b]) => h("div", {}, h("b", {}, a), b)))))];
+    const r = s.rows?.find((x) => x.pid === s.me); if (!r) return home();
+    const title = r.place === 1 ? "You won!" : r.place ? `You came ${nth(r.place)}` : r.raw > 0 ? `You came ${nth(r.rank)}` : "Good try!";
+    return [top(gameName(s.game), wins()), h("div.main.flush", {}, r.place && h("div.centre.won", {}, medal(r.place), s.wasDouble && h("b", {}, "Counts twice!")), hero(p.char, r.place ? "win" : "lose", title, r.place === 1 ? "Take a bow." : `of ${s.rows.length} players`, love(), places(p),
+      h("p.strong", {}, p.rank ? `You're ${nth(p.rank)} tonight` : "Your first medal is coming"), emotes()))];
+  }
+  if (s.screen === "versus") { const d = s.duel, mineToo = isMe(d.a) || isMe(d.b), [w, l] = between(s, d.a, d.b); return [top("One-on-one", clock()), h("div.main", {}, h("div.grow.mid", {}, faceOff(s, d.a, d.b, "VS", () => "happy"), h("h1", {}, mineToo ? "You're up!" : "Who will win?"), h("p", {}, d.bestOf > 1 ? `Best of ${d.bestOf}` : "1 round"), w + l > 0 && h("p.strong", {}, `So far ${w} : ${l}`)), emotes() && h("div.own", {}, !mineToo && pic(p.char, "idle", "star bob"), emotes()))]; }
+  if (s.screen === "duelround" || s.screen === "duelresult") {
+    const d = s.duel, over = s.screen === "duelresult", w = over ? d.winner : s.won, playing = isMe(d.a) || isMe(d.b), name = player(w)?.name;
+    const title = !w ? (over ? "It's a draw!" : "Level! Play it again") : isMe(w) ? (over ? "You won!" : "You took that one!") : playing ? (over ? "So close!" : `${name} took that one`) : over ? `${name} wins!` : `${name} took that one`;
+    return [top(s.game ? gameName(s.game) : "One-on-one"), h("div.main", {}, h("div.grow.mid", {}, faceOff(s, d.a, d.b, d.score.join(" : "), (id) => !w ? "idle" : id === w ? "win" : "lose"), h("h1", {}, title), over && d.after && h("p.strong", {}, `All-time ${d.after.wins.join(" : ")}`), over && love(),
+      over && playing && !outgoing() && btn([icon("duel"), "Ask for a rematch"], "", () => start(isMe(d.a) ? d.b : d.a))), emotes() && h("div.own", {}, !playing && pic(p.char, "idle", "star bob"), emotes()))];
   }
   if (s.screen === "awards") {
-    const mine = (s.awards ?? []).filter((a) => a.pid === s.me);
-    return [top("The awards", points()), h("div.main.flush", {}, hero(p.char, "happy", mine[0]?.title ?? "Merry Christmas!", mine[0]?.note ?? `You finished ${nth(place())} of ${s.players.length}. Thanks for playing!`, cheers()))];
+    const a = (s.awards ?? []).find((x) => isMe(x.pid) || isMe(x.pid2)), two = (en, zh) => zh && zh !== en ? `${en}\n${zh}` : en;
+    return [top("The awards", wins()), h("div.main.flush", {}, hero(p.char, "happy", a ? two(a.title, a.titleZh) : "Merry Christmas!", a ? two(a.note, a.noteZh) : "Thanks for playing!", places(p), emotes()))];
   }
   const u = s.ui ?? { ui: "look" }, el = (UI[u.ui] ?? UI.look)(u);
-  return [top(s.game ? gameName(s.game) : "", !["verdict", "look"].includes(u.ui) && s.ui && !["react", "hot", "timing"].includes(s.game?.type) && clock(), s.host && ib("host", "Host controls", () => { tab = "host"; redraw(); })), h("div.main", { class: el.classList.contains("hero") ? "flush" : "" }, el)];
+  return [top(s.game ? gameName(s.game) : "", !["verdict", "look"].includes(u.ui) && s.ui && !["ready"].includes(u.ui) && !["react", "hot", "timing"].includes(s.game?.type) && clock(), s.host && ib("host", "Host controls", () => { tab = "host"; redraw(); })), h("div.main", { class: el.classList.contains("hero") ? "flush" : "" }, el)];
 }
 
 const ask = (title, text) => h("div.ask", {}, h("h2", {}, title), text && h("p", {}, text));
-const mine = (mood, title, text) => hero(me().char, mood, title, text);
+const mine = (mood, title, text, ...more) => hero(me().char, mood, title, text, more);
 const isShort = (q) => [...q].length <= 12 && !/[a-z]{3}/i.test(q);
 const UI = {
-  look: () => mine("idle", "Look at the TV", ""),
-  sent: () => mine("happy", "Got it!", answered ? `You said “${answered}”. Waiting for the others.` : "Waiting for the others."),
+  look: () => mine("idle", "Look at the TV", "", emotes()),
+  sent: () => mine("happy", "Got it!", answered ? `You said “${answered}”. Waiting for the others.` : "Waiting for the others.", emotes()),
   calm: (u) => mine("idle", u.text, "Stay ready. It could come to you."),
   ready: (u) => mine("happy", "Get ready!", u.text),
-  verdict: (u) => { buzz(u.good ? [40, 40, 80] : 20); return mine(u.good ? "happy" : "sad", u.good ? "Yes!" : "Not this time", u.text); },
+  verdict: (u) => { buzz(u.good ? [40, 40, 80] : 20); return mine(u.good ? "win" : "lose", u.good ? "Yes!" : "Not this time", u.text, emotes()); },
   secret: (u) => {
     const b = h("button.secret", { type: "button" }, h("span.out", {}, icon("eye"), "Hold to peek", h("br"), "Keep it away from the others"), h("span.in", {}, h("strong", {}, u.text), "Let go to hide it"));
     b.onpointerdown = (e) => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add("open"); }; b.onpointerup = b.onpointercancel = () => b.classList.remove("open"); b.oncontextmenu = (e) => e.preventDefault();
@@ -251,7 +325,7 @@ const UI = {
     return h("div.ctl", {}, ask("Your turn!", u.confirm ? "Tap to aim, tap again to place" : u.faces ? "Turn over a card" : u.drop ? "Tap a column" : "Tap a square"), h("div.sqs", { class: u.cols > 7 ? "tiny" : "", style: { "--cols": u.cols } }, cells));
   },
   bid: (u) => {
-    const dice = h("div.dice", {}, u.dice.map((d) => h("span", { "aria-label": d }, "⚀⚁⚂⚃⚄⚅"[d - 1]))), said = u.last ? `${u.last.n} × ${u.last.f}` : "";
+    const dice = h("div.rolled", {}, u.dice.map((d) => h("span", { "aria-label": d }, "⚀⚁⚂⚃⚄⚅"[d - 1]))), said = u.last ? `${u.last.n} × ${u.last.f}` : "";
     if (u.wait) return h("div.ctl", {}, ask("Your dice", "Keep them hidden"), dice, h("p.centre", {}, "Wait for your turn"));
     let n = u.last ? (u.last.f < 6 ? u.last.n : Math.min(u.max, u.last.n + 1)) : 2, f = u.last ? (u.last.f < 6 ? u.last.f + 1 : 2) : 2;
     const out = h("div.num", { "aria-live": "polite" }), say = btn("Say it", "", () => { if (u.last && !(n > u.last.n || (n === u.last.n && f > u.last.f))) return toast("Bid higher than the last one"); act({ n, f }); });

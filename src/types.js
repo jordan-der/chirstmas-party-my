@@ -208,7 +208,7 @@ export const TYPES = {
   },
 
   async react(g) {
-    const rounds = g.opt("rounds", 6);
+    const rounds = Math.min(g.opt("rounds", 6), g.run.duel ? 5 : 15);
     const target = g.opt("target", "🎅");
     const decoys = g.opt("decoys", ["⛄", "🦌", "🎁"]);
     for (let i = 0; i < rounds; i++) {

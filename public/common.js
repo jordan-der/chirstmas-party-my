@@ -1,3 +1,5 @@
+import { characterURI } from "./characters.js";
+
 export function h(tag, props = {}, ...kids) {
   const [name, ...classes] = tag.split(".");
   const el = document.createElement(name || "div");
@@ -14,20 +16,17 @@ export function h(tag, props = {}, ...kids) {
   return el;
 }
 
-export const data = { characters: new Map(), games: new Map(), demos: null };
+export const data = { games: new Map(), demos: null };
 export async function loadData() {
   const get = (f) => fetch(f).then((r) => r.json());
-  const [chars, games, demos] = await Promise.all([get("/characters.json"), get("/catalog.json"), get("/demos.json")]);
-  for (const c of chars) data.characters.set(c.id, c);
+  const [games, demos] = await Promise.all([get("/catalog.json"), get("/demos.json")]);
   for (const g of games) data.games.set(g.id, g);
   data.demos = demos;
 }
 
-export function avatar(charId, cls = "") {
-  const el = h("span.avatar", { class: cls });
-  el.innerHTML = data.characters.get(charId)?.svg ?? "🎄"; // our own files, checked by build.mjs
-  return el;
-}
+const drawn = new Map();
+const picture = (id, mood) => { const k = `${id}/${mood}`; if (!drawn.has(k)) drawn.set(k, characterURI(id, mood)); return drawn.get(k); };
+export const avatar = (charId, cls = "", mood = "idle") => h("span.avatar", { class: cls }, h("img", { src: picture(charId, mood), alt: "", draggable: false }));
 export const badge = (p, extra) => h("span.badge", { class: p.online ? "" : "away" }, avatar(p.char), h("b", {}, p.name), extra);
 
 /** Keeps one connection open, reconnecting whenever the phone wakes or the Wi-Fi drops. */

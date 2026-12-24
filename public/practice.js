@@ -43,6 +43,7 @@ function play(g) {
 }
 function launch() {
   const g = want; want = null;
+  for (const c of s.challenges) host("duelDrop", { id: c.id }); // left over from a match that was stopped
   if (!g.duel) return host("start", { game: g.id });
   const who = ["You", "Guest"].map((n) => s.players.find((p) => p.name === n) ?? null), [a, b] = who[0] && who[1] ? who : s.players;
   if (a && b) host("duel", { a: a.id, b: b.id, game: g.id, bestOf: 1 });

@@ -1,6 +1,7 @@
 // Challenges, matches and audience votes with pretend phones against a local server (`npx wrangler dev`).
 import WebSocket from "ws";
 import assert from "node:assert/strict";
+const VOTE = process.env.VOTE ?? "duel-mic-battle";
 const HOST = process.env.HOST_URL ?? "ws://localhost:8787", code = Array.from({ length: 4 }, () => "BCDFGHJKLM"[Math.floor(Math.random() * 10)]).join("");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const open = async (hello, onState) => {
@@ -24,7 +25,7 @@ for (let i = 0; i < 5; i++) {
 }
 const [A, B, C] = phones, id = (p) => p.s.me;
 const until = async (f, what, ms = 90000) => { for (const t = Date.now(); !f(); ) { if (Date.now() - t > ms) throw new Error("timed out: " + what + " on " + tv.s.screen); if (["versus", "intro", "duelround"].includes(tv.s.screen) || ["ready", "done", "reveal"].includes(tv.s.tv?.stage)) host("next"); await sleep(120); } };
-const mash = tv.s.duelGames.includes(process.env.MASH) ? process.env.MASH : tv.s.duelGames.find((g) => /dash|race|tap/.test(g)) ?? tv.s.duelGames[0];
+const mash = tv.s.duelGames.includes(process.env.MASH) ? process.env.MASH : "duel-tug-of-war";
 console.log("game", mash, "of", tv.s.duelGames.length);
 
 A.send({ t: "challenge", to: id(B), game: mash, bestOf: 3 }); await sleep(200);
@@ -49,10 +50,10 @@ await until(() => tv.s.screen === "duelresult", "draw", 200000);
 assert.equal(tv.s.duel.winner, null); assert.equal(tv.s.duel.after.draws, 1); host("next"); await sleep(200); host("undo"); await sleep(200);
 assert.equal(tv.s.rivals.length, 1); console.log("draw and undo ok");
 
-if (process.env.VOTE) {
-  host("duel", { a: id(A), b: id(C), game: process.env.VOTE }); await sleep(300);
+if (VOTE) {
+  host("duel", { a: id(A), b: id(C), game: VOTE }); await sleep(300);
   await until(() => { if (tv.s.tv?.stage === "go") host("next"); return tv.s.screen === "duelresult"; }, "vote");
   assert.equal(votes, 3); assert.equal(tv.s.duel.winner, id(A)); host("next"); await sleep(200); console.log("audience vote ok");
 }
 host("duel", { a: id(A), b: id(C), game: mash }); await sleep(300); host("remove", { pid: id(C) }); await sleep(300);
-assert.equal(tv.s.running, false); assert.equal(tv.s.rivals.length, process.env.VOTE ? 1 : 1); console.log("All good"); process.exit(0);
+assert.equal(tv.s.running, false); assert.equal(tv.s.rivals.length, VOTE ? 1 : 1); console.log("All good"); process.exit(0);

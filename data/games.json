@@ -1802,7 +1802,6 @@
    "easy",
    "teams",
    "active",
-   "food",
    "animals"
   ],
   "options": {
@@ -4264,8 +4263,7 @@
   "tags": [
    "easy",
    "seated",
-   "local",
-   "animals"
+   "local"
   ],
   "options": {
    "rounds": 6,
@@ -6414,7 +6412,7 @@
   "name": "Santa Learns Our Habits",
   "nameZh": "圣诞老人学坏了",
   "type": "draw",
-  "icon": "🩴",
+  "icon": "👡",
   "tagline": "Draw what we all do and never admit",
   "rules": [
    "The artist gets a very Malaysian habit",
@@ -7012,7 +7010,7 @@
   "name": "Answer the Relatives",
   "nameZh": "圣诞亲戚灵魂拷问",
   "type": "caption",
-  "icon": "🫣",
+  "icon": "🙈",
   "tagline": "They ask every Christmas, now fight back",
   "rules": [
    "Read the prompt and type your answer",
@@ -8421,7 +8419,7 @@
   "name": "Jingle Batu Seremban",
   "nameZh": "圣诞抛石子",
   "type": "room",
-  "icon": "🪨",
+  "icon": "⚪",
   "tagline": "Can your hands still remember?",
   "rules": [
    "Throw one up, grab from the floor, catch",
@@ -9062,8 +9060,7 @@
   "minPlayers": 3,
   "tags": [
    "crazy",
-   "funny",
-   "animals"
+   "funny"
   ],
   "options": {
    "rounds": 1,
@@ -9164,7 +9161,7 @@
   "name": "Santa Flips a Coin",
   "nameZh": "圣诞猜硬币",
   "type": "room",
-  "icon": "🪙",
+  "icon": "💰",
   "tagline": "Flower or number, up or down",
   "rules": [
    "Hands on head for flower, hips for number",
@@ -10626,7 +10623,7 @@
   "name": "Santa Dance-Off",
   "nameZh": "圣诞尬舞",
   "type": "room",
-  "icon": "🪩",
+  "icon": "🕺",
   "tagline": "Fifteen seconds of shame each",
   "rules": [
    "Two dancers face each other",
@@ -10872,7 +10869,7 @@
   "name": "Christmas Tug of War",
   "nameZh": "圣诞拔河",
   "type": "mash",
-  "icon": "🪢",
+  "icon": "💪",
   "tagline": "Santa on one side, Rudolph on the other",
   "taglineZh": "左边圣诞老人，右边鲁道夫",
   "rules": [
@@ -10896,7 +10893,7 @@
   "options": {
    "seconds": 15,
    "gesture": "tap",
-   "runner": "🪢"
+   "runner": "💪"
   },
   "content": [],
   "note": "Best drawn as one rope in the middle of the TV that moves by the difference in taps. The normal race view also works.",
@@ -13970,7 +13967,7 @@
   "name": "Santa's Slipper Toss",
   "nameZh": "圣诞老人丢拖鞋",
   "type": "room",
-  "icon": "🩴",
+  "icon": "👡",
   "tagline": "Santa came in slippers, it is 33 degrees",
   "taglineZh": "三十三度，圣诞老人穿拖鞋来",
   "rules": [
@@ -14011,7 +14008,7 @@
   "name": "Reindeer Bean Duel",
   "nameZh": "驯鹿夹豆大赛",
   "type": "room",
-  "icon": "🫘",
+  "icon": "🥜",
   "tagline": "Feed the reindeer, Grandma is judging",
   "taglineZh": "喂驯鹿吃豆，阿嬷当评审",
   "rules": [
@@ -14953,5 +14950,6910 @@
   "minutes": 3,
   "ready": false,
   "cat": "luck"
+ },
+ {
+  "id": "pump-santa",
+  "cat": "race",
+  "name": "Pump Up the Santa",
+  "nameZh": "给圣诞老人打气",
+  "type": "mash",
+  "icon": "🎈",
+  "tagline": "The lawn Santa went flat again",
+  "taglineZh": "门口的充气圣诞老人又扁了",
+  "rules": [
+   "Tap to pump air into your Santa",
+   "Keep going until he stands up",
+   "First Santa standing wins"
+  ],
+  "rulesZh": [
+   "点手机给圣诞老人打气",
+   "打到他站起来",
+   "先站起来的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "easy",
+   "seated"
+  ],
+  "options": {
+   "seconds": 18,
+   "gesture": "tap",
+   "runner": "🎅"
+  },
+  "content": [],
+  "minutes": 1,
+  "ready": true
+ },
+ {
+  "id": "wash-the-dishes",
+  "cat": "race",
+  "name": "Christmas Dinner Dishes",
+  "nameZh": "圣诞大餐洗碗王",
+  "type": "mash",
+  "icon": "🍽️",
+  "tagline": "Thirty people ate, one person washes",
+  "taglineZh": "三十个人吃，一个人洗",
+  "rules": [
+   "Tap left and right to scrub",
+   "Keep a steady rhythm",
+   "Cleanest pile of plates wins"
+  ],
+  "rulesZh": [
+   "左右轮流点来刷碗",
+   "保持节奏",
+   "洗最多的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "seated",
+   "food"
+  ],
+  "options": {
+   "seconds": 20,
+   "gesture": "alternate",
+   "runner": "🍽️"
+  },
+  "content": [],
+  "minutes": 1,
+  "ready": true
+ },
+ {
+  "id": "shake-boba",
+  "cat": "race",
+  "name": "Shake Santa's Bubble Tea",
+  "nameZh": "摇圣诞珍奶",
+  "type": "mash",
+  "icon": "🧋",
+  "tagline": "Shaken, not stirred, less sugar",
+  "taglineZh": "要摇的，少糖",
+  "rules": [
+   "Hold your phone tight",
+   "Shake until the timer ends",
+   "Most shakes wins"
+  ],
+  "rulesZh": [
+   "把手机抓紧",
+   "一直摇到时间到",
+   "摇最多下的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "crazy",
+   "seated",
+   "food"
+  ],
+  "options": {
+   "seconds": 15,
+   "gesture": "shake",
+   "runner": "🧋"
+  },
+  "content": [],
+  "minutes": 1,
+  "ready": true
+ },
+ {
+  "id": "midnight-fridge",
+  "cat": "race",
+  "name": "Santa's Midnight Fridge",
+  "nameZh": "圣诞老人半夜偷吃",
+  "type": "mash",
+  "icon": "🧊",
+  "tagline": "The turkey is right there. So is Mum.",
+  "taglineZh": "火鸡就在那里，妈妈也是",
+  "rules": [
+   "Tap to creep to the fridge",
+   "Freeze when the light turns on",
+   "First to the leftovers wins"
+  ],
+  "rulesZh": [
+   "点手机溜去冰箱",
+   "灯亮就不能动",
+   "先吃到的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "funny",
+   "seated",
+   "food",
+   "family"
+  ],
+  "options": {
+   "seconds": 35,
+   "gesture": "tap",
+   "redLight": true,
+   "runner": "🤫"
+  },
+  "content": [],
+  "minutes": 1,
+  "ready": true
+ },
+ {
+  "id": "mosquito-night",
+  "cat": "race",
+  "name": "Silent Night, One Mosquito",
+  "nameZh": "平安夜一只蚊子",
+  "type": "react",
+  "icon": "🦟",
+  "tagline": "All is calm, until 3 AM",
+  "taglineZh": "平安无事，直到半夜三点",
+  "rules": [
+   "Many things fly past the TV",
+   "Tap when you see the mosquito",
+   "Fastest slap wins"
+  ],
+  "rulesZh": [
+   "电视上飞过很多东西",
+   "看到蚊子就拍",
+   "最快拍到的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "easy",
+   "seated",
+   "animals",
+   "local"
+  ],
+  "options": {
+   "rounds": 7,
+   "target": "🦟",
+   "decoys": [
+    "🦋",
+    "🐝",
+    "❄️",
+    "🐜",
+    "🐞"
+   ]
+  },
+  "content": [],
+  "minutes": 1,
+  "ready": true
+ },
+ {
+  "id": "green-light-sleigh",
+  "cat": "race",
+  "name": "Green Light, Go Rudolph!",
+  "nameZh": "绿灯了鲁道夫快走",
+  "type": "react",
+  "icon": "🟢",
+  "tagline": "The car behind will honk in 0.1 seconds",
+  "taglineZh": "后面的车0.1秒后会按喇叭",
+  "rules": [
+   "Rudolph waits at the traffic light",
+   "Tap only when it turns green",
+   "Fastest foot wins"
+  ],
+  "rulesZh": [
+   "鲁道夫在等红绿灯",
+   "绿灯才可以点",
+   "最快起步的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "easy",
+   "seated",
+   "animals"
+  ],
+  "options": {
+   "rounds": 7,
+   "target": "🟢",
+   "decoys": [
+    "🔴",
+    "🟡",
+    "🟠",
+    "🟣"
+   ]
+  },
+  "content": [],
+  "minutes": 1,
+  "ready": true
+ },
+ {
+  "id": "wifi-hunter",
+  "cat": "race",
+  "name": "Santa Needs WiFi",
+  "nameZh": "圣诞老人找网络",
+  "type": "react",
+  "icon": "📶",
+  "tagline": "The kampung has one bar",
+  "taglineZh": "乡下只有一格",
+  "rules": [
+   "Symbols flash on the TV",
+   "Tap when the signal appears",
+   "Fastest to connect wins"
+  ],
+  "rulesZh": [
+   "电视闪出不同符号",
+   "信号出现就点",
+   "最快连上的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "funny",
+   "seated",
+   "family",
+   "local"
+  ],
+  "options": {
+   "rounds": 7,
+   "target": "📶",
+   "decoys": [
+    "📵",
+    "🔋",
+    "🔕",
+    "📴",
+    "📞"
+   ]
+  },
+  "content": [],
+  "minutes": 1,
+  "ready": true
+ },
+ {
+  "id": "half-boiled-egg",
+  "cat": "race",
+  "name": "Santa's Half-Boiled Egg",
+  "nameZh": "圣诞半生熟蛋",
+  "type": "timing",
+  "icon": "🥚",
+  "tagline": "One second late and it is a hard-boiled egg",
+  "taglineZh": "迟一秒就变全熟",
+  "rules": [
+   "The TV says how long to cook",
+   "Count in your head, then tap",
+   "Closest to perfect wins"
+  ],
+  "rulesZh": [
+   "电视说要煮几秒",
+   "心里数，时间到就点",
+   "最接近的赢"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "seated",
+   "food",
+   "local"
+  ],
+  "options": {
+   "rounds": 4
+  },
+  "content": [
+   {
+    "q": "Runny egg: 5 seconds\n很生的蛋：5 秒",
+    "seconds": 5
+   },
+   {
+    "q": "Kopitiam egg: 7 seconds\n咖啡店的蛋：7 秒",
+    "seconds": 7
+   },
+   {
+    "q": "Santa's egg: 9 seconds\n圣诞老人的蛋：9 秒",
+    "seconds": 9
+   },
+   {
+    "q": "Grandpa's egg: 6 seconds\n阿公的蛋：6 秒",
+    "seconds": 6
+   },
+   {
+    "q": "Rudolph's egg: 4 seconds\n鲁道夫的蛋：4 秒",
+    "seconds": 4
+   },
+   {
+    "q": "Auntie's egg: 11 seconds\n安娣的蛋：11 秒",
+    "seconds": 11
+   },
+   {
+    "q": "Lucky egg: 8 seconds\n幸运蛋：8 秒",
+    "seconds": 8
+   },
+   {
+    "q": "Forgotten egg: 13 seconds\n忘记的蛋：13 秒",
+    "seconds": 13
+   }
+  ],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "new-year-countdown",
+  "cat": "race",
+  "name": "Practice the Countdown",
+  "nameZh": "倒数练习",
+  "type": "timing",
+  "icon": "🎆",
+  "tagline": "We always shout too early",
+  "taglineZh": "每年都太早喊",
+  "rules": [
+   "Count down with the TV in your head",
+   "Tap at exactly zero",
+   "Closest to midnight wins"
+  ],
+  "rulesZh": [
+   "在心里跟着倒数",
+   "刚好到零时点",
+   "最接近午夜的赢"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "seated"
+  ],
+  "options": {
+   "rounds": 4
+  },
+  "content": [
+   {
+    "q": "10, 9, 8... tap at zero: 10 seconds\n10、9、8……数到零就点：10 秒",
+    "seconds": 10
+   },
+   {
+    "q": "Quick one: 3 seconds\n快的：3 秒",
+    "seconds": 3
+   },
+   {
+    "q": "The lift door is closing: 5 seconds\n电梯门要关了：5 秒",
+    "seconds": 5
+   },
+   {
+    "q": "Mum counts to three, slowly: 6 seconds\n妈妈慢慢数到三：6 秒",
+    "seconds": 6
+   },
+   {
+    "q": "Fireworks fuse: 7 seconds\n烟花点火：7 秒",
+    "seconds": 7
+   },
+   {
+    "q": "Hold for the group photo: 4 seconds\n拍全家福别动：4 秒",
+    "seconds": 4
+   },
+   {
+    "q": "Santa on the roof: 12 seconds\n圣诞老人在屋顶：12 秒",
+    "seconds": 12
+   },
+   {
+    "q": "Traffic light: 9 seconds\n红绿灯：9 秒",
+    "seconds": 9
+   }
+  ],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "crying-baby",
+  "cat": "race",
+  "name": "Pass the Crying Baby",
+  "nameZh": "宝宝哭了快传",
+  "type": "hot",
+  "icon": "👶",
+  "tagline": "So cute. Take. Take!",
+  "taglineZh": "好可爱，给你抱，快抱！",
+  "rules": [
+   "The baby lands on someone's phone",
+   "Tap to pass to the next relative",
+   "Holding when it cries? You lose"
+  ],
+  "rulesZh": [
+   "宝宝会跳到某人的手机",
+   "点一下传给下一位亲戚",
+   "哭的时候抱着就输"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "easy",
+   "funny",
+   "seated"
+  ],
+  "options": {
+   "rounds": 4,
+   "item": "👶",
+   "min": 7,
+   "max": 18
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "hot-tangyuan",
+  "cat": "race",
+  "name": "Too Hot Tang Yuan",
+  "nameZh": "汤圆好烫",
+  "type": "hot",
+  "icon": "🍡",
+  "tagline": "Never bite it in one go",
+  "taglineZh": "千万别一口咬下去",
+  "rules": [
+   "A boiling tang yuan jumps around",
+   "Tap to blow it to someone else",
+   "It bursts on you? You lose"
+  ],
+  "rulesZh": [
+   "滚烫的汤圆跳来跳去",
+   "点一下吹给别人",
+   "在你手上爆浆就输"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "competitive",
+   "seated",
+   "food"
+  ],
+  "options": {
+   "rounds": 4,
+   "item": "🍡",
+   "min": 6,
+   "max": 16
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "call-them-right",
+  "cat": "quiz",
+  "name": "Call the Relatives Right",
+  "nameZh": "圣诞老人叫错亲戚",
+  "type": "choice",
+  "icon": "👨‍👩‍👧‍👦",
+  "tagline": "Santa calls everyone Uncle. We cannot.",
+  "taglineZh": "圣诞老人可以乱叫，我们不行",
+  "rules": [
+   "The TV describes a relative",
+   "Tap the correct title",
+   "Fast and right scores more"
+  ],
+  "rulesZh": [
+   "电视描述一位亲戚",
+   "点对的称呼",
+   "又快又对分数高"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "competitive",
+   "seated",
+   "chinese",
+   "family"
+  ],
+  "options": {
+   "rounds": 6,
+   "seconds": 14
+  },
+  "content": [
+   {
+    "q": "Mum's brother\n妈妈的哥哥或弟弟",
+    "options": [
+     "舅舅",
+     "伯伯",
+     "姑丈",
+     "叔叔"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dad's sister\n爸爸的姐姐或妹妹",
+    "options": [
+     "婶婶",
+     "舅母",
+     "姑姑",
+     "阿姨"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Dad's older brother\n爸爸的哥哥",
+    "options": [
+     "叔叔",
+     "舅舅",
+     "姨丈",
+     "伯伯"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Dad's younger brother\n爸爸的弟弟",
+    "options": [
+     "舅舅",
+     "叔叔",
+     "姑丈",
+     "伯伯"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Wife of Dad's younger brother\n爸爸弟弟的太太",
+    "options": [
+     "婶婶",
+     "姑姑",
+     "舅母",
+     "伯母"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Wife of Dad's older brother\n爸爸哥哥的太太",
+    "options": [
+     "舅母",
+     "伯母",
+     "婶婶",
+     "姨妈"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Wife of Mum's brother\n妈妈兄弟的太太",
+    "options": [
+     "婶婶",
+     "伯母",
+     "舅母",
+     "姑姑"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Husband of Dad's sister\n爸爸姐妹的丈夫",
+    "options": [
+     "舅舅",
+     "伯伯",
+     "姑丈",
+     "姨丈"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Husband of Mum's sister\n妈妈姐妹的丈夫",
+    "options": [
+     "姨丈",
+     "叔叔",
+     "姑丈",
+     "舅舅"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mum's father\n妈妈的爸爸",
+    "options": [
+     "舅公",
+     "爷爷",
+     "伯公",
+     "外公"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Older sister's husband\n姐姐的丈夫",
+    "options": [
+     "表哥",
+     "妹夫",
+     "姨丈",
+     "姐夫"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Older brother's wife\n哥哥的太太",
+    "options": [
+     "弟媳",
+     "表姐",
+     "嫂嫂",
+     "婶婶"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Younger sister's husband\n妹妹的丈夫",
+    "options": [
+     "姐夫",
+     "姑丈",
+     "妹夫",
+     "堂弟"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Your brother's son\n哥哥或弟弟的儿子",
+    "options": [
+     "外甥",
+     "侄儿",
+     "表弟",
+     "孙子"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Your sister's son\n姐姐或妹妹的儿子",
+    "options": [
+     "孙子",
+     "外甥",
+     "堂弟",
+     "侄儿"
+    ],
+    "answer": 1
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "grandpa-sayings",
+  "cat": "quiz",
+  "name": "Finish Grandpa's Saying",
+  "nameZh": "阿公的歇后语",
+  "type": "choice",
+  "icon": "👴",
+  "tagline": "Grandpa says half, Santa is confused",
+  "taglineZh": "阿公讲一半，圣诞老人听不懂",
+  "rules": [
+   "The TV shows the first half",
+   "Tap the right second half",
+   "Ask Grandpa? Not allowed"
+  ],
+  "rulesZh": [
+   "电视出现上半句",
+   "点对下半句",
+   "不可以问阿公"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "competitive",
+   "seated",
+   "chinese"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15
+  },
+  "content": [
+   {
+    "q": "哑巴吃黄连 ——",
+    "options": [
+     "没安好心",
+     "有苦说不出",
+     "愿者上钩",
+     "照旧(舅)"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "泥菩萨过江 ——",
+    "options": [
+     "节节高",
+     "自身难保",
+     "没安好心",
+     "愿者上钩"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "八仙过海 ——",
+    "options": [
+     "里外不是人",
+     "没安好心",
+     "愿者上钩",
+     "各显神通"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "猪八戒照镜子 ——",
+    "options": [
+     "各显神通",
+     "里外不是人",
+     "有去无回",
+     "照旧(舅)"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "芝麻开花 ——",
+    "options": [
+     "愿者上钩",
+     "节节高",
+     "人人喊打",
+     "自身难保"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "老鼠过街 ——",
+    "options": [
+     "人人喊打",
+     "各显神通",
+     "没安好心",
+     "自身难保"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "狗拿耗子 ——",
+    "options": [
+     "一场空",
+     "有苦说不出",
+     "照旧(舅)",
+     "多管闲事"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "竹篮打水 ——",
+    "options": [
+     "各显神通",
+     "愿者上钩",
+     "一场空",
+     "有去无回"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "姜太公钓鱼 ——",
+    "options": [
+     "愿者上钩",
+     "有苦说不出",
+     "没安好心",
+     "有去无回"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "黄鼠狼给鸡拜年 ——",
+    "options": [
+     "没安好心",
+     "自身难保",
+     "有苦说不出",
+     "有去无回"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "肉包子打狗 ——",
+    "options": [
+     "有苦说不出",
+     "照旧(舅)",
+     "里外不是人",
+     "有去无回"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "外甥打灯笼 ——",
+    "options": [
+     "照旧(舅)",
+     "一场空",
+     "人人喊打",
+     "有去无回"
+    ],
+    "answer": 0
+   }
+  ],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "number-codes",
+  "cat": "quiz",
+  "name": "Santa Got a Text: 520",
+  "nameZh": "圣诞老人收到520",
+  "type": "choice",
+  "icon": "🔢",
+  "tagline": "He thought it was the price",
+  "taglineZh": "他以为是价钱",
+  "rules": [
+   "The TV shows a number code",
+   "Tap what it really means",
+   "Older ones, ask a teenager after"
+  ],
+  "rulesZh": [
+   "电视出现数字密码",
+   "点它真正的意思",
+   "长辈输了再问年轻人"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated",
+   "chinese",
+   "money"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 12
+  },
+  "content": [
+   {
+    "q": "520",
+    "options": [
+     "I love you\n我爱你",
+     "I am hungry\n我饿了",
+     "Good night\n晚安",
+     "Go home\n回家"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1314",
+    "options": [
+     "No money\n没钱",
+     "Same same\n一样",
+     "Hurry up\n快一点",
+     "Forever\n一生一世"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "88",
+    "options": [
+     "Eat, eat\n吃吃",
+     "Dad, Dad\n爸爸",
+     "Hug hug\n抱抱",
+     "Bye bye\n拜拜"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "168",
+    "options": [
+     "Lost my way\n迷路了",
+     "Prosper all the way\n一路发",
+     "Going to sleep\n去睡觉",
+     "One bowl of rice\n一碗饭"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "666",
+    "options": [
+     "Very unlucky\n很倒霉",
+     "Awesome!\n厉害！",
+     "So sleepy\n好困",
+     "Too full\n太饱"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "995",
+    "options": [
+     "Long time no see\n好久不见",
+     "My turn\n轮到我",
+     "Help me!\n救救我！",
+     "Drink soup\n喝汤"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "555",
+    "options": [
+     "Snoring\n打呼",
+     "Crying\n呜呜呜",
+     "Laughing\n哈哈哈",
+     "Clapping\n鼓掌"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "7456",
+    "options": [
+     "I miss you\n我想你",
+     "Dinner time\n吃饭了",
+     "I am so angry\n气死我了",
+     "Never mind\n算了"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "5201314",
+    "options": [
+     "Love you forever\n我爱你一生一世",
+     "Wrong number\n打错了",
+     "My phone number\n我的电话",
+     "Call me back\n打给我"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "9494",
+    "options": [
+     "No, no\n不要不要",
+     "Go, go\n走走",
+     "Exactly, exactly\n就是就是",
+     "Wait, wait\n等等"
+    ],
+    "answer": 2
+   }
+  ],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "kuih-or-town",
+  "cat": "quiz",
+  "name": "Kuih or Town, Santa?",
+  "nameZh": "糕点还是地名",
+  "type": "choice",
+  "icon": "🟩",
+  "tagline": "Santa parked in Seri Muka",
+  "taglineZh": "圣诞老人说他停在 Seri Muka",
+  "rules": [
+   "A name appears on the TV",
+   "Is it a kuih or a town?",
+   "Tap fast; wrong gets nothing"
+  ],
+  "rulesZh": [
+   "电视出现一个名字",
+   "是糕点还是地方？",
+   "快点，错了没分"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated",
+   "food",
+   "local"
+  ],
+  "options": {
+   "rounds": 7,
+   "seconds": 8
+  },
+  "content": [
+   {
+    "q": "Seri Muka?",
+    "options": [
+     "Kuih\n糕点",
+     "Town\n地方"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kampar?",
+    "options": [
+     "Kuih\n糕点",
+     "Town\n地方"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Talam?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Sitiawan?",
+    "options": [
+     "Kuih\n糕点",
+     "Town\n地方"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Bingka?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Kulim?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kaswi?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Bidor?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Lompang?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Mersing?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ondeh-Ondeh?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Muar?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ketayap?",
+    "options": [
+     "Kuih\n糕点",
+     "Town\n地方"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Segamat?",
+    "options": [
+     "Town\n地方",
+     "Kuih\n糕点"
+    ],
+    "answer": 0
+   }
+  ],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "light-pattern",
+  "cat": "quiz",
+  "name": "Fix the Christmas Lights",
+  "nameZh": "圣诞灯规律",
+  "type": "choice",
+  "icon": "💡",
+  "tagline": "One bulb is missing, the auntie is watching",
+  "taglineZh": "少了一粒灯，安娣在看",
+  "rules": [
+   "A row of lights has a pattern",
+   "Work out what comes next",
+   "Fast and right scores more"
+  ],
+  "rulesZh": [
+   "一排灯有规律",
+   "想想下一个是什么",
+   "又快又对分数高"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "competitive",
+   "easy",
+   "seated",
+   "family"
+  ],
+  "options": {
+   "rounds": 6,
+   "seconds": 14
+  },
+  "content": [
+   {
+    "q": "🎅🎄🎅🎄🎅 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🎁",
+     "🎄",
+     "🎅",
+     "⭐"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "🔴🔴🟢🔴🔴 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🟡",
+     "🟢",
+     "🔵",
+     "🔴"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "⛄⛄🦌🦌🎁 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "⛄",
+     "🦌",
+     "🎅",
+     "🎁"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "🧧🍊🍊🧧🍊🍊 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🎁",
+     "🧧",
+     "🏮",
+     "🍊"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "⭐🔔🎄⭐🔔 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🔔",
+     "🎄",
+     "❄️",
+     "⭐"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "🥢🍜🍵🥢🍜🍵🥢 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🍜",
+     "🥢",
+     "🍚",
+     "🍵"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🐀🐂🐅 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🐎",
+     "🐍",
+     "🐉",
+     "🐇"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "❄️🎁❄️❄️🎁❄️❄️❄️ ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "⭐",
+     "❄️",
+     "🎁",
+     "🎅"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "🕐🕑🕒 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🕓",
+     "🕐",
+     "🕕",
+     "🕔"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🎅🦌🦌🎅🦌🦌🎅🦌 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🦌",
+     "🎅",
+     "🎄",
+     "⛄"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1️⃣2️⃣4️⃣ ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "7️⃣",
+     "6️⃣",
+     "5️⃣",
+     "8️⃣"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "🍗🥬🍗🍗🥬🍗🍗🍗 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🥬",
+     "🍗",
+     "🍜",
+     "🥢"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🌑🌓 ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "🌕",
+     "🌓",
+     "🌑",
+     "⭐"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "5️⃣4️⃣3️⃣2️⃣ ❓\nWhat comes next?\n下一个是什么？",
+    "options": [
+     "0️⃣",
+     "1️⃣",
+     "2️⃣",
+     "5️⃣"
+    ],
+    "answer": 1
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "wrong-character",
+  "cat": "quiz",
+  "name": "Santa Wrote It Wrong",
+  "nameZh": "圣诞老人写错字",
+  "type": "choice",
+  "icon": "✍️",
+  "tagline": "His Chinese teacher is crying",
+  "taglineZh": "他的华文老师哭了",
+  "rules": [
+   "Four greeting cards appear",
+   "One has a wrong character",
+   "Tap the wrong one first"
+  ],
+  "rulesZh": [
+   "出现四张贺卡",
+   "其中一张有错字",
+   "先点出错的那张"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "competitive",
+   "seated",
+   "chinese"
+  ],
+  "options": {
+   "rounds": 6,
+   "seconds": 14
+  },
+  "content": [
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#1",
+    "options": [
+     "吉祥如意",
+     "圣旦快乐",
+     "出入平安",
+     "万事如意"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#2",
+    "options": [
+     "财源滚滚",
+     "恭喜发材",
+     "万事如意",
+     "心想事成"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#3",
+    "options": [
+     "一帆风顺",
+     "大吉大利",
+     "圣诞快乐",
+     "新年怏乐"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#4",
+    "options": [
+     "大吉大利",
+     "身体建康",
+     "恭喜发财",
+     "财源滚滚"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#5",
+    "options": [
+     "一帆风顺",
+     "万事如义",
+     "步步高升",
+     "财源滚滚"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#6",
+    "options": [
+     "一凡风顺",
+     "心想事成",
+     "恭喜发财",
+     "吉祥如意"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#7",
+    "options": [
+     "一帆风顺",
+     "万事如意",
+     "学业进步",
+     "生日块乐"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#8",
+    "options": [
+     "心想事成",
+     "平安喜乐",
+     "步步高声",
+     "身体健康"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#9",
+    "options": [
+     "大吉大力",
+     "圣诞快乐",
+     "恭喜发财",
+     "万事如意"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#10",
+    "options": [
+     "心想事城",
+     "出入平安",
+     "平安喜乐",
+     "恭喜发财"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#11",
+    "options": [
+     "万事如意",
+     "恭喜发财",
+     "生日快乐",
+     "出入平按"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#12",
+    "options": [
+     "才源滚滚",
+     "生日快乐",
+     "恭喜发财",
+     "圣诞快乐"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which card has a wrong character?\n哪张贺卡写错字？#13",
+    "options": [
+     "学业进布",
+     "出入平安",
+     "吉祥如意",
+     "圣诞快乐"
+    ],
+    "answer": 0
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "santa-eta",
+  "cat": "quiz",
+  "name": "Santa Says 'On the Way'",
+  "nameZh": "圣诞老人说在路上了",
+  "type": "choice",
+  "icon": "🕰️",
+  "tagline": "Malaysian on the way means still bathing",
+  "taglineZh": "大马的在路上就是还在冲凉",
+  "rules": [
+   "Santa says how long he needs",
+   "Work out when he arrives",
+   "Fast and right scores more"
+  ],
+  "rulesZh": [
+   "圣诞老人说还要多久",
+   "算出他几点到",
+   "又快又对分数高"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "funny",
+   "seated",
+   "local"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 18
+  },
+  "content": [
+   {
+    "q": "It is 7:45. Santa needs 30 minutes. He arrives at?\n现在 7:45,圣诞老人要 30 分钟。几点到？",
+    "options": [
+     "9:15",
+     "8:25",
+     "8:15",
+     "8:05"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "It is 9:50. Santa needs 25 minutes. He arrives at?\n现在 9:50,圣诞老人要 25 分钟。几点到？",
+    "options": [
+     "10:15",
+     "10:25",
+     "10:05",
+     "11:15"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "It is 6:40. Santa needs 45 minutes. He arrives at?\n现在 6:40,圣诞老人要 45 分钟。几点到？",
+    "options": [
+     "8:25",
+     "7:15",
+     "7:35",
+     "7:25"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "It is 8:35. Santa needs 50 minutes. He arrives at?\n现在 8:35,圣诞老人要 50 分钟。几点到？",
+    "options": [
+     "9:25",
+     "9:15",
+     "10:25",
+     "9:35"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "It is 10:55. Santa needs 20 minutes. He arrives at?\n现在 10:55,圣诞老人要 20 分钟。几点到？",
+    "options": [
+     "12:15",
+     "11:05",
+     "11:25",
+     "11:15"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "It is 5:30. Santa needs 95 minutes. He arrives at?\n现在 5:30,圣诞老人要 95 分钟。几点到？",
+    "options": [
+     "7:05",
+     "7:15",
+     "8:05",
+     "6:55"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "It is 11:15. Santa needs 40 minutes. He arrives at?\n现在 11:15,圣诞老人要 40 分钟。几点到？",
+    "options": [
+     "11:55",
+     "12:05",
+     "11:45",
+     "12:55"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "It is 7:20. Santa needs 75 minutes. He arrives at?\n现在 7:20,圣诞老人要 75 分钟。几点到？",
+    "options": [
+     "9:35",
+     "8:45",
+     "8:35",
+     "8:25"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "It is 9:10. Santa needs 55 minutes. He arrives at?\n现在 9:10,圣诞老人要 55 分钟。几点到？",
+    "options": [
+     "10:05",
+     "10:15",
+     "9:55",
+     "11:05"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "It is 8:45. Santa needs 90 minutes. He arrives at?\n现在 8:45,圣诞老人要 90 分钟。几点到？",
+    "options": [
+     "10:15",
+     "10:05",
+     "11:15",
+     "10:25"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "It is 6:55. Santa needs 35 minutes. He arrives at?\n现在 6:55,圣诞老人要 35 分钟。几点到？",
+    "options": [
+     "8:30",
+     "7:20",
+     "7:40",
+     "7:30"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "It is 10:25. Santa needs 50 minutes. He arrives at?\n现在 10:25,圣诞老人要 50 分钟。几点到？",
+    "options": [
+     "12:15",
+     "11:05",
+     "11:25",
+     "11:15"
+    ],
+    "answer": 3
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "count-the-strokes",
+  "cat": "quiz",
+  "name": "How Many Strokes?",
+  "nameZh": "圣诞笔画王",
+  "type": "number",
+  "icon": "🖌️",
+  "tagline": "Write it in the air, look silly",
+  "taglineZh": "在空中写，样子很好笑",
+  "rules": [
+   "A Chinese word appears",
+   "Count all its strokes",
+   "Closest number wins"
+  ],
+  "rulesZh": [
+   "出现一个词",
+   "数一数总共几画",
+   "最接近的赢"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "calm",
+   "seated",
+   "chinese"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 22
+  },
+  "content": [
+   {
+    "q": "圣诞\nTotal strokes?\n总共几画？",
+    "answer": 13
+   },
+   {
+    "q": "红包\nTotal strokes?\n总共几画？",
+    "answer": 11
+   },
+   {
+    "q": "雪人\nTotal strokes?\n总共几画？",
+    "answer": 13
+   },
+   {
+    "q": "圣诞树\nTotal strokes?\n总共几画？",
+    "answer": 22
+   },
+   {
+    "q": "鱼龙\nTotal strokes?\n总共几画？",
+    "answer": 13
+   },
+   {
+    "q": "福星\nTotal strokes?\n总共几画？",
+    "answer": 22
+   },
+   {
+    "q": "春花\nTotal strokes?\n总共几画？",
+    "answer": 16
+   },
+   {
+    "q": "家人\nTotal strokes?\n总共几画？",
+    "answer": 12
+   },
+   {
+    "q": "猫鱼\nTotal strokes?\n总共几画？",
+    "answer": 19
+   },
+   {
+    "q": "米饭\nTotal strokes?\n总共几画？",
+    "answer": 13
+   },
+   {
+    "q": "红灯\nTotal strokes?\n总共几画？",
+    "answer": 12
+   },
+   {
+    "q": "鸡饭\nTotal strokes?\n总共几画？",
+    "answer": 14
+   },
+   {
+    "q": "礼包\nTotal strokes?\n总共几画？",
+    "answer": 10
+   },
+   {
+    "q": "喜爱\nTotal strokes?\n总共几画？",
+    "answer": 22
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "days-until",
+  "cat": "quiz",
+  "name": "How Many More Days?",
+  "nameZh": "还有几天",
+  "type": "number",
+  "icon": "📅",
+  "tagline": "Rudolph is planning his leave",
+  "taglineZh": "鲁道夫在计划请假",
+  "rules": [
+   "The TV names a special day",
+   "Guess how many days from Christmas",
+   "Closest number wins"
+  ],
+  "rulesZh": [
+   "电视说一个特别的日子",
+   "猜离圣诞节还有几天",
+   "最接近的赢"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "calm",
+   "seated",
+   "animals"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 22
+  },
+  "content": [
+   {
+    "q": "From Christmas 2026 to Chinese New Year 2027?\n2026 圣诞到 2027 农历新年？",
+    "unit": "days",
+    "answer": 43
+   },
+   {
+    "q": "From Christmas to Valentine's Day?\n圣诞到情人节？",
+    "unit": "days",
+    "answer": 51
+   },
+   {
+    "q": "From Christmas 2026 to Chap Goh Meh 2027?\n2026 圣诞到 2027 元宵节？",
+    "unit": "days",
+    "answer": 57
+   },
+   {
+    "q": "From Christmas to Labour Day?\n圣诞到劳动节？",
+    "unit": "days",
+    "answer": 127
+   },
+   {
+    "q": "From Christmas 2026 to Merdeka 2027?\n2026 圣诞到 2027 国庆日？",
+    "unit": "days",
+    "answer": 249
+   },
+   {
+    "q": "From Christmas to Malaysia Day?\n圣诞到马来西亚日？",
+    "unit": "days",
+    "answer": 265
+   },
+   {
+    "q": "From Christmas to April Fools' Day?\n圣诞到愚人节？",
+    "unit": "days",
+    "answer": 97
+   },
+   {
+    "q": "From Christmas to the next Christmas Eve?\n圣诞到下一个平安夜？",
+    "unit": "days",
+    "answer": 364
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "santas-bill",
+  "cat": "quiz",
+  "name": "Add Up Santa's Bill",
+  "nameZh": "帮圣诞老人算账",
+  "type": "number",
+  "icon": "🧾",
+  "tagline": "The boss already added it in his head",
+  "taglineZh": "老板心算早就算好了",
+  "rules": [
+   "A bill appears on the TV",
+   "Add it up in your head",
+   "Closest total wins"
+  ],
+  "rulesZh": [
+   "电视出现一张账单",
+   "用心算加起来",
+   "最接近的赢"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "competitive",
+   "seated",
+   "food",
+   "money"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 22
+  },
+  "content": [
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nKopi ×4 咖啡 ×4 RM14\nSatay sauce refill 加沙爹酱 RM3\nSatay ×20 沙爹 ×20 RM30\nYee sang 捞生 RM78",
+    "unit": "RM",
+    "answer": 125
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nRojak 罗惹 RM9\nSatay sauce refill 加沙爹酱 RM3\nYee sang 捞生 RM78\nSatay ×20 沙爹 ×20 RM30",
+    "unit": "RM",
+    "answer": 120
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nSatay sauce refill 加沙爹酱 RM3\nKopi ×4 咖啡 ×4 RM14\nLog cake 树桐蛋糕 RM88\nTurkey 火鸡 RM188",
+    "unit": "RM",
+    "answer": 293
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nChar kuey teow 炒粿条 RM12\nLog cake 树桐蛋糕 RM88\nSteamed fish 蒸鱼 RM68\nSatay ×20 沙爹 ×20 RM30",
+    "unit": "RM",
+    "answer": 198
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nRojak 罗惹 RM9\nChar kuey teow 炒粿条 RM12\nTurkey 火鸡 RM188\nYee sang 捞生 RM78",
+    "unit": "RM",
+    "answer": 287
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nChar kuey teow 炒粿条 RM12\nSatay ×20 沙爹 ×20 RM30\nYee sang 捞生 RM78\nKopi ×4 咖啡 ×4 RM14",
+    "unit": "RM",
+    "answer": 134
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nDurian 榴莲 RM55\nTurkey 火鸡 RM188\nKopi ×4 咖啡 ×4 RM14\nSatay sauce refill 加沙爹酱 RM3",
+    "unit": "RM",
+    "answer": 260
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nYee sang 捞生 RM78\nKopi ×4 咖啡 ×4 RM14\nTurkey 火鸡 RM188\nSatay sauce refill 加沙爹酱 RM3",
+    "unit": "RM",
+    "answer": 283
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nRojak 罗惹 RM9\nChar kuey teow 炒粿条 RM12\nSatay sauce refill 加沙爹酱 RM3\nKopi ×4 咖啡 ×4 RM14",
+    "unit": "RM",
+    "answer": 38
+   },
+   {
+    "q": "Santa's bill: total?\n圣诞老人的账单，总共多少？\nKopi ×4 咖啡 ×4 RM14\nSatay ×20 沙爹 ×20 RM30\nLog cake 树桐蛋糕 RM88\nRojak 罗惹 RM9",
+    "unit": "RM",
+    "answer": 141
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "google-translate-santa",
+  "cat": "words",
+  "name": "Santa Used a Translator",
+  "nameZh": "圣诞老人用翻译机",
+  "type": "guess",
+  "icon": "🤖",
+  "tagline": "People mountain people sea",
+  "taglineZh": "人山人海",
+  "rules": [
+   "Santa translated Chinese word by word",
+   "Type what he really meant",
+   "Chinese or English is fine"
+  ],
+  "rulesZh": [
+   "圣诞老人把中文逐字翻译",
+   "打出他真正的意思",
+   "中文英文都可以"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated",
+   "chinese"
+  ],
+  "options": {
+   "rounds": 6,
+   "seconds": 25
+  },
+  "content": [
+   {
+    "prompt": "People mountain, people sea",
+    "hints": [
+     "A lot of people\n很多人"
+    ],
+    "answers": [
+     "人山人海",
+     "very crowded",
+     "crowded"
+    ]
+   },
+   {
+    "prompt": "Horse horse tiger tiger",
+    "hints": [
+     "Not great, not bad\n不好不坏"
+    ],
+    "answers": [
+     "马马虎虎",
+     "so so",
+     "careless"
+    ]
+   },
+   {
+    "prompt": "Small heart!",
+    "hints": [
+     "Watch out\n注意"
+    ],
+    "answers": [
+     "小心",
+     "careful",
+     "be careful"
+    ]
+   },
+   {
+    "prompt": "Eat vinegar",
+    "hints": [
+     "About love\n和爱情有关"
+    ],
+    "answers": [
+     "吃醋",
+     "jealous"
+    ]
+   },
+   {
+    "prompt": "Electric brain",
+    "hints": [
+     "You work on it\n工作用的"
+    ],
+    "answers": [
+     "电脑",
+     "computer"
+    ]
+   },
+   {
+    "prompt": "Hand machine",
+    "hints": [
+     "You are holding it\n你正拿着"
+    ],
+    "answers": [
+     "手机",
+     "phone",
+     "handphone"
+    ]
+   },
+   {
+    "prompt": "Fire chicken",
+    "hints": [
+     "Christmas dinner\n圣诞大餐"
+    ],
+    "answers": [
+     "火鸡",
+     "turkey"
+    ]
+   },
+   {
+    "prompt": "Long neck deer",
+    "hints": [
+     "Zoo\n动物园"
+    ],
+    "answers": [
+     "长颈鹿",
+     "giraffe"
+    ]
+   },
+   {
+    "prompt": "Add oil!",
+    "hints": [
+     "Cheering\n打气"
+    ],
+    "answers": [
+     "加油",
+     "jia you",
+     "good luck"
+    ]
+   },
+   {
+    "prompt": "Wash hand room",
+    "hints": [
+     "You may need it soon\n你可能等下要去"
+    ],
+    "answers": [
+     "洗手间",
+     "toilet",
+     "washroom"
+    ]
+   },
+   {
+    "prompt": "Cat head eagle",
+    "hints": [
+     "Awake at night\n晚上不睡觉"
+    ],
+    "answers": [
+     "猫头鹰",
+     "owl"
+    ]
+   },
+   {
+    "prompt": "River horse",
+    "hints": [
+     "Very big mouth\n嘴巴很大"
+    ],
+    "answers": [
+     "河马",
+     "hippo",
+     "hippopotamus"
+    ]
+   },
+   {
+    "prompt": "Dragon shrimp",
+    "hints": [
+     "Expensive dinner\n很贵的一餐"
+    ],
+    "answers": [
+     "龙虾",
+     "lobster"
+    ]
+   },
+   {
+    "prompt": "Bear cat",
+    "hints": [
+     "Black and white\n黑白的"
+    ],
+    "answers": [
+     "熊猫",
+     "panda"
+    ]
+   },
+   {
+    "prompt": "Electric shadow",
+    "hints": [
+     "Popcorn\n爆米花"
+    ],
+    "answers": [
+     "电影",
+     "movie",
+     "film"
+    ]
+   },
+   {
+    "prompt": "Ice box",
+    "hints": [
+     "In the kitchen\n在厨房"
+    ],
+    "answers": [
+     "冰箱",
+     "fridge",
+     "refrigerator"
+    ]
+   },
+   {
+    "prompt": "Holy birth old person",
+    "hints": [
+     "Ho ho ho\n呵呵呵"
+    ],
+    "answers": [
+     "圣诞老人",
+     "santa",
+     "santa claus"
+    ]
+   },
+   {
+    "prompt": "Red envelope bag",
+    "hints": [
+     "Lucky money\n里面有钱"
+    ],
+    "answers": [
+     "红包",
+     "ang pow",
+     "angpow",
+     "ang pau"
+    ]
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "emoji-movies",
+  "cat": "words",
+  "name": "Santa's Emoji Cinema",
+  "nameZh": "圣诞表情电影院",
+  "type": "guess",
+  "icon": "🍿",
+  "tagline": "No subtitles, only emoji",
+  "taglineZh": "没有字幕，只有表情",
+  "rules": [
+   "Emoji on the TV hide a film",
+   "Type the film name",
+   "English or Chinese both count"
+  ],
+  "rulesZh": [
+   "表情藏着一部电影",
+   "打出电影名",
+   "英文中文都算"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "calm",
+   "seated",
+   "shows"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 30
+  },
+  "content": [
+   {
+    "prompt": "🦁👑",
+    "hints": [
+     "Animals, Africa\n动物，非洲"
+    ],
+    "answers": [
+     "Lion King",
+     "The Lion King",
+     "狮子王"
+    ]
+   },
+   {
+    "prompt": "❄️👭⛄",
+    "hints": [
+     "Let it go"
+    ],
+    "answers": [
+     "Frozen",
+     "冰雪奇缘"
+    ]
+   },
+   {
+    "prompt": "🚢🧊💔",
+    "hints": [
+     "A very big ship\n很大的船"
+    ],
+    "answers": [
+     "Titanic",
+     "泰坦尼克号",
+     "铁达尼号"
+    ]
+   },
+   {
+    "prompt": "🕷️👨",
+    "hints": [
+     "He climbs walls\n他会爬墙"
+    ],
+    "answers": [
+     "Spider-Man",
+     "Spiderman",
+     "蜘蛛侠",
+     "蜘蛛人"
+    ]
+   },
+   {
+    "prompt": "🐼🥋",
+    "hints": [
+     "He loves noodles\n他爱吃面"
+    ],
+    "answers": [
+     "Kung Fu Panda",
+     "功夫熊猫"
+    ]
+   },
+   {
+    "prompt": "🐠🔍",
+    "hints": [
+     "A lost child\n找孩子"
+    ],
+    "answers": [
+     "Finding Nemo",
+     "海底总动员"
+    ]
+   },
+   {
+    "prompt": "🦖🏞️",
+    "hints": [
+     "Run!\n快跑！"
+    ],
+    "answers": [
+     "Jurassic Park",
+     "Jurassic World",
+     "侏罗纪公园",
+     "侏罗纪世界"
+    ]
+   },
+   {
+    "prompt": "🦇👨",
+    "hints": [
+     "Works at night\n晚上工作"
+    ],
+    "answers": [
+     "Batman",
+     "蝙蝠侠"
+    ]
+   },
+   {
+    "prompt": "👓⚡🧙",
+    "hints": [
+     "Magic school\n魔法学校"
+    ],
+    "answers": [
+     "Harry Potter",
+     "哈利波特"
+    ]
+   },
+   {
+    "prompt": "🤠🚀🧸",
+    "hints": [
+     "Toys that talk\n玩具会说话"
+    ],
+    "answers": [
+     "Toy Story",
+     "玩具总动员",
+     "反斗奇兵"
+    ]
+   },
+   {
+    "prompt": "⚽🥋",
+    "hints": [
+     "Stephen Chow\n周星驰"
+    ],
+    "answers": [
+     "Shaolin Soccer",
+     "少林足球"
+    ]
+   },
+   {
+    "prompt": "🤑🤪💍",
+    "hints": [
+     "A Singapore wedding\n新加坡婚礼"
+    ],
+    "answers": [
+     "Crazy Rich Asians",
+     "摘金奇缘"
+    ]
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "santa-describes",
+  "cat": "words",
+  "name": "Santa Describes Your House",
+  "nameZh": "圣诞老人猜家当",
+  "type": "guess",
+  "icon": "🏠",
+  "tagline": "We do not have this at the North Pole",
+  "taglineZh": "北极没有这个",
+  "rules": [
+   "Santa describes a thing at home",
+   "Type what it is",
+   "Hints appear slowly"
+  ],
+  "rulesZh": [
+   "圣诞老人描述家里的东西",
+   "打出是什么",
+   "提示会慢慢出现"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated",
+   "family"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 30
+  },
+  "content": [
+   {
+    "prompt": "A big metal flower on the ceiling, it spins\n天花板上会转的铁花",
+    "hints": [
+     "It has speed 1 to 5\n有一到五号"
+    ],
+    "answers": [
+     "fan",
+     "ceiling fan",
+     "风扇",
+     "吊扇"
+    ]
+   },
+   {
+    "prompt": "A pot that sings when dinner is ready\n饭好了会叫的锅",
+    "hints": [
+     "Every home has one\n家家都有"
+    ],
+    "answers": [
+     "rice cooker",
+     "电饭锅",
+     "饭锅"
+    ]
+   },
+   {
+    "prompt": "Two thin sticks that catch food\n两支抓食物的细棍",
+    "hints": [
+     "Do not stick them upright\n不能插着"
+    ],
+    "answers": [
+     "chopsticks",
+     "筷子"
+    ]
+   },
+   {
+    "prompt": "The most fought-over thing in the living room\n客厅里大家抢的东西",
+    "hints": [
+     "It is under the sofa\n在沙发下面"
+    ],
+    "answers": [
+     "remote control",
+     "remote",
+     "遥控器"
+    ]
+   },
+   {
+    "prompt": "Rubber shoes that also fly at children\n会飞向小孩的胶鞋",
+    "hints": [
+     "Mum has good aim\n妈妈很准"
+    ],
+    "answers": [
+     "slippers",
+     "slipper",
+     "拖鞋"
+    ]
+   },
+   {
+    "prompt": "A small room that goes up and down\n会上下的小房间",
+    "hints": [
+     "Do not look at strangers\n别看陌生人"
+    ],
+    "answers": [
+     "lift",
+     "elevator",
+     "电梯"
+    ]
+   },
+   {
+    "prompt": "A box that keeps old boxes of leftovers\n装满剩菜的箱子",
+    "hints": [
+     "It is cold\n很冷"
+    ],
+    "answers": [
+     "fridge",
+     "refrigerator",
+     "冰箱"
+    ]
+   },
+   {
+    "prompt": "A biscuit tin with no biscuits, only needles\n没有饼干只有针线的饼干罐",
+    "hints": [
+     "The biggest lie of childhood\n童年最大的谎言"
+    ],
+    "answers": [
+     "sewing kit",
+     "sewing box",
+     "针线盒",
+     "针线"
+    ]
+   },
+   {
+    "prompt": "A tiny green bottle that cures everything\n什么都能治的绿色小瓶",
+    "hints": [
+     "Grandma's perfume\n阿嬷的香水"
+    ],
+    "answers": [
+     "medicated oil",
+     "axe oil",
+     "axe brand oil",
+     "风油",
+     "药油"
+    ]
+   },
+   {
+    "prompt": "It eats your card and gives you money\n吃你的卡，吐出钱",
+    "hints": [
+     "It may eat your card\n可能吃掉你的卡"
+    ],
+    "answers": [
+     "atm",
+     "提款机",
+     "自动提款机"
+    ]
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "pinyin-panic",
+  "cat": "words",
+  "name": "Pinyin Panic",
+  "nameZh": "拼音大乱斗",
+  "type": "guess",
+  "icon": "🔤",
+  "tagline": "Santa forgot the tones",
+  "taglineZh": "圣诞老人忘了声调",
+  "rules": [
+   "Pinyin with no tones appears",
+   "Type the Chinese words",
+   "First correct answer scores most"
+  ],
+  "rulesZh": [
+   "出现没有声调的拼音",
+   "打出中文字",
+   "越快答对分数越高"
+  ],
+  "minPlayers": 1,
+  "tags": [
+   "competitive",
+   "seated",
+   "chinese"
+  ],
+  "options": {
+   "rounds": 6,
+   "seconds": 25
+  },
+  "content": [
+   {
+    "prompt": "sheng dan lao ren",
+    "hints": [
+     "Ho ho ho"
+    ],
+    "answers": [
+     "圣诞老人"
+    ]
+   },
+   {
+    "prompt": "gong xi fa cai",
+    "hints": [
+     "Red packets\n红包"
+    ],
+    "answers": [
+     "恭喜发财"
+    ]
+   },
+   {
+    "prompt": "xue ren",
+    "hints": [
+     "He melts\n会融化"
+    ],
+    "answers": [
+     "雪人"
+    ]
+   },
+   {
+    "prompt": "hong bi zi",
+    "hints": [
+     "Rudolph\n鲁道夫"
+    ],
+    "answers": [
+     "红鼻子"
+    ]
+   },
+   {
+    "prompt": "da pai dang",
+    "hints": [
+     "Supper\n宵夜"
+    ],
+    "answers": [
+     "大排档"
+    ]
+   },
+   {
+    "prompt": "ping an ye",
+    "hints": [
+     "24 December\n12 月 24 日"
+    ],
+    "answers": [
+     "平安夜"
+    ]
+   },
+   {
+    "prompt": "sheng dan shu",
+    "hints": [
+     "Lights on it\n上面有灯"
+    ],
+    "answers": [
+     "圣诞树"
+    ]
+   },
+   {
+    "prompt": "da jia le",
+    "hints": [
+     "Everyone is happy\n每个人都开心"
+    ],
+    "answers": [
+     "大家乐"
+    ]
+   },
+   {
+    "prompt": "huo guo",
+    "hints": [
+     "Boiling\n滚滚的"
+    ],
+    "answers": [
+     "火锅"
+    ]
+   },
+   {
+    "prompt": "tuan yuan fan",
+    "hints": [
+     "Whole family eats\n全家一起吃"
+    ],
+    "answers": [
+     "团圆饭"
+    ]
+   },
+   {
+    "prompt": "bao li wu",
+    "hints": [
+     "Paper and tape\n纸和胶带"
+    ],
+    "answers": [
+     "包礼物"
+    ]
+   },
+   {
+    "prompt": "xia xue le",
+    "hints": [
+     "Not in Malaysia\n大马没有"
+    ],
+    "answers": [
+     "下雪了"
+    ]
+   },
+   {
+    "prompt": "chi bao le",
+    "hints": [
+     "After dinner\n晚餐后"
+    ],
+    "answers": [
+     "吃饱了"
+    ]
+   },
+   {
+    "prompt": "kuai dian hui jia",
+    "hints": [
+     "Mum's message\n妈妈的讯息"
+    ],
+    "answers": [
+     "快点回家"
+    ]
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "draw-idioms",
+  "cat": "draw",
+  "name": "Santa Draws an Idiom",
+  "nameZh": "画成语",
+  "type": "draw",
+  "icon": "🖼️",
+  "tagline": "How do you draw 'careless'?",
+  "taglineZh": "马马虎虎要怎么画？",
+  "rules": [
+   "One person draws a Chinese idiom",
+   "Everyone types the guess",
+   "No words or numbers in the drawing"
+  ],
+  "rulesZh": [
+   "一个人画成语",
+   "大家打出答案",
+   "不能写字或数字"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "funny",
+   "seated",
+   "chinese"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 75
+  },
+  "content": [
+   "画蛇添足",
+   "对牛弹琴",
+   "守株待兔",
+   "井底之蛙",
+   "人山人海",
+   "一石二鸟",
+   "亡羊补牢",
+   "鸡飞狗跳",
+   "虎头蛇尾",
+   "马到成功",
+   "五颜六色",
+   "狐假虎威"
+  ],
+  "minutes": 6,
+  "ready": true
+ },
+ {
+  "id": "draw-animal-jobs",
+  "cat": "draw",
+  "name": "Reindeer Get Real Jobs",
+  "nameZh": "动物上班记",
+  "type": "draw",
+  "icon": "🐨",
+  "tagline": "Rudolph is a part-time barista now",
+  "taglineZh": "鲁道夫去做咖啡师了",
+  "rules": [
+   "Draw an animal doing a job",
+   "Everyone guesses both parts",
+   "Faster guesses score more"
+  ],
+  "rulesZh": [
+   "画一只动物在上班",
+   "大家猜是什么动物做什么",
+   "越快猜到分越高"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "seated",
+   "animals"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 75
+  },
+  "content": [
+   "Reindeer doctor\n驯鹿医生",
+   "Cat driver\n猫司机",
+   "Fish chef\n鱼厨师",
+   "Chicken policeman\n鸡警察",
+   "Snake hairdresser\n蛇理发师",
+   "Elephant dancer\n大象舞者",
+   "Monkey teacher\n猴子老师",
+   "Rabbit boxer\n兔子拳手",
+   "Penguin waiter\n企鹅服务员",
+   "Cow singer\n牛歌手"
+  ],
+  "minutes": 6,
+  "ready": true
+ },
+ {
+  "id": "draw-food",
+  "cat": "draw",
+  "name": "Draw Santa's Supper",
+  "nameZh": "画圣诞宵夜",
+  "type": "draw",
+  "icon": "🍲",
+  "tagline": "It all looks like a circle",
+  "taglineZh": "画出来全部像圆圈",
+  "rules": [
+   "One person draws a dish",
+   "Type what you would order",
+   "The hungrier, the faster"
+  ],
+  "rulesZh": [
+   "一个人画一道菜",
+   "打出你猜的菜",
+   "越饿越快"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "easy",
+   "calm",
+   "seated",
+   "food",
+   "local"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 60
+  },
+  "content": [
+   "Nasi lemak\n椰浆饭",
+   "Bubble tea\n珍珠奶茶",
+   "Satay\n沙爹",
+   "Durian\n榴莲",
+   "Ice kacang\n红豆冰",
+   "Roti canai\n印度煎饼",
+   "Steamboat\n火锅",
+   "Dim sum\n点心",
+   "Log cake\n树桐蛋糕",
+   "Roast duck\n烧鸭",
+   "Tang yuan\n汤圆",
+   "Curry puff\n咖喱角"
+  ],
+  "minutes": 5,
+  "ready": true
+ },
+ {
+  "id": "draw-feelings",
+  "cat": "draw",
+  "name": "Draw That Feeling",
+  "nameZh": "画那种感觉",
+  "type": "draw",
+  "icon": "😵",
+  "tagline": "The pain of a parking ticket",
+  "taglineZh": "收到罚单的痛",
+  "rules": [
+   "Draw the moment on your phone",
+   "Everyone types what it is",
+   "Stick people are welcome"
+  ],
+  "rulesZh": [
+   "在手机画出那个时刻",
+   "大家打出是什么",
+   "火柴人也可以"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "seated"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 75
+  },
+  "content": [
+   "Traffic jam\n塞车",
+   "Toothache\n牙痛",
+   "Winning the lottery\n中彩票",
+   "Forgot the keys\n忘记带钥匙",
+   "Stomach ache\n肚子痛",
+   "Rain on laundry\n衣服淋雨",
+   "Phone no battery\n手机没电",
+   "Stuck in the lift\n困在电梯",
+   "Late for work\n上班迟到",
+   "Too full\n吃太饱",
+   "Falling asleep in class\n上课睡觉",
+   "Haircut disaster\n头发剪坏"
+  ],
+  "minutes": 6,
+  "ready": true
+ },
+ {
+  "id": "useless-gifts",
+  "cat": "laugh",
+  "name": "Sell This Useless Gift",
+  "nameZh": "推销没用的礼物",
+  "type": "caption",
+  "icon": "🛍️",
+  "tagline": "Live selling, 11 PM, very loud",
+  "taglineZh": "晚上十一点直播卖货",
+  "rules": [
+   "The TV shows a useless present",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "电视出现没用的礼物",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "seated",
+   "gifts"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "Sell it: one sock\n推销：一只袜子"
+   },
+   {
+    "prompt": "Sell it: a used calendar\n推销：用过的日历"
+   },
+   {
+    "prompt": "Sell it: a fan with no blades\n推销：没有扇叶的风扇"
+   },
+   {
+    "prompt": "Sell it: an umbrella with a hole\n推销：有洞的雨伞"
+   },
+   {
+    "prompt": "Sell it: a chair with three legs\n推销：三只脚的椅子"
+   },
+   {
+    "prompt": "Sell it: half a jigsaw puzzle\n推销：半盒拼图"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "fortune-sticks",
+  "cat": "laugh",
+  "name": "Santa's Fortune Sticks",
+  "nameZh": "圣诞老人的签文",
+  "type": "caption",
+  "icon": "🥠",
+  "tagline": "Number 48: bad hair, good food",
+  "taglineZh": "第四十八签：发型凶，食运吉",
+  "rules": [
+   "You are the fortune teller",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "你是算命师",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "funny",
+   "seated",
+   "food",
+   "local"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "Fortune for someone's love life\n写一支爱情签"
+   },
+   {
+    "prompt": "Fortune for next year's money\n写一支明年财运签"
+   },
+   {
+    "prompt": "Fortune for the host tonight\n给今晚主人写一支签"
+   },
+   {
+    "prompt": "Fortune for the person on your left\n给你左边的人写一支签"
+   },
+   {
+    "prompt": "Fortune for exam or work\n写一支考试或工作签"
+   },
+   {
+    "prompt": "Fortune for the family cat\n给家里的猫写一支签"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "rename-the-chat",
+  "cat": "laugh",
+  "name": "Name That Group Chat",
+  "nameZh": "帮群组取名",
+  "type": "caption",
+  "icon": "💬",
+  "tagline": "'Family 3 (new) (real one)'",
+  "taglineZh": "家庭群3(新)(真的)",
+  "rules": [
+   "The TV describes a chat group",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "电视描述一个聊天群",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "funny",
+   "seated",
+   "family"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "Group for planning this party\n策划这场派对的群"
+   },
+   {
+    "prompt": "Group without Mum in it\n没有妈妈的群"
+   },
+   {
+    "prompt": "Santa and his reindeer\n圣诞老人和驯鹿的群"
+   },
+   {
+    "prompt": "Cousins who owe each other money\n互相欠钱的表亲群"
+   },
+   {
+    "prompt": "Neighbours fighting about parking\n为车位吵架的邻居群"
+   },
+   {
+    "prompt": "People on a diet until tomorrow\n明天才减肥的群"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "rudolph-thinks",
+  "cat": "laugh",
+  "name": "What Is Rudolph Thinking?",
+  "nameZh": "鲁道夫在想什么",
+  "type": "caption",
+  "icon": "🦌",
+  "tagline": "Employee of the month, again",
+  "taglineZh": "又是本月最佳员工",
+  "rules": [
+   "The TV describes an awkward moment",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "电视描述尴尬的一刻",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "seated",
+   "animals"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "Rudolph sees venison on the menu\n鲁道夫看到菜单有鹿肉"
+   },
+   {
+    "prompt": "Rudolph is stuck on the highway\n鲁道夫塞在大道上"
+   },
+   {
+    "prompt": "Rudolph meets a lion dance\n鲁道夫遇到舞狮"
+   },
+   {
+    "prompt": "Santa gained 10 kg this year\n圣诞老人今年胖了十公斤"
+   },
+   {
+    "prompt": "Rudolph visits a pasar malam\n鲁道夫逛夜市"
+   },
+   {
+    "prompt": "Rudolph's nose needs a new battery\n鲁道夫的鼻子要换电池"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "love-letter-durian",
+  "cat": "laugh",
+  "name": "Love Letter to a Durian",
+  "nameZh": "写情书给榴莲",
+  "type": "caption",
+  "icon": "💌",
+  "tagline": "My dear, you smell strong today",
+  "taglineZh": "亲爱的，你今天味道很重",
+  "rules": [
+   "The TV gives you a lover, sort of",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "电视给你一个对象",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "seated",
+   "food",
+   "local"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "One line of love to a durian\n写一句情话给榴莲"
+   },
+   {
+    "prompt": "One line of love to your bed\n写一句情话给你的床"
+   },
+   {
+    "prompt": "One line of love to the air-con\n写一句情话给冷气"
+   },
+   {
+    "prompt": "Break up with instant noodles\n跟快熟面分手"
+   },
+   {
+    "prompt": "Break up with your alarm clock\n跟闹钟分手"
+   },
+   {
+    "prompt": "Propose to a plate of char siu\n向一盘叉烧求婚"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "santa-interview",
+  "cat": "laugh",
+  "name": "Santa's Job Interview",
+  "nameZh": "圣诞老人面试",
+  "type": "caption",
+  "icon": "💼",
+  "tagline": "One day a year, what about the other 364?",
+  "taglineZh": "一年上班一天，其他三百六十四天呢？",
+  "rules": [
+   "You are Santa, applying for a job",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "你是圣诞老人，来面试",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "funny",
+   "seated"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "Why did you leave your last job?\n为什么离开上一份工？"
+   },
+   {
+    "prompt": "What is your biggest weakness?\n你最大的缺点是什么？"
+   },
+   {
+    "prompt": "How much salary do you want?\n你要多少薪水？"
+   },
+   {
+    "prompt": "Why were you in a stranger's house?\n你为什么在陌生人家里？"
+   },
+   {
+    "prompt": "Can you work on Christmas Day?\n圣诞节可以上班吗？"
+   },
+   {
+    "prompt": "Where will you be in five years?\n五年后你在哪里？"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "new-public-holiday",
+  "cat": "laugh",
+  "name": "Invent a Public Holiday",
+  "nameZh": "发明公共假期",
+  "type": "caption",
+  "icon": "🎌",
+  "tagline": "Malaysia still has room for one more",
+  "taglineZh": "大马还放得下一天",
+  "rules": [
+   "You are the Prime Minister today",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "今天你当首相",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "funny",
+   "seated",
+   "local"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "A new holiday about food\n关于吃的新假期"
+   },
+   {
+    "prompt": "A new holiday about sleeping\n关于睡觉的新假期"
+   },
+   {
+    "prompt": "A new holiday for mothers-in-law\n婆婆丈母娘的新假期"
+   },
+   {
+    "prompt": "A rule for everyone on Christmas Day\n圣诞节全民新规定"
+   },
+   {
+    "prompt": "A holiday for people who are single\n单身人士的新假期"
+   },
+   {
+    "prompt": "A holiday for traffic jams\n塞车的新假期"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "lost-in-dubbing",
+  "cat": "laugh",
+  "name": "Bad Christmas Drama",
+  "nameZh": "圣诞八点档",
+  "type": "caption",
+  "icon": "📺",
+  "tagline": "Eight o'clock drama, but with snow",
+  "taglineZh": "八点档连续剧，加一点雪",
+  "rules": [
+   "Write the next line of the drama",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "写出下一句台词",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "seated",
+   "shows"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "'Rudolph is not your real son!' '...'\n「鲁道夫不是你亲生的！」「……」"
+   },
+   {
+    "prompt": "'You ate the last curry puff?' '...'\n「你吃了最后一个咖喱角？」「……」"
+   },
+   {
+    "prompt": "'I came back to take the company.' '...'\n「我回来是要拿回公司。」「……」"
+   },
+   {
+    "prompt": "'The doctor says you have three days.' '...'\n「医生说你只剩三天。」「……」"
+   },
+   {
+    "prompt": "'Santa, who is this woman?' '...'\n「圣诞老人，这女人是谁？」「……」"
+   },
+   {
+    "prompt": "'Give me five million and leave him.' '...'\n「五百万，离开我儿子。」「……」"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "complaint-box",
+  "cat": "laugh",
+  "name": "North Pole Complaint Box",
+  "nameZh": "北极投诉箱",
+  "type": "caption",
+  "icon": "📮",
+  "tagline": "Your complaint is important, please hold",
+  "taglineZh": "您的投诉很重要，请稍等",
+  "rules": [
+   "You are an elf with a complaint",
+   "Write the funniest answer you can",
+   "Everyone votes for a favourite"
+  ],
+  "rulesZh": [
+   "你是有话要说的精灵",
+   "写出最好笑的答案",
+   "大家投票选最喜欢的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "funny",
+   "seated"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 50
+  },
+  "content": [
+   {
+    "prompt": "Complain about Santa's singing\n投诉圣诞老人唱歌"
+   },
+   {
+    "prompt": "Complain about the staff canteen\n投诉员工食堂"
+   },
+   {
+    "prompt": "Complain about the weather\n投诉天气"
+   },
+   {
+    "prompt": "Complain about your annual bonus\n投诉年终花红"
+   },
+   {
+    "prompt": "Complain about a reindeer\n投诉一只驯鹿"
+   },
+   {
+    "prompt": "Complain about the uniform\n投诉制服"
+   }
+  ],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "crazy-would-you",
+  "cat": "together",
+  "name": "Would You Rather, Santa Edition",
+  "nameZh": "圣诞二选一疯狂版",
+  "type": "vote",
+  "icon": "😈",
+  "tagline": "Both are bad. Choose.",
+  "taglineZh": "两个都惨，选一个",
+  "rules": [
+   "Two crazy choices appear",
+   "Pick what most people will pick",
+   "Match the majority to score"
+  ],
+  "rulesZh": [
+   "出现两个疯狂选择",
+   "选你觉得最多人选的",
+   "和多数人一样就得分"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "seated"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15,
+   "of": "options",
+   "win": "majority"
+  },
+  "content": [
+   {
+    "q": "Forever\n从此以后",
+    "options": [
+     "Bubble tea with no pearls\n珍奶没有珍珠",
+     "Nasi lemak with no sambal\n椰浆饭没有参巴"
+    ]
+   },
+   {
+    "q": "Your nose\n你的鼻子",
+    "options": [
+     "Glows red like Rudolph\n像鲁道夫发红光",
+     "Rings like a bell\n像铃铛会响"
+    ]
+   },
+   {
+    "q": "Every day in Malaysia\n在大马每天",
+    "options": [
+     "Wear a full Santa suit\n穿全套圣诞服",
+     "Carry a Christmas tree\n扛一棵圣诞树"
+    ]
+   },
+   {
+    "q": "For one year\n一年内",
+    "options": [
+     "No handphone\n没有手机",
+     "No air-con\n没有冷气"
+    ]
+   },
+   {
+    "q": "At your wedding\n你的婚礼",
+    "options": [
+     "Santa sings all night\n圣诞老人唱整晚",
+     "Rudolph drives you home\n鲁道夫载你回家"
+    ]
+   },
+   {
+    "q": "Every meal\n每一餐",
+    "options": [
+     "Too spicy\n太辣",
+     "Too sweet\n太甜"
+    ]
+   },
+   {
+    "q": "You must live with\n你必须同住",
+    "options": [
+     "Eight noisy elves\n八个吵闹精灵",
+     "One strict auntie\n一个严格安娣"
+    ]
+   },
+   {
+    "q": "Choose a power\n选一个能力",
+    "options": [
+     "Always find parking\n永远找到车位",
+     "Never queue again\n永远不用排队"
+    ]
+   },
+   {
+    "q": "For Christmas dinner\n圣诞大餐",
+    "options": [
+     "Durian turkey\n榴莲火鸡",
+     "Cheese curry log cake\n芝士咖喱树桐蛋糕"
+    ]
+   },
+   {
+    "q": "On a stage\n在台上",
+    "options": [
+     "Dance alone\n一个人跳舞",
+     "Sing without music\n没有音乐唱歌"
+    ]
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "overrated",
+  "cat": "together",
+  "name": "Overrated or Underrated?",
+  "nameZh": "高估还是低估",
+  "type": "vote",
+  "icon": "⚖️",
+  "tagline": "Friendships may end here",
+  "taglineZh": "友情可能到此为止",
+  "rules": [
+   "A thing appears on the TV",
+   "Overrated or underrated?",
+   "Match the majority to score"
+  ],
+  "rulesZh": [
+   "电视出现一样东西",
+   "被高估还是低估？",
+   "和多数人一样就得分"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15,
+   "of": "options",
+   "win": "majority"
+  },
+  "content": [
+   {
+    "q": "Durian\n榴莲",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "Christmas shopping\n圣诞购物",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "Karaoke\n唱K",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "Genting trips\n去云顶",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "Sleeping early\n早睡",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "Real snow\n真的雪",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "Hotpot in hot weather\n大热天吃火锅",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "New Year countdowns\n跨年倒数",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "Hot water\n喝热水",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   },
+   {
+    "q": "Christmas cake with fruit\n水果圣诞蛋糕",
+    "options": [
+     "Overrated\n高估了",
+     "Underrated\n低估了"
+    ]
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "red-flag",
+  "cat": "together",
+  "name": "Red Flag, Green Flag",
+  "nameZh": "红旗绿旗",
+  "type": "vote",
+  "icon": "🚩",
+  "tagline": "Would you still date Santa?",
+  "taglineZh": "你还要跟圣诞老人约会吗？",
+  "rules": [
+   "Santa's dating habit appears",
+   "Red flag or green flag?",
+   "Match the majority to score"
+  ],
+  "rulesZh": [
+   "出现圣诞老人的约会习惯",
+   "扣分还是加分？",
+   "和多数人一样就得分"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15,
+   "of": "options",
+   "win": "majority"
+  },
+  "content": [
+   {
+    "q": "He brings his mum on the first date\n第一次约会带妈妈来",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He eats durian in the car\n在车里吃榴莲",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He replies with only 'OK'\n每次只回 OK",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He always pays the bill\n每次都抢着付钱",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He works only one day a year\n一年只上班一天",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He knows when you are sleeping\n他知道你几时睡觉",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He talks to his reindeer\n他跟驯鹿聊天",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He takes photos before eating\n吃之前一定拍照",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He waters down the soup\n他在汤里加水",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   },
+   {
+    "q": "He folds plastic bags into triangles\n他把塑料袋折成三角形",
+    "options": [
+     "Red flag\n红旗，快跑",
+     "Green flag\n绿旗，可以"
+    ]
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "lone-snowflake",
+  "cat": "together",
+  "name": "Lone Snowflake",
+  "nameZh": "独一无二的雪花",
+  "type": "vote",
+  "icon": "❄️",
+  "tagline": "Be special, like your mum said",
+  "taglineZh": "要特别，像妈妈说的",
+  "rules": [
+   "Pick one answer in secret",
+   "You want what nobody else picks",
+   "The least popular pick scores"
+  ],
+  "rulesZh": [
+   "偷偷选一个答案",
+   "要选别人不选的",
+   "最少人选的得分"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "easy",
+   "calm",
+   "luck",
+   "seated",
+   "family"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15,
+   "of": "options",
+   "win": "minority"
+  },
+  "content": [
+   {
+    "q": "Pick a number\n选一个数字",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "q": "Pick a bauble\n选一个圣诞球",
+    "options": [
+     "Red\n红",
+     "Gold\n金",
+     "Green\n绿",
+     "Blue\n蓝"
+    ]
+   },
+   {
+    "q": "Pick a reindeer job\n选驯鹿的工作",
+    "options": [
+     "Front\n带头",
+     "Back\n殿后",
+     "Left\n左边",
+     "Right\n右边"
+    ]
+   },
+   {
+    "q": "Pick a drink\n选一杯饮料",
+    "options": [
+     "Kopi\n咖啡",
+     "Teh\n茶",
+     "Milo\n美禄",
+     "Barley\n薏米水"
+    ]
+   },
+   {
+    "q": "Pick a seat in the car\n选车上座位",
+    "options": [
+     "Driver\n司机",
+     "Front\n前座",
+     "Window\n窗边",
+     "Middle\n中间"
+    ]
+   },
+   {
+    "q": "Pick a stocking\n选一只袜子",
+    "options": [
+     "Big\n大",
+     "Small\n小",
+     "Smelly\n臭",
+     "Torn\n破"
+    ]
+   },
+   {
+    "q": "Pick a mahjong tile\n选一张麻将",
+    "options": [
+     "East\n东",
+     "South\n南",
+     "West\n西",
+     "North\n北"
+    ]
+   },
+   {
+    "q": "Pick a door\n选一扇门",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "q": "Pick a dessert\n选甜品",
+    "options": [
+     "Cendol\n煎蕊",
+     "Tau fu fah\n豆腐花",
+     "Log cake\n树桐蛋糕",
+     "Tang yuan\n汤圆"
+    ]
+   },
+   {
+    "q": "Pick a time to eat\n选吃饭时间",
+    "options": [
+     "6 PM",
+     "8 PM",
+     "10 PM",
+     "2 AM"
+    ]
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "family-job-fair",
+  "cat": "together",
+  "name": "Family Job Fair",
+  "nameZh": "家庭招聘会",
+  "type": "vote",
+  "icon": "👔",
+  "tagline": "Hiring now, no experience, no salary",
+  "taglineZh": "现在请人，没经验没薪水",
+  "rules": [
+   "The TV offers a strange job",
+   "Vote who fits it best",
+   "Pick the winner to score"
+  ],
+  "rulesZh": [
+   "电视出现奇怪的工作",
+   "投票选最适合的人",
+   "投中当选的人就得分"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated",
+   "family"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15,
+   "of": "players",
+   "win": "majority"
+  },
+  "content": [
+   {
+    "q": "Santa's lawyer\n圣诞老人的律师"
+   },
+   {
+    "q": "Professional queue person\n专业排队员"
+   },
+   {
+    "q": "Karaoke judge\n唱K评审"
+   },
+   {
+    "q": "Bodyguard for the turkey\n火鸡的保镖"
+   },
+   {
+    "q": "Fortune teller\n算命师"
+   },
+   {
+    "q": "Live-selling host\n直播卖货主持"
+   },
+   {
+    "q": "Reindeer driving teacher\n驯鹿驾驶教练"
+   },
+   {
+    "q": "Ghost in a haunted house\n鬼屋里的鬼"
+   },
+   {
+    "q": "Food tester\n试吃员"
+   },
+   {
+    "q": "Person who presses the lift button\n按电梯的人"
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "lost-in-genting",
+  "cat": "together",
+  "name": "Lost in Genting Fog",
+  "nameZh": "迷失云顶大雾",
+  "type": "vote",
+  "icon": "🌫️",
+  "tagline": "No signal, one Maggi, fifteen people",
+  "taglineZh": "没信号，一包快熟面，十五个人",
+  "rules": [
+   "A survival question appears",
+   "Vote for one of the names",
+   "Pick the winner to score"
+  ],
+  "rulesZh": [
+   "出现一道求生问题",
+   "投票选一个名字",
+   "投中当选的人就得分"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated",
+   "food",
+   "local"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15,
+   "of": "players",
+   "win": "majority"
+  },
+  "content": [
+   {
+    "q": "Who eats the last Maggi in secret?\n谁会偷吃最后一包面？"
+   },
+   {
+    "q": "Who becomes the leader?\n谁会当队长？"
+   },
+   {
+    "q": "Who cries first?\n谁会先哭？"
+   },
+   {
+    "q": "Who makes friends with a monkey?\n谁会跟猴子做朋友？"
+   },
+   {
+    "q": "Who still takes selfies?\n谁还在自拍？"
+   },
+   {
+    "q": "Who finds the way out?\n谁会找到出路？"
+   },
+   {
+    "q": "Who says 'I told you so'?\n谁会说「我早就讲了」?"
+   },
+   {
+    "q": "Who walks the wrong way, very confidently?\n谁会自信地走错路？"
+   },
+   {
+    "q": "Who brought ten bags for one day?\n谁一天带十个包？"
+   },
+   {
+    "q": "Who sleeps through everything?\n谁会一路睡到底？"
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "phone-secrets",
+  "cat": "together",
+  "name": "Phone Secrets",
+  "nameZh": "手机秘密",
+  "type": "vote",
+  "icon": "📱",
+  "tagline": "Nobody show your screen",
+  "taglineZh": "谁都不要给人看屏幕",
+  "rules": [
+   "A phone habit appears",
+   "Vote who it sounds like",
+   "Pick the winner to score"
+  ],
+  "rulesZh": [
+   "出现一个手机习惯",
+   "投票选最像的人",
+   "投中当选的人就得分"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "seated"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15,
+   "of": "players",
+   "win": "majority"
+  },
+  "content": [
+   {
+    "q": "Has over 1,000 unread messages\n有一千多条未读"
+   },
+   {
+    "q": "Sends good morning pictures\n会发早安图"
+   },
+   {
+    "q": "Types with one finger\n用一只手指打字"
+   },
+   {
+    "q": "Sends voice messages of three minutes\n发三分钟语音"
+   },
+   {
+    "q": "Always has 3% battery\n电量永远剩 3%"
+   },
+   {
+    "q": "Buys things online at 2 AM\n半夜两点网购"
+   },
+   {
+    "q": "Films every meal\n每餐都拍"
+   },
+   {
+    "q": "Reads but never replies\n已读不回"
+   },
+   {
+    "q": "Has 40 selfies from today\n今天已经自拍四十张"
+   },
+   {
+    "q": "Knows all the family gossip first\n最先知道家族八卦"
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "santas-secret-menu",
+  "cat": "together",
+  "name": "Santa Orders for the Table",
+  "nameZh": "圣诞老人帮全桌点菜",
+  "type": "vote",
+  "icon": "🥘",
+  "tagline": "'Anything' is not a dish",
+  "taglineZh": "「随便」不是一道菜",
+  "rules": [
+   "Everyone picks for the whole table",
+   "Guess what most people choose",
+   "Match the majority to score"
+  ],
+  "rulesZh": [
+   "大家一起帮全桌点菜",
+   "猜最多人会选什么",
+   "和多数人一样就得分"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "easy",
+   "calm",
+   "seated",
+   "food"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 15,
+   "of": "options",
+   "win": "majority"
+  },
+  "content": [
+   {
+    "q": "Soup\n汤",
+    "options": [
+     "Tom yam\n东炎",
+     "Herbal chicken\n药材鸡汤",
+     "Lotus root\n莲藕汤"
+    ]
+   },
+   {
+    "q": "Vegetable\n青菜",
+    "options": [
+     "Kangkung\n蕹菜",
+     "Broccoli\n西兰花",
+     "Beansprouts\n豆芽"
+    ]
+   },
+   {
+    "q": "Meat\n肉类",
+    "options": [
+     "Sweet and sour pork\n咕噜肉",
+     "Roast duck\n烧鸭",
+     "Turkey\n火鸡"
+    ]
+   },
+   {
+    "q": "Fish\n鱼",
+    "options": [
+     "Steamed\n清蒸",
+     "Fried\n油炸",
+     "Assam\n亚参"
+    ]
+   },
+   {
+    "q": "Carbs\n主食",
+    "options": [
+     "White rice\n白饭",
+     "Fried rice\n炒饭",
+     "Noodles\n面"
+    ]
+   },
+   {
+    "q": "Drink\n饮料",
+    "options": [
+     "Chinese tea\n中国茶",
+     "Lime juice\n酸柑水",
+     "Coconut\n椰水"
+    ]
+   },
+   {
+    "q": "Dessert\n甜品",
+    "options": [
+     "Fruit\n水果",
+     "Red bean soup\n红豆沙",
+     "Ice cream\n雪糕"
+    ]
+   },
+   {
+    "q": "Spicy level\n辣度",
+    "options": [
+     "None\n不辣",
+     "A little\n小辣",
+     "Extra\n超辣"
+    ]
+   },
+   {
+    "q": "Who pays?\n谁付钱？",
+    "options": [
+     "Split it\n分开付",
+     "The oldest\n最年长的",
+     "The loser\n输的人"
+    ]
+   },
+   {
+    "q": "Leftovers?\n剩菜？",
+    "options": [
+     "Take home\n打包",
+     "Finish now\n现在吃完",
+     "Leave it\n留着"
+    ]
+   }
+  ],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "undercover-santa-shift",
+  "cat": "bluff",
+  "name": "Undercover at Work",
+  "nameZh": "卧底上班记",
+  "type": "imposter",
+  "icon": "🕵️",
+  "tagline": "Someone here does a different job",
+  "taglineZh": "有人的工作不一样",
+  "rules": [
+   "Everyone gets a job, one is different",
+   "Say one thing you did at work today",
+   "Vote for the odd one out"
+  ],
+  "rulesZh": [
+   "大家拿到职业，有人不同",
+   "说一件今天上班做的事",
+   "投票找出不同的人"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "competitive",
+   "funny",
+   "seated"
+  ],
+  "options": {
+   "rounds": 2,
+   "talkSeconds": 100
+  },
+  "content": [
+   {
+    "word": "Taxi driver\n德士司机",
+    "other": "Bus driver\n巴士司机"
+   },
+   {
+    "word": "Doctor\n医生",
+    "other": "Dentist\n牙医"
+   },
+   {
+    "word": "Singer\n歌手",
+    "other": "Radio DJ\n电台DJ"
+   },
+   {
+    "word": "Teacher\n老师",
+    "other": "Tuition teacher\n补习老师"
+   },
+   {
+    "word": "Santa Claus\n圣诞老人",
+    "other": "Postman\n邮差"
+   },
+   {
+    "word": "Barber\n理发师",
+    "other": "Gardener\n园丁"
+   },
+   {
+    "word": "Chef\n厨师",
+    "other": "Food blogger\n美食博主"
+   },
+   {
+    "word": "Policeman\n警察",
+    "other": "Security guard\n保安"
+   },
+   {
+    "word": "Actor\n演员",
+    "other": "Lawyer\n律师"
+   },
+   {
+    "word": "Lion dancer\n舞狮员",
+    "other": "Gym coach\n健身教练"
+   }
+  ],
+  "minutes": 5,
+  "ready": true
+ },
+ {
+  "id": "lizard-stocking",
+  "cat": "luck",
+  "name": "Lizard in the Stocking",
+  "nameZh": "袜子里的壁虎",
+  "type": "spot",
+  "icon": "🦎",
+  "tagline": "Tail still moving",
+  "taglineZh": "尾巴还在动",
+  "rules": [
+   "Pick a stocking to put your hand in",
+   "One of them has a lizard",
+   "No lizard, you score"
+  ],
+  "rulesZh": [
+   "选一只袜子伸手进去",
+   "其中一只有壁虎",
+   "没摸到就得分"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "crazy",
+   "luck",
+   "seated",
+   "gifts",
+   "animals"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 10,
+   "bad": 1
+  },
+  "content": [
+   {
+    "q": "It is moving a little.\n它动了一下。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "You hear 'tsk tsk tsk'.\n你听到「啧啧啧」。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "Auntie is already standing on the chair.\n安娣已经站在椅子上了。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "One of them feels cold.\n有一只凉凉的。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "The cat is staring at all three.\n猫盯着三只看。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "Mum says it brings good luck.\n妈妈说会带来好运。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "Uncle dares you.\n安哥说你不敢。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "Last chance to wash your hands.\n最后洗手机会。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "It was on the ceiling a minute ago.\n刚才还在天花板。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   },
+   {
+    "q": "Something dropped. Do not look.\n有东西掉下来，别看。",
+    "options": [
+     "Red stocking\n红袜子",
+     "Green stocking\n绿袜子",
+     "Gold stocking\n金袜子"
+    ]
+   }
+  ],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "lift-roulette",
+  "cat": "luck",
+  "name": "Which Lift Is Stuck?",
+  "nameZh": "哪部电梯会卡",
+  "type": "spot",
+  "icon": "🏢",
+  "tagline": "Everyone is holding hot food",
+  "taglineZh": "大家都拿着热食",
+  "rules": [
+   "Four lifts, choose one",
+   "Two of them get stuck",
+   "Reach the party to score"
+  ],
+  "rulesZh": [
+   "四部电梯选一部",
+   "其中两部会卡住",
+   "到得了派对就得分"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "luck",
+   "seated",
+   "food"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 10,
+   "bad": 2
+  },
+  "content": [
+   {
+    "q": "Santa pressed every button.\n圣诞老人按了全部楼层。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "One lift smells of durian.\n有一部有榴莲味。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "A reindeer is inside one of them.\n有一部里面有驯鹿。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "The guard says 'should be OK'.\n保安说「应该可以」。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "Fifteen people run in at once.\n十五个人一起冲进去。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "The light is blinking.\n灯在闪。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "Someone taped a paper sign on it.\n有人贴了一张纸。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "You hear carol music, very slow.\n你听到很慢的圣诞歌。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "The door closes on Uncle's belly.\n门夹到安哥的肚子。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   },
+   {
+    "q": "Last floor. Good luck.\n最后一层，祝你好运。",
+    "options": [
+     "Lift A\nA 电梯",
+     "Lift B\nB 电梯",
+     "Lift C\nC 电梯",
+     "Lift D\nD 电梯"
+    ]
+   }
+  ],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "grab-cancel",
+  "cat": "luck",
+  "name": "Rudolph Ride Cancelled",
+  "nameZh": "鹿车取消了",
+  "type": "spot",
+  "icon": "🛺",
+  "tagline": "Your driver is 2 minutes away, forever",
+  "taglineZh": "司机还有两分钟到，永远两分钟",
+  "rules": [
+   "Book one of four rides home",
+   "One driver will cancel on you",
+   "Get home to score"
+  ],
+  "rulesZh": [
+   "选一辆车回家",
+   "有一位司机会取消",
+   "回得了家就得分"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "funny",
+   "calm",
+   "luck",
+   "seated",
+   "local",
+   "animals"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 10,
+   "bad": 1
+  },
+  "content": [
+   {
+    "q": "It is raining.\n下雨了。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "It is midnight on Christmas Eve.\n平安夜十二点。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "You are carrying ten presents.\n你拿着十份礼物。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "There is a big jam.\n大塞车。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "You typed the wrong address.\n你打错地址。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "You have a durian with you.\n你带着一粒榴莲。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "Everyone books at the same time.\n大家同时叫车。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "Your phone has 2% battery.\n手机剩 2% 电。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "Grandma wants to come too.\n阿嬷也要跟。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   },
+   {
+    "q": "Last ride of the night.\n今晚最后一趟。",
+    "options": [
+     "Rudolph Car\n鹿车",
+     "Santa Sleigh\n雪橇",
+     "Snowman Bike\n雪人摩托",
+     "Elf Bus\n精灵巴士"
+    ]
+   }
+  ],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "newspaper-island",
+  "cat": "move",
+  "name": "Snowflake Island",
+  "nameZh": "雪花孤岛",
+  "type": "room",
+  "icon": "📰",
+  "tagline": "The North Pole is melting",
+  "taglineZh": "北极在融化",
+  "rules": [
+   "Each team stands on one newspaper",
+   "Fold it in half after every round",
+   "Last team with no foot outside wins"
+  ],
+  "rulesZh": [
+   "每队站在一张报纸上",
+   "每轮把报纸对折",
+   "最后没踩出去的队赢"
+  ],
+  "minPlayers": 6,
+  "tags": [
+   "competitive",
+   "crazy",
+   "teams",
+   "active"
+  ],
+  "options": {
+   "rounds": 3,
+   "seconds": 40,
+   "judge": "host",
+   "needs": [
+    "Newspapers\n报纸"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "human-knot",
+  "cat": "move",
+  "name": "Tangled Christmas Lights",
+  "nameZh": "解开圣诞灯",
+  "type": "room",
+  "icon": "🔗",
+  "tagline": "Like the lights in your storeroom",
+  "taglineZh": "就像储藏室里那团灯",
+  "rules": [
+   "Stand in a circle, grab two hands",
+   "Untangle without letting go",
+   "First team to make a circle wins"
+  ],
+  "rulesZh": [
+   "围成圈，抓两只不同的手",
+   "不放手解开",
+   "先变回圆圈的队赢"
+  ],
+  "minPlayers": 8,
+  "tags": [
+   "crazy",
+   "teams",
+   "active"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 120,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "musical-cushions",
+  "cat": "move",
+  "name": "Musical Snow Cushions",
+  "nameZh": "抢雪花坐垫",
+  "type": "room",
+  "icon": "🪑",
+  "tagline": "Fifteen bottoms, fourteen cushions",
+  "taglineZh": "十五个屁股，十四个坐垫",
+  "rules": [
+   "Walk around while music plays",
+   "Music stops: sit on a cushion",
+   "No cushion, you are out"
+  ],
+  "rulesZh": [
+   "音乐响时绕着走",
+   "音乐停就抢坐垫",
+   "没抢到就出局"
+  ],
+  "minPlayers": 5,
+  "tags": [
+   "competitive",
+   "easy",
+   "active",
+   "childhood",
+   "shows"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "Cushions, one fewer than players\n坐垫，比人数少一个",
+    "Music\n音乐"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "wooden-man",
+  "cat": "move",
+  "name": "Santa's 123 Wooden Man",
+  "nameZh": "圣诞老人123木头人",
+  "type": "room",
+  "icon": "🗿",
+  "tagline": "Move and you go back to the North Pole",
+  "taglineZh": "动了就回北极",
+  "rules": [
+   "Santa faces the wall and calls 123",
+   "Run while he calls, freeze when he turns",
+   "First to touch Santa wins"
+  ],
+  "rulesZh": [
+   "圣诞老人面向墙喊123",
+   "他喊时跑，转头就停",
+   "先碰到圣诞老人的赢"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "easy",
+   "active",
+   "childhood",
+   "local"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 90,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "eagle-and-chicks",
+  "cat": "move",
+  "name": "Hungry Eagle and Reindeer",
+  "nameZh": "老鹰抓小鹿",
+  "type": "room",
+  "icon": "🦅",
+  "tagline": "Primary school recess, but older knees",
+  "taglineZh": "小学下课时间，但膝盖老了",
+  "rules": [
+   "One eagle, one mother deer, a line behind",
+   "Eagle tries to tag the last deer",
+   "Survive the timer and the deer win"
+  ],
+  "rulesZh": [
+   "一只老鹰，一只鹿妈妈，后面排一条",
+   "老鹰要抓最后一只",
+   "撑到时间到就是小鹿赢"
+  ],
+  "minPlayers": 6,
+  "tags": [
+   "crazy",
+   "teams",
+   "active",
+   "childhood",
+   "animals"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 45,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "note": "Play it in an open space, and keep it gentle.",
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "back-balloon",
+  "cat": "move",
+  "name": "Snowball Between Us",
+  "nameZh": "背靠背运雪球",
+  "type": "room",
+  "icon": "🎈",
+  "tagline": "Closer. Closer. Not that close.",
+  "taglineZh": "近一点，再近一点",
+  "rules": [
+   "In pairs, balloon between your backs",
+   "Walk to the line and back, no hands",
+   "First pair home wins"
+  ],
+  "rulesZh": [
+   "两人一组，背夹气球",
+   "走到线再回来，不能用手",
+   "先回来的一组赢"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "funny",
+   "teams",
+   "active"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "Balloons\n气球"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "balloon-stomp",
+  "cat": "move",
+  "name": "Pop the Bauble",
+  "nameZh": "踩爆圣诞球",
+  "type": "room",
+  "icon": "💥",
+  "tagline": "Protect your ankle balloon",
+  "taglineZh": "保护脚上的气球",
+  "rules": [
+   "Tie a balloon to your ankle",
+   "Pop others, protect yours",
+   "Last balloon alive wins"
+  ],
+  "rulesZh": [
+   "把气球绑在脚踝",
+   "踩爆别人的，保护自己的",
+   "最后还有气球的赢"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "competitive",
+   "crazy",
+   "active"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "Balloons\n气球",
+    "String\n绳子"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "note": "Shoes off, and older players can be judges.",
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "tinsel-limbo",
+  "cat": "move",
+  "name": "Tinsel Limbo",
+  "nameZh": "彩带林波舞",
+  "type": "room",
+  "icon": "🎊",
+  "tagline": "Your back will complain tomorrow",
+  "taglineZh": "明天腰会痛",
+  "rules": [
+   "Two people hold a string of tinsel",
+   "Lean back and walk under it",
+   "It gets lower; last one through wins"
+  ],
+  "rulesZh": [
+   "两人拉着一条彩带",
+   "往后仰走过去",
+   "越来越低，最后过得了的赢"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "crazy",
+   "funny",
+   "active"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 120,
+   "judge": "host",
+   "needs": [
+    "Tinsel or string\n彩带或绳子"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "santa-dress-relay",
+  "cat": "move",
+  "name": "Dress the Santa Relay",
+  "nameZh": "圣诞老人换装接力",
+  "type": "room",
+  "icon": "🧥",
+  "tagline": "One suit, whole team, very sweaty",
+  "taglineZh": "一套衣服，全队轮流穿",
+  "rules": [
+   "Run, put on the hat and big shirt",
+   "Run back and pass them on",
+   "First team finished wins"
+  ],
+  "rulesZh": [
+   "跑过去穿上帽子和大衣",
+   "跑回来脱给下一个",
+   "先完成的队赢"
+  ],
+  "minPlayers": 6,
+  "tags": [
+   "competitive",
+   "crazy",
+   "teams",
+   "active"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 120,
+   "judge": "host",
+   "needs": [
+    "2 hats\n2 顶帽子",
+    "2 big shirts\n2 件大衣服"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "silent-birthday-line",
+  "cat": "move",
+  "name": "Silent Snow Line",
+  "nameZh": "静静排生日",
+  "type": "room",
+  "icon": "🤫",
+  "tagline": "Silent night, really silent",
+  "taglineZh": "平安夜，真的要安静",
+  "rules": [
+   "Line up by birthday, January to December",
+   "No talking, only hand signs",
+   "First team in the right order wins"
+  ],
+  "rulesZh": [
+   "按生日月份排队",
+   "不能说话，只能比手势",
+   "先排对的队赢"
+  ],
+  "minPlayers": 6,
+  "tags": [
+   "easy",
+   "teams",
+   "active"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 90,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "capteh",
+  "cat": "skill",
+  "name": "Santa Kicks Capteh",
+  "nameZh": "圣诞踢毽子",
+  "type": "room",
+  "icon": "🦶",
+  "tagline": "Uncle was the school champion",
+  "taglineZh": "安哥以前是校队",
+  "rules": [
+   "Kick the capteh and count",
+   "Hands are not allowed",
+   "Most kicks in a row wins"
+  ],
+  "rulesZh": [
+   "踢毽子并数数",
+   "不能用手",
+   "连续踢最多的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "active",
+   "family",
+   "childhood",
+   "local"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 45,
+   "judge": "host",
+   "needs": [
+    "A capteh, or a small bean bag\n毽子或小沙包"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "taste-test",
+  "cat": "skill",
+  "name": "Blindfold Kopitiam Taste Test",
+  "nameZh": "蒙眼试味",
+  "type": "room",
+  "icon": "😋",
+  "tagline": "Is this cola or kicap? Trust nobody.",
+  "taglineZh": "这是可乐还是酱油？",
+  "rules": [
+   "Close your eyes and taste a little",
+   "Say what it is",
+   "Most right answers wins"
+  ],
+  "rulesZh": [
+   "闭上眼试一小口",
+   "说出是什么",
+   "猜对最多的赢"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "funny",
+   "seated",
+   "food",
+   "local"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 120,
+   "judge": "host",
+   "needs": [
+    "5 snacks or drinks\n5 种零食或饮料",
+    "Spoons\n汤匙"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "note": "Ask about allergies first.",
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "whats-missing",
+  "cat": "skill",
+  "name": "What Did Santa Take?",
+  "nameZh": "圣诞老人拿走了什么",
+  "type": "room",
+  "icon": "🧺",
+  "tagline": "He gives, he also takes",
+  "taglineZh": "他会送，也会拿",
+  "rules": [
+   "Look at 12 things for 30 seconds",
+   "Close eyes; the host takes one away",
+   "First to shout what is missing wins"
+  ],
+  "rulesZh": [
+   "看十二样东西三十秒",
+   "闭眼，主持人拿走一样",
+   "先喊出少了什么的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "seated"
+  ],
+  "options": {
+   "rounds": 3,
+   "seconds": 45,
+   "judge": "host",
+   "needs": [
+    "12 small things on a tray\n托盘上 12 样小东西"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "coin-in-cup",
+  "cat": "skill",
+  "name": "Coin in the Sinking Bauble",
+  "nameZh": "水中投币",
+  "type": "room",
+  "icon": "💰",
+  "tagline": "Fairground skills, kitchen budget",
+  "taglineZh": "游乐场的技术，厨房的预算",
+  "rules": [
+   "A small cup sits inside a bowl of water",
+   "Drop coins from above",
+   "Most coins inside the cup wins"
+  ],
+  "rulesZh": [
+   "小杯子放在一碗水里",
+   "从上面放硬币",
+   "投进最多的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "money"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "Bowl of water\n一碗水",
+    "Small cup\n小杯子",
+    "Coins\n硬币"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "orange-peel",
+  "cat": "skill",
+  "name": "Longest Orange Peel",
+  "nameZh": "最长的柑皮",
+  "type": "room",
+  "icon": "🍊",
+  "tagline": "Do not breathe",
+  "taglineZh": "不要呼吸",
+  "rules": [
+   "Everyone gets one mandarin orange",
+   "Peel it in one long piece",
+   "Longest peel wins, then eat it"
+  ],
+  "rulesZh": [
+   "每人一粒柑",
+   "剥成一条不断的皮",
+   "最长的赢，然后吃掉"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "calm",
+   "seated",
+   "food"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 90,
+   "judge": "host",
+   "needs": [
+    "Mandarin oranges\n柑"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "orange-tower",
+  "cat": "skill",
+  "name": "Mandarin Snowman",
+  "nameZh": "叠柑雪人",
+  "type": "room",
+  "icon": "⛄",
+  "tagline": "Three oranges, zero balance",
+  "taglineZh": "三粒柑，零平衡感",
+  "rules": [
+   "Stack oranges into a snowman",
+   "It must stand for three seconds",
+   "Tallest tower wins"
+  ],
+  "rulesZh": [
+   "把柑叠成雪人",
+   "要站三秒",
+   "叠最高的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "easy",
+   "seated",
+   "food"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "Mandarin oranges\n柑"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "spoon-egg-race",
+  "cat": "move",
+  "name": "Rudolph's Nose on a Spoon",
+  "nameZh": "汤匙运红鼻子",
+  "type": "room",
+  "icon": "🥄",
+  "tagline": "Do not drop his nose",
+  "taglineZh": "别掉了他的鼻子",
+  "rules": [
+   "Balance a ping pong ball on a spoon",
+   "Walk to the line and back",
+   "Drop it and start again; fastest wins"
+  ],
+  "rulesZh": [
+   "汤匙上放乒乓球",
+   "走到线再回来",
+   "掉了重来，最快的赢"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "easy",
+   "active",
+   "food",
+   "animals"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "Spoons\n汤匙",
+    "Ping pong balls\n乒乓球"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "tissue-bowling",
+  "cat": "skill",
+  "name": "Toilet Roll Snowman Bowling",
+  "nameZh": "厕纸雪人保龄",
+  "type": "room",
+  "icon": "🎳",
+  "tagline": "Panic-buying was useful after all",
+  "taglineZh": "原来囤厕纸有用",
+  "rules": [
+   "Stack six toilet rolls",
+   "Roll an orange to knock them down",
+   "Most rolls down in two tries wins"
+  ],
+  "rulesZh": [
+   "叠六卷厕纸",
+   "滚一粒柑去撞",
+   "两次撞倒最多的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "funny"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 90,
+   "judge": "host",
+   "needs": [
+    "6 toilet rolls\n6 卷厕纸",
+    "An orange or ball\n柑或球"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "say-it-with-feeling",
+  "cat": "act",
+  "name": "Say 'Merry Christmas' Like…",
+  "nameZh": "用这种语气说圣诞快乐",
+  "type": "room",
+  "icon": "🎬",
+  "tagline": "Two words, a hundred feelings",
+  "taglineZh": "一句话，一百种感情",
+  "rules": [
+   "The performer gets a secret mood",
+   "Say only 'Merry Christmas, 圣诞快乐'",
+   "First to shout the mood scores"
+  ],
+  "rulesZh": [
+   "表演者拿到秘密情绪",
+   "只能说圣诞快乐",
+   "先喊对情绪的得分"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "easy",
+   "funny"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 40,
+   "judge": "host",
+   "needs": [],
+   "performer": true
+  },
+  "content": [
+   "You need the toilet\n你急着上厕所",
+   "You just won RM1,000,000\n你刚中一百万",
+   "You are a robot\n你是机器人",
+   "You are flirting\n你在撩人",
+   "You are very sleepy\n你很困",
+   "You are an angry teacher\n你是生气的老师",
+   "You are a ghost\n你是鬼",
+   "You are selling fish\n你在卖鱼",
+   "You just broke up\n你刚失恋",
+   "You are a news reader\n你是新闻主播",
+   "Your mouth is burning\n你嘴巴很辣",
+   "You are telling a secret\n你在讲秘密"
+  ],
+  "minutes": 6,
+  "ready": true
+ },
+ {
+  "id": "reverse-charades",
+  "cat": "act",
+  "name": "Whole Village Charades",
+  "nameZh": "全村比手画脚",
+  "type": "room",
+  "icon": "🙌",
+  "tagline": "Fifteen actors, one confused guesser",
+  "taglineZh": "十五个演员，一个猜的人",
+  "rules": [
+   "One person turns away from the TV",
+   "Everyone else acts it out together",
+   "Guess as many as you can"
+  ],
+  "rulesZh": [
+   "一个人背对电视",
+   "其他人一起演出来",
+   "猜越多越好"
+  ],
+  "minPlayers": 5,
+  "tags": [
+   "crazy",
+   "funny",
+   "teams"
+  ],
+  "options": {
+   "rounds": 3,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "note": "The host picks the words, for example Santa stuck in a chimney, lion dance, traffic jam, making roti canai, washing a dog.",
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "mirror-mirror",
+  "cat": "act",
+  "name": "Santa's Mirror",
+  "nameZh": "圣诞魔镜",
+  "type": "room",
+  "icon": "👯",
+  "tagline": "Copy me, but do not laugh",
+  "taglineZh": "学我，但不准笑",
+  "rules": [
+   "In pairs, one is the mirror",
+   "Copy every move at the same time",
+   "Everyone votes for the best pair"
+  ],
+  "rulesZh": [
+   "两人一组，一个当镜子",
+   "同时模仿每个动作",
+   "大家投票选最像的"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "easy",
+   "funny"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 45,
+   "judge": "vote",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "family-photo",
+  "cat": "act",
+  "name": "Disaster Family Photo",
+  "nameZh": "灾难全家福",
+  "type": "room",
+  "icon": "📸",
+  "tagline": "One of you blinked. Again.",
+  "taglineZh": "又有人眨眼",
+  "rules": [
+   "The host shouts a theme",
+   "Teams freeze in a pose by three",
+   "Funniest photo wins"
+  ],
+  "rulesZh": [
+   "主持人喊一个主题",
+   "数到三摆好姿势",
+   "最好笑的照片赢"
+  ],
+  "minPlayers": 6,
+  "tags": [
+   "funny",
+   "teams",
+   "family"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 40,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "note": "Themes to shout: someone farted, lift stuck, bride ran away, Santa broke the roof, last piece of chicken, ghost behind us.",
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "tv-commercial",
+  "cat": "act",
+  "name": "Sell It in 30 Seconds",
+  "nameZh": "三十秒广告",
+  "type": "room",
+  "icon": "📢",
+  "tagline": "Buy one, free one reindeer",
+  "taglineZh": "买一送一只驯鹿",
+  "rules": [
+   "Grab any object in the room",
+   "Sell it as the perfect Christmas gift",
+   "Everyone votes for the best seller"
+  ],
+  "rulesZh": [
+   "拿房间里任何东西",
+   "把它当最棒的圣诞礼物推销",
+   "大家投票选最会卖的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "shows",
+   "animals"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 90,
+   "judge": "vote",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "slow-motion",
+  "cat": "act",
+  "name": "Slow Motion Drama",
+  "nameZh": "慢动作大片",
+  "type": "room",
+  "icon": "🐌",
+  "tagline": "Fighting over chicken, in 0.5x speed",
+  "taglineZh": "抢鸡腿，慢动作播放",
+  "rules": [
+   "Two people act a fight over food",
+   "Everything in slow motion, with faces",
+   "Everyone votes for the best actor"
+  ],
+  "rulesZh": [
+   "两个人演抢食物",
+   "全部慢动作加表情",
+   "大家投票选影帝"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "crazy",
+   "funny",
+   "food",
+   "childhood",
+   "shows",
+   "animals"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 45,
+   "judge": "vote",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "gibberish-news",
+  "cat": "act",
+  "name": "North Pole News",
+  "nameZh": "北极新闻台",
+  "type": "room",
+  "icon": "🎙️",
+  "tagline": "The translator is making it up",
+  "taglineZh": "翻译员在乱讲",
+  "rules": [
+   "One reads news in a made-up language",
+   "One translates it, very seriously",
+   "Everyone votes for the best"
+  ],
+  "rulesZh": [
+   "一人用外星语报新闻",
+   "另一人很认真地翻译",
+   "大家投票选最好笑的"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "crazy",
+   "funny"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "vote",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "lip-sync",
+  "cat": "music",
+  "name": "Lip Sync Santa",
+  "nameZh": "圣诞对嘴王",
+  "type": "room",
+  "icon": "👄",
+  "tagline": "No voice needed, only drama",
+  "taglineZh": "不用声音，只要戏",
+  "rules": [
+   "Pick a song and play it loud",
+   "Perform it with no real singing",
+   "Everyone votes for the best star"
+  ],
+  "rulesZh": [
+   "选一首歌大声播",
+   "只对嘴表演",
+   "大家投票选巨星"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "music",
+   "shows"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 75,
+   "judge": "vote",
+   "needs": [
+    "Music\n音乐"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "kitchen-band",
+  "cat": "music",
+  "name": "Kitchen Jingle Band",
+  "nameZh": "厨房乐队",
+  "type": "room",
+  "icon": "🥁",
+  "tagline": "Sorry, neighbours",
+  "taglineZh": "邻居对不起",
+  "rules": [
+   "Teams grab things from the kitchen",
+   "Play one song on them",
+   "Everyone votes for the best band"
+  ],
+  "rulesZh": [
+   "每队拿厨房用具",
+   "合奏一首歌",
+   "大家投票选最佳乐队"
+  ],
+  "minPlayers": 6,
+  "tags": [
+   "crazy",
+   "teams",
+   "music"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 90,
+   "judge": "vote",
+   "needs": [
+    "Pots, spoons, bottles\n锅、汤匙、瓶子"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "sing-one-word",
+  "cat": "music",
+  "name": "Sing a Song With This Word",
+  "nameZh": "唱出有这个字的歌",
+  "type": "room",
+  "icon": "🎶",
+  "tagline": "Everyone knows one line only",
+  "taglineZh": "大家都只会一句",
+  "rules": [
+   "The host says a word, like 爱 or snow",
+   "Sing any line that has it",
+   "Last person with a song wins"
+  ],
+  "rulesZh": [
+   "主持人说一个字，如爱或雪",
+   "唱出有这个字的歌词",
+   "最后还唱得出的赢"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "competitive",
+   "easy",
+   "music",
+   "seated",
+   "shows"
+  ],
+  "options": {
+   "rounds": 3,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "note": "Words to use: 爱, 心, 你, 雪, 夜, 朋友, love, snow, baby, night.",
+  "minutes": 4,
+  "ready": true
+ },
+ {
+  "id": "wrong-style-carol",
+  "cat": "music",
+  "name": "Carol in the Wrong Style",
+  "nameZh": "圣诞歌走错风格",
+  "type": "room",
+  "icon": "🕺",
+  "tagline": "Jingle Bells, but make it opera",
+  "taglineZh": "歌剧版铃儿响叮当",
+  "rules": [
+   "Pick a carol and a silly style",
+   "Opera, rap, lullaby or old Hokkien song",
+   "Everyone votes for the best"
+  ],
+  "rulesZh": [
+   "选一首圣诞歌和怪风格",
+   "歌剧、说唱、摇篮曲、福建老歌",
+   "大家投票选最好的"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "music",
+   "shows"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "vote",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "pasar-malam-chain",
+  "cat": "talk",
+  "name": "Santa Went to Pasar Malam",
+  "nameZh": "圣诞老人逛夜市",
+  "type": "room",
+  "icon": "🛒",
+  "tagline": "He bought satay, socks, and a fish",
+  "taglineZh": "他买了沙爹、袜子和一条鱼",
+  "rules": [
+   "'Santa went to pasar malam and bought…'",
+   "Repeat the whole list, add one thing",
+   "Forget something and you are out"
+  ],
+  "rulesZh": [
+   "「圣诞老人去夜市买了……」",
+   "重复全部，再加一样",
+   "忘记就出局"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "easy",
+   "talking",
+   "seated",
+   "food",
+   "local"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 120,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "one-word-story",
+  "cat": "talk",
+  "name": "One Word Christmas Story",
+  "nameZh": "一人一词讲故事",
+  "type": "room",
+  "icon": "📖",
+  "tagline": "Once upon a time Santa ate Grandma's",
+  "taglineZh": "从前圣诞老人吃了阿嬷的",
+  "rules": [
+   "Tell a story, one word each",
+   "Speak within three seconds",
+   "Stop too long and you are out"
+  ],
+  "rulesZh": [
+   "每人一个词讲故事",
+   "三秒内要说",
+   "停太久就出局"
+  ],
+  "minPlayers": 4,
+  "tags": [
+   "easy",
+   "funny",
+   "talking",
+   "seated",
+   "family"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 90,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "count-together",
+  "cat": "talk",
+  "name": "Count to 20 Together",
+  "nameZh": "一起数到二十",
+  "type": "room",
+  "icon": "🔢",
+  "tagline": "No plan. No leader. No hope.",
+  "taglineZh": "没计划，没队长，没希望",
+  "rules": [
+   "Count from 1 to 20 as a group",
+   "Anyone says the next number",
+   "Two speak at once? Start again"
+  ],
+  "rulesZh": [
+   "全体从一数到二十",
+   "谁都可以说下一个",
+   "两人同时说就重来"
+  ],
+  "minPlayers": 5,
+  "tags": [
+   "easy",
+   "teams",
+   "calm",
+   "talking",
+   "seated"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 120,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "note": "Everyone wins together if the group reaches 20, so pick everybody.",
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "finger-thumbs",
+  "cat": "talk",
+  "name": "Thumbs Up, Santa!",
+  "nameZh": "猜拇指",
+  "type": "room",
+  "icon": "👍",
+  "tagline": "Two, four, thumbs, go!",
+  "taglineZh": "二、四、起！",
+  "rules": [
+   "Fists together; one person calls a number",
+   "Everyone lifts 0, 1 or 2 thumbs",
+   "Call the exact total to win"
+  ],
+  "rulesZh": [
+   "拳头靠一起，一人喊数字",
+   "每人抬零、一或二个拇指",
+   "喊中总数就赢"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "competitive",
+   "easy",
+   "talking",
+   "seated",
+   "local"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "rap-battle",
+  "cat": "talk",
+  "name": "Santa Rap Battle",
+  "nameZh": "圣诞饶舌大战",
+  "type": "room",
+  "icon": "🎤",
+  "tagline": "Yo yo, I came down your chimney",
+  "taglineZh": "哟哟，我从烟囱来",
+  "rules": [
+   "Two rappers, thirty seconds each",
+   "English, 中文 or both, about Christmas",
+   "Everyone votes for the winner"
+  ],
+  "rulesZh": [
+   "两个人，每人三十秒",
+   "中英文都可以，讲圣诞",
+   "大家投票选赢家"
+  ],
+  "minPlayers": 3,
+  "tags": [
+   "crazy",
+   "funny",
+   "talking",
+   "seated"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 75,
+   "judge": "vote",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "sleepy-village",
+  "cat": "bluff",
+  "name": "Silent Night, Someone Is Naughty",
+  "nameZh": "平安夜请闭眼",
+  "type": "room",
+  "icon": "🌙",
+  "tagline": "Everyone close your eyes",
+  "taglineZh": "天黑请闭眼",
+  "rules": [
+   "The host secretly taps one naughty elf",
+   "Elf winks at people to make them sleep",
+   "Catch the winker to win"
+  ],
+  "rulesZh": [
+   "主持人偷偷点一个坏精灵",
+   "坏精灵眨眼让人睡着",
+   "抓到眨眼的人就赢"
+  ],
+  "minPlayers": 6,
+  "tags": [
+   "competitive",
+   "seated"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 180,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "note": "Accuse wrongly and you fall asleep too. If nobody catches the elf, pick the elf as the winner.",
+  "minutes": 7,
+  "ready": true
+ },
+ {
+  "id": "three-changes",
+  "cat": "bluff",
+  "name": "Elf Detective",
+  "nameZh": "精灵侦探",
+  "type": "room",
+  "icon": "🔍",
+  "tagline": "You took off a sock. Suspicious.",
+  "taglineZh": "你脱了一只袜子，可疑",
+  "rules": [
+   "Two people face each other and look",
+   "Turn around and change three things",
+   "Spot all three first to win"
+  ],
+  "rulesZh": [
+   "两人面对面仔细看",
+   "转身改变三个地方",
+   "先找出三处的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "easy",
+   "money"
+  ],
+  "options": {
+   "rounds": 2,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 3,
+  "ready": true
+ },
+ {
+  "id": "which-hand",
+  "cat": "bluff",
+  "name": "Which Hand, Santa?",
+  "nameZh": "猜猜在哪只手",
+  "type": "room",
+  "icon": "✊",
+  "tagline": "The oldest poker face in the family",
+  "taglineZh": "全家最会装的脸",
+  "rules": [
+   "Team A passes a coin under the table",
+   "Hands up, fists closed on the table",
+   "Team B finds the coin to win"
+  ],
+  "rulesZh": [
+   "甲队在桌下传硬币",
+   "全部握拳放桌上",
+   "乙队找到硬币就赢"
+  ],
+  "minPlayers": 6,
+  "tags": [
+   "easy",
+   "teams",
+   "seated",
+   "family"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "A coin\n一枚硬币"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "minutes": 6,
+  "ready": true
+ },
+ {
+  "id": "duel-measure-words",
+  "cat": "quiz",
+  "name": "Measure Word Duel",
+  "nameZh": "量词对决",
+  "type": "choice",
+  "icon": "📏",
+  "tagline": "Santa said 一个 for everything",
+  "taglineZh": "圣诞老人什么都说一个",
+  "rules": [
+   "A word is missing its measure word",
+   "Tap the right one first",
+   "Most points wins"
+  ],
+  "rulesZh": [
+   "出现少了量词的词",
+   "先点对的那个",
+   "最高分的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "seated",
+   "chinese"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 9
+  },
+  "content": [
+   {
+    "q": "一 _ 鱼",
+    "options": [
+     "条",
+     "本",
+     "朵",
+     "辆"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "一 _ 圣诞树",
+    "options": [
+     "双",
+     "封",
+     "张",
+     "棵"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "一 _ 驯鹿",
+    "options": [
+     "本",
+     "张",
+     "把",
+     "只"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "一 _ 袜子",
+    "options": [
+     "封",
+     "双",
+     "棵",
+     "辆"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 贺卡",
+    "options": [
+     "条",
+     "张",
+     "匹",
+     "棵"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 雨伞",
+    "options": [
+     "本",
+     "朵",
+     "把",
+     "只"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "一 _ 信",
+    "options": [
+     "棵",
+     "封",
+     "辆",
+     "双"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 花",
+    "options": [
+     "条",
+     "辆",
+     "朵",
+     "本"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "一 _ 车",
+    "options": [
+     "辆",
+     "双",
+     "朵",
+     "封"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "一 _ 书",
+    "options": [
+     "条",
+     "匹",
+     "本",
+     "只"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "一 _ 衣服",
+    "options": [
+     "棵",
+     "封",
+     "辆",
+     "件"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "一 _ 马",
+    "options": [
+     "本",
+     "封",
+     "匹",
+     "朵"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "一 _ 桥",
+    "options": [
+     "双",
+     "件",
+     "座",
+     "朵"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "一 _ 饭",
+    "options": [
+     "辆",
+     "碗",
+     "匹",
+     "条"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 歌",
+    "options": [
+     "双",
+     "首",
+     "棵",
+     "匹"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 星星",
+    "options": [
+     "件",
+     "颗",
+     "辆",
+     "封"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 飞机",
+    "options": [
+     "本",
+     "架",
+     "双",
+     "朵"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 刀",
+    "options": [
+     "封",
+     "把",
+     "匹",
+     "首"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 电影",
+    "options": [
+     "双",
+     "条",
+     "部",
+     "棵"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "一 _ 水",
+    "options": [
+     "杯",
+     "首",
+     "辆",
+     "只"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "一 _ 筷子",
+    "options": [
+     "座",
+     "朵",
+     "双",
+     "匹"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "一 _ 山",
+    "options": [
+     "件",
+     "座",
+     "双",
+     "封"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 裤子",
+    "options": [
+     "辆",
+     "首",
+     "本",
+     "条"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "一 _ 帽子",
+    "options": [
+     "封",
+     "顶",
+     "辆",
+     "首"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "一 _ 钢琴",
+    "options": [
+     "架",
+     "条",
+     "朵",
+     "封"
+    ],
+    "answer": 0
+   }
+  ],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-sleigh-steering",
+  "cat": "quiz",
+  "name": "Sleigh Steering Test",
+  "nameZh": "雪橇方向考试",
+  "type": "choice",
+  "icon": "🧭",
+  "tagline": "The examiner is Santa, bring kopi money",
+  "taglineZh": "考官是圣诞老人",
+  "rules": [
+   "An arrow appears with a colour",
+   "Green: same way. Red: opposite",
+   "First right tap wins"
+  ],
+  "rulesZh": [
+   "出现箭头和颜色",
+   "绿色相同，红色相反",
+   "先点对的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "easy",
+   "seated",
+   "food",
+   "local",
+   "money"
+  ],
+  "options": {
+   "rounds": 5,
+   "seconds": 6
+  },
+  "content": [
+   {
+    "q": "🟢 ⬆️ 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🟢 🟢 ⬆️ 🟢 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🟢 🟢 🟢 ⬆️ 🟢 🟢 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🔴 ⬆️ 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "🔴 🔴 ⬆️ 🔴 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "🔴 🔴 🔴 ⬆️ 🔴 🔴 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "🟢 ⬇️ 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "🟢 🟢 ⬇️ 🟢 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "🟢 🟢 🟢 ⬇️ 🟢 🟢 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "🔴 ⬇️ 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🔴 🔴 ⬇️ 🔴 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🔴 🔴 🔴 ⬇️ 🔴 🔴 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "🟢 ⬅️ 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "🟢 🟢 ⬅️ 🟢 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "🟢 🟢 🟢 ⬅️ 🟢 🟢 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "🔴 ⬅️ 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "🔴 🔴 ⬅️ 🔴 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "🔴 🔴 🔴 ⬅️ 🔴 🔴 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "🟢 ➡️ 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "🟢 🟢 ➡️ 🟢 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "🟢 🟢 🟢 ➡️ 🟢 🟢 🟢\nGREEN: tap the same way\n绿：点相同方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "🔴 ➡️ 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "🔴 🔴 ➡️ 🔴 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "🔴 🔴 🔴 ➡️ 🔴 🔴 🔴\nRED: tap the opposite\n红：点相反方向",
+    "options": [
+     "Up\n上",
+     "Down\n下",
+     "Left\n左",
+     "Right\n右"
+    ],
+    "answer": 2
+   }
+  ],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-dice-adder",
+  "cat": "quiz",
+  "name": "Santa's Dice Total",
+  "nameZh": "圣诞骰子加法",
+  "type": "number",
+  "icon": "🎲",
+  "tagline": "The uncles do this in one second",
+  "taglineZh": "安哥们一秒算好",
+  "rules": [
+   "A row of dice appears",
+   "Add up all the dots",
+   "Closest total wins"
+  ],
+  "rulesZh": [
+   "出现一排骰子",
+   "把点数全部加起来",
+   "最接近的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "seated",
+   "family"
+  ],
+  "options": {
+   "rounds": 4,
+   "seconds": 15
+  },
+  "content": [
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚄ ⚂ ⚀ ⚁ ⚁ ⚃",
+    "answer": 17
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚄ ⚅ ⚄ ⚀ ⚀ ⚁ ⚁",
+    "answer": 22
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚃ ⚂ ⚀ ⚄ ⚂ ⚂ ⚃ ⚀",
+    "answer": 24
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚀ ⚀ ⚁ ⚄ ⚅ ⚁",
+    "answer": 17
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚀ ⚄ ⚂ ⚂ ⚄ ⚃ ⚁",
+    "answer": 23
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚄ ⚃ ⚄ ⚁ ⚃ ⚁ ⚅ ⚁",
+    "answer": 30
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚂ ⚁ ⚄ ⚁ ⚅ ⚁",
+    "answer": 20
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚁ ⚅ ⚅ ⚄ ⚁ ⚅ ⚃",
+    "answer": 31
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚃ ⚄ ⚀ ⚃ ⚀ ⚀ ⚀ ⚀",
+    "answer": 18
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚄ ⚂ ⚁ ⚅ ⚅ ⚃",
+    "answer": 26
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚂ ⚃ ⚄ ⚃ ⚂ ⚄ ⚁",
+    "answer": 26
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚅ ⚀ ⚁ ⚁ ⚃ ⚄ ⚅ ⚄",
+    "answer": 31
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚄ ⚀ ⚂ ⚁ ⚁ ⚅",
+    "answer": 19
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚀ ⚀ ⚂ ⚃ ⚃ ⚁ ⚀",
+    "answer": 16
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚀ ⚁ ⚂ ⚂ ⚄ ⚄ ⚁ ⚀",
+    "answer": 22
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚂ ⚁ ⚃ ⚂ ⚅ ⚅",
+    "answer": 24
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚅ ⚄ ⚄ ⚁ ⚄ ⚀ ⚀",
+    "answer": 25
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚃ ⚂ ⚅ ⚂ ⚀ ⚀ ⚄ ⚅",
+    "answer": 29
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚀ ⚃ ⚀ ⚅ ⚂ ⚂",
+    "answer": 18
+   },
+   {
+    "q": "Add all the dice!\n全部骰子加起来！\n⚁ ⚀ ⚀ ⚃ ⚄ ⚂ ⚅",
+    "answer": 22
+   }
+  ],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-mosquito-duel",
+  "cat": "race",
+  "name": "Mosquito Slap-Off",
+  "nameZh": "打蚊子对决",
+  "type": "react",
+  "icon": "🩸",
+  "tagline": "One mosquito, two heroes",
+  "taglineZh": "一只蚊子，两个英雄",
+  "rules": [
+   "Two hunters watch the TV",
+   "Slap when the mosquito lands",
+   "Slap too early and you miss"
+  ],
+  "rulesZh": [
+   "两个猎人看着电视",
+   "蚊子出现就拍",
+   "太早拍就打空"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "funny",
+   "seated",
+   "animals",
+   "local"
+  ],
+  "options": {
+   "rounds": 7,
+   "target": "🦟",
+   "decoys": [
+    "🦋",
+    "🐝",
+    "🐜",
+    "🐞",
+    "❄️"
+   ]
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-popcorn-shake",
+  "cat": "race",
+  "name": "Christmas Popcorn Shake",
+  "nameZh": "摇爆米花",
+  "type": "mash",
+  "icon": "🍿",
+  "tagline": "Shake until it pops",
+  "taglineZh": "摇到爆",
+  "rules": [
+   "Your phone is the popcorn pot",
+   "Shake it as hard as you can",
+   "Most popcorn in ten seconds wins"
+  ],
+  "rulesZh": [
+   "手机就是爆米花锅",
+   "用力摇",
+   "十秒爆最多的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "crazy",
+   "seated",
+   "food"
+  ],
+  "options": {
+   "seconds": 10,
+   "gesture": "shake",
+   "runner": "🍿"
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-split-jus",
+  "cat": "move",
+  "name": "One Two Jus Splits",
+  "nameZh": "剪刀石头布劈腿",
+  "type": "room",
+  "icon": "🤸",
+  "tagline": "Wear loose pants",
+  "taglineZh": "请穿宽松裤子",
+  "rules": [
+   "Play rock-paper-scissors",
+   "Loser slides one foot further out",
+   "First to fall or give up loses"
+  ],
+  "rulesZh": [
+   "玩剪刀石头布",
+   "输的人脚张开一步",
+   "先跌倒或投降的输"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "crazy",
+   "funny",
+   "active",
+   "local"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "note": "Stop when it hurts. Younger players only.",
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-coin-football",
+  "cat": "skill",
+  "name": "Christmas Coin Football",
+  "nameZh": "圣诞硬币足球",
+  "type": "room",
+  "icon": "💰",
+  "tagline": "World Cup, on the dining table",
+  "taglineZh": "饭桌上的世界杯",
+  "rules": [
+   "Slide three coins across the table",
+   "Flick one between the other two",
+   "First goal wins"
+  ],
+  "rulesZh": [
+   "桌上滑三个硬币",
+   "弹一个穿过另外两个",
+   "先进球的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "competitive",
+   "seated"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 90,
+   "judge": "host",
+   "needs": [
+    "3 coins\n3 个硬币",
+    "A table\n桌子"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-water-pour",
+  "cat": "skill",
+  "name": "Pour It to the Line",
+  "nameZh": "倒水到刚刚好",
+  "type": "room",
+  "icon": "💧",
+  "tagline": "Barista Santa, no spilling",
+  "taglineZh": "圣诞咖啡师，不能滴",
+  "rules": [
+   "Mark a line on both cups",
+   "Pour in one go, no stopping",
+   "Closest to the line wins"
+  ],
+  "rulesZh": [
+   "两个杯子画一条线",
+   "一次倒完，不能停",
+   "最接近线的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "calm",
+   "seated"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 45,
+   "judge": "host",
+   "needs": [
+    "2 same cups\n2 个一样的杯子",
+    "Water\n水"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-head-book-walk",
+  "cat": "move",
+  "name": "Present on Your Head",
+  "nameZh": "头顶礼物走路",
+  "type": "room",
+  "icon": "🎁",
+  "tagline": "Miss Universe, North Pole round",
+  "taglineZh": "环球小姐北极站",
+  "rules": [
+   "Put a present or book on your head",
+   "Walk to the line and back, no hands",
+   "First back without dropping wins"
+  ],
+  "rulesZh": [
+   "头上放礼物或书",
+   "走到线再回来，不能扶",
+   "没掉先回来的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "funny",
+   "active",
+   "gifts"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "2 books or boxes\n2 本书或盒子"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-sock-pairing",
+  "cat": "skill",
+  "name": "Blind Sock Matching",
+  "nameZh": "蒙眼配袜子",
+  "type": "room",
+  "icon": "🧦",
+  "tagline": "The missing sock is always missing",
+  "taglineZh": "少一只的永远少一只",
+  "rules": [
+   "Mix ten pairs of socks in a pile",
+   "Eyes closed, find matching pairs",
+   "Most pairs wins"
+  ],
+  "rulesZh": [
+   "把十双袜子混在一起",
+   "闭眼找出成双的",
+   "配对最多的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "easy",
+   "funny"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "host",
+   "needs": [
+    "10 pairs of socks\n10 双袜子"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-tissue-blow",
+  "cat": "skill",
+  "name": "Snowflake Keep-Up",
+  "nameZh": "吹雪花不落地",
+  "type": "room",
+  "icon": "🌬️",
+  "tagline": "Blow like it is birthday cake",
+  "taglineZh": "像吹生日蛋糕那样吹",
+  "rules": [
+   "One small piece of tissue each",
+   "Keep it in the air by blowing",
+   "Last one floating wins"
+  ],
+  "rulesZh": [
+   "每人一小片纸巾",
+   "用嘴吹，不让它掉",
+   "最后还在空中的赢"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "crazy",
+   "funny"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 45,
+   "judge": "host",
+   "needs": [
+    "Tissue paper\n纸巾"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-air-guitar",
+  "cat": "music",
+  "name": "Air Guitar Showdown",
+  "nameZh": "空气吉他对决",
+  "type": "room",
+  "icon": "🎸",
+  "tagline": "The guitar is not real. The hair is.",
+  "taglineZh": "吉他是假的，头发是真的",
+  "rules": [
+   "Play one loud song for both",
+   "Play air guitar like a rock star",
+   "Everyone votes for the winner"
+  ],
+  "rulesZh": [
+   "播一首大声的歌",
+   "像摇滚巨星弹空气吉他",
+   "大家投票选赢家"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "crazy",
+   "funny",
+   "music"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 45,
+   "judge": "vote",
+   "needs": [
+    "Music\n音乐"
+   ],
+   "performer": false
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
+ },
+ {
+  "id": "duel-compliment-insult",
+  "cat": "talk",
+  "name": "Sweetest Pick-Up Line",
+  "nameZh": "土味情话对决",
+  "type": "room",
+  "icon": "💘",
+  "tagline": "Are you Christmas? You come once a year.",
+  "taglineZh": "你是圣诞节吗？我等了你一年",
+  "rules": [
+   "Take turns with a cheesy line",
+   "Say it to your rival's face",
+   "Everyone votes for the cheesiest"
+  ],
+  "rulesZh": [
+   "轮流说一句土味情话",
+   "对着对手的脸说",
+   "大家投票选最土的"
+  ],
+  "minPlayers": 2,
+  "tags": [
+   "crazy",
+   "funny",
+   "talking",
+   "seated"
+  ],
+  "options": {
+   "rounds": 1,
+   "seconds": 60,
+   "judge": "vote",
+   "needs": [],
+   "performer": false
+  },
+  "content": [],
+  "duel": true,
+  "maxPlayers": 2,
+  "minutes": 2,
+  "ready": true
  }
 ]

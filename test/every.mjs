@@ -2,7 +2,7 @@
 import WebSocket from "ws";
 import fs from "node:fs";
 import { pretendGuest } from "../public/bots.js";
-const HOST = process.env.HOST_URL ?? "ws://localhost:8787", LANES = Number(process.env.LANES ?? 16), MAX = 100000;
+const HOST = process.env.HOST_URL ?? "ws://localhost:8787", LANES = Number(process.env.LANES ?? 16), MAX = Number(process.env.MAX ?? 100000);
 const games = JSON.parse(fs.readFileSync("data/games.json")).filter((g) => g.type !== "new"), args = process.argv.slice(2);
 const list = games.filter((g) => !args.length || args.includes(g.id) || args.includes(g.duel ? "duel" : "group") || args.includes("type:" + g.type));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -17,7 +17,7 @@ async function run(g) {
   await new Promise((r) => tv.on("open", r));
   const host = (cmd, more = {}) => tv.send(JSON.stringify({ t: "host", cmd, ...more }));
   tv.send(JSON.stringify({ t: "tv", key: "every-game-test-key" })); host("family");
-  await sleep(100);
+  for (let i = 0; i < 100 && !s; i++) await sleep(50);
   const count = g.duel ? 4 : Math.max(6, g.minPlayers);
   bots = Array.from({ length: count }, (_, i) => pretendGuest({ url, name: `Bot ${i}`, secret: `every-game-bot-${i}-xxxxxx`, haste: 6, Socket: WebSocket }));
   for (let i = 0; i < 80 && s.players.length < count; i++) await sleep(50);

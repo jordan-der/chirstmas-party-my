@@ -1,0 +1,23 @@
+/* Game browser, hearts and suggestions. Load after phone.css, and after panel.css on the TV. */
+.moods { padding-block: 2px; } .moods .pill, .wrap .pill { font: 600 16px/1.1 var(--font-body); min-height: 46px; gap: 7px; }
+.moods .zh, .wrap .zh { display: inline-block; margin: 0; }
+.pill[aria-pressed=true] { background: var(--gold); }
+.moods { gap: 13px; } .wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 13px; } .wrap .pill { justify-content: flex-start; white-space: normal; text-align: left; padding: 8px 12px; border-radius: 18px; display: grid; grid-template-columns: 24px 1fr; gap: 1px 7px; align-content: center; } .wrap .pill .zh { grid-column: 2; }
+.finder { display: grid; gap: 14px; align-content: start; } .finder > * { min-width: 0; }
+.finder .btn .zh { display: inline-block; margin-left: .4em; }
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: rgb(255 255 255 / .16); border-radius: 20px; }
+.kind { min-height: 48px; border-radius: 16px; font-weight: 600; font-size: 16px; line-height: 1.1; color: inherit; } .kind[aria-pressed=true] { background: var(--snow); color: var(--ink); }
+.shelves { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.shelf { position: relative; min-height: 118px; padding: 12px; display: grid; gap: 8px; align-content: start; justify-items: start; text-align: left; background: var(--snow); color: var(--ink); border: var(--line) solid var(--snow-deep, var(--ink)); border-radius: 22px; }
+.shelf b { font-weight: 600; font-size: 17px; line-height: 1.15; overflow-wrap: anywhere; } .shelf em { position: absolute; top: 12px; right: 12px; font: 400 18px/1 var(--font-display); background: var(--ice); border-radius: 99px; padding: 6px 10px; }
+.shelf:active, .likecard:active { transform: scale(.97); }
+.found { display: flex; align-items: center; gap: 12px; } .found .btn { flex: none; } .found p { flex: 1; line-height: 1.2; } .found b { display: block; font: 400 20px/1.1 var(--font-display); } .found b .zh { display: inline-block; white-space: nowrap; margin-left: .3em; } .found p > .zh { display: inline; margin-left: .5em; }
+.shelfname { position: sticky; top: -4px; z-index: 2; justify-self: start; padding: 7px 14px; background: var(--snow); color: var(--ink); border: var(--line) solid var(--snow-deep, var(--ink)); border-radius: 99px; } .host .shelfname { position: static; } .shelfname .zh { display: inline; margin-left: .3em; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; } .facts i { font-style: normal; font-weight: 600; font-size: 14px; line-height: 1.2; background: var(--ice); border-radius: 8px; padding: 3px 8px; display: inline-flex; align-items: center; gap: 4px; } .facts .zh { font-size: .95em; }
+.facts .duel { background: var(--gold); } .facts .love, .likecard small .ic, .lovebtn .ic { color: var(--berry); } .facts .ic { width: 15px; height: 15px; fill: currentColor; }
+.likes { display: flex; gap: 10px; overflow-x: auto; margin: 8px -16px 0; padding: 2px 16px 6px; scrollbar-width: none; }
+.likecard { flex: 0 0 172px; padding: 12px; display: grid; gap: 7px; align-content: start; justify-items: start; text-align: left; background: var(--snow); color: var(--ink); border: var(--line) solid var(--gold-deep, var(--ink)); border-radius: 22px; }
+.likecard b { font-weight: 600; font-size: 17px; line-height: 1.15; } .likecard small { display: flex; align-items: flex-start; gap: 5px; font-size: 14px; line-height: 1.2; } .likecard small .ic { width: 16px; height: 16px; fill: currentColor; }
+.lovecard { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--snow); color: var(--ink); border: var(--line) solid var(--blush, var(--ink)); border-radius: 24px; padding: 12px 14px; } .lovecard b { font-weight: 600; font-size: 19px; line-height: 1.15; } .lovecard small { display: block; font-size: 15px; line-height: 1.25; } .lovecard small .zh { display: inline-block; margin-right: .35em; }
+.lovebtn { width: 76px; height: 76px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #ffe3e8; border: 3px solid var(--berry); } .lovebtn .ic { width: 42px; height: 42px; } .lovecard.on .ic, .lovebtn.beat .ic { fill: currentColor; } .lovebtn.beat .ic, .lovebtn:active .ic { transform: scale(1.25); transition: transform .15s; }
+.shelf, .likecard, .lovecard { background: var(--sheen, none), var(--snow); box-shadow: var(--cut, none); } .shelves, .likes { gap: 16px; }
