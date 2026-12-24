@@ -1,0 +1,80 @@
+{
+ "duel-one-two-jus": {
+  "type": "duelpick",
+  "options": {
+   "mode": "jus"
+  }
+ },
+ "duel-snowball-penalty": {
+  "type": "duelpick",
+  "options": {
+   "mode": "penalty"
+  }
+ },
+ "duel-greedy-ang-pow": {
+  "type": "duelpick",
+  "options": {
+   "mode": "greedy"
+  }
+ },
+ "duel-snowman-sumo": {
+  "type": "duelpick",
+  "options": {
+   "mode": "sumo"
+  }
+ },
+ "duel-high-low-cards": {
+  "type": "duelpick",
+  "options": {
+   "mode": "cards"
+  }
+ },
+ "duel-santa-noughts": {
+  "type": "board",
+  "options": {
+   "cols": 3,
+   "rows": 3,
+   "marks": [
+    "🎅",
+    "🦌"
+   ]
+  }
+ },
+ "duel-four-lights": {
+  "type": "board",
+  "options": {
+   "drop": true,
+   "marks": [
+    "🔴",
+    "🟡"
+   ]
+  }
+ },
+ "duel-five-snowflakes": {
+  "type": "board",
+  "options": {
+   "cols": 11,
+   "rows": 11,
+   "marks": [
+    "❄️",
+    "🎄"
+   ]
+  }
+ },
+ "duel-matching-presents": {
+  "type": "pairs",
+  "options": {}
+ },
+ "duel-liars-dice": {
+  "type": "dice",
+  "options": {}
+ },
+ "duel-number-bomb": {
+  "type": "bomb",
+  "options": {}
+ },
+ "duel-snowball-pingpong": {
+  "type": "pong",
+  "options": {}
+ }
+}

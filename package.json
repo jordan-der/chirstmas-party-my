@@ -1,0 +1,20 @@
+{
+  "name": "christmas-party",
+  "version": "1.0.0",
+  "description": "A Christmas party game for one TV and everyone's phones",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "games": "node build.mjs && npm run laptop",
+    "laptop": "esbuild laptop/server.js --bundle --platform=node --format=esm --outfile=laptop/party.mjs --log-level=warning \"--banner:js=import{createRequire}from'node:module';const require=createRequire(import.meta.url);\"",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "qrcode-generator": "^2.0.4",
+    "wrangler": "^4.177.0",
+    "ws": "^8.23.4"
+  }
+}

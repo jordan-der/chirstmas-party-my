@@ -1,0 +1,198 @@
+{
+ "mash": [
+  {
+   "tv": "Sleighs line up at the start",
+   "phone": "A big button"
+  },
+  {
+   "tv": "A thumb taps fast and one sleigh shoots ahead",
+   "phone": "Button pulses with every tap"
+  },
+  {
+   "tv": "Confetti at the finish line",
+   "phone": "1st place"
+  }
+ ],
+ "choice": [
+  {
+   "tv": "A question and four answers appear",
+   "phone": "Four matching buttons"
+  },
+  {
+   "tv": "The clock runs down",
+   "phone": "One button is tapped and locks"
+  },
+  {
+   "tv": "The right answer lights up and points fly in",
+   "phone": "A tick and the points"
+  }
+ ],
+ "guess": [
+  {
+   "tv": "A puzzle appears",
+   "phone": "An empty text box"
+  },
+  {
+   "tv": "A hint slides in",
+   "phone": "The answer is typed"
+  },
+  {
+   "tv": "The answer is revealed with the fastest names",
+   "phone": "A tick and the points"
+  }
+ ],
+ "number": [
+  {
+   "tv": "A how-many question appears",
+   "phone": "A number pad"
+  },
+  {
+   "tv": "Everyone's guesses drop onto a number line",
+   "phone": "A number is sent"
+  },
+  {
+   "tv": "The true number lands and the closest guess glows",
+   "phone": "How close you were"
+  }
+ ],
+ "bluff": [
+  {
+   "tv": "A strange fact has a gap in it",
+   "phone": "A fake answer is typed"
+  },
+  {
+   "tv": "Fake answers and the true one appear, mixed up",
+   "phone": "One answer is tapped"
+  },
+  {
+   "tv": "The lies turn red, the truth turns gold",
+   "phone": "Points for each person fooled"
+  }
+ ],
+ "draw": [
+  {
+   "tv": "A blank snowy canvas",
+   "phone": "One phone shows the secret word"
+  },
+  {
+   "tv": "A drawing appears line by line",
+   "phone": "The other phones type guesses"
+  },
+  {
+   "tv": "The word is revealed",
+   "phone": "Points for artist and guesser"
+  }
+ ],
+ "vote": [
+  {
+   "tv": "A question and the choices appear",
+   "phone": "The same choices as buttons"
+  },
+  {
+   "tv": "Vote chips pile up, still hidden",
+   "phone": "One choice is tapped"
+  },
+  {
+   "tv": "The piles are revealed and one wins",
+   "phone": "Points if you match the goal"
+  }
+ ],
+ "caption": [
+  {
+   "tv": "A silly prompt appears",
+   "phone": "A funny answer is typed"
+  },
+  {
+   "tv": "Two answers face each other",
+   "phone": "One of the two is tapped"
+  },
+  {
+   "tv": "The winner gets a crown",
+   "phone": "Points for your votes"
+  }
+ ],
+ "react": [
+  {
+   "tv": "Snowy rooftops, nothing yet",
+   "phone": "Hands off"
+  },
+  {
+   "tv": "A decoy pops up and nobody should tap",
+   "phone": "Still hands off"
+  },
+  {
+   "tv": "Santa pops up",
+   "phone": "One quick tap and your time"
+  }
+ ],
+ "timing": [
+  {
+   "tv": "The TV says: stop at 7 seconds",
+   "phone": "A stop button"
+  },
+  {
+   "tv": "The clock is covered by snow",
+   "phone": "A thumb waits, then taps"
+  },
+  {
+   "tv": "All the times are revealed",
+   "phone": "How far off you were"
+  }
+ ],
+ "imposter": [
+  {
+   "tv": "Everyone gets a word, but one is different",
+   "phone": "A secret word card"
+  },
+  {
+   "tv": "One by one, each player gives a clue",
+   "phone": "The word stays hidden"
+  },
+  {
+   "tv": "Votes point at one player, and the odd word is shown",
+   "phone": "Tap who you suspect"
+  }
+ ],
+ "spot": [
+  {
+   "tv": "Four places appear",
+   "phone": "Pick one in secret"
+  },
+  {
+   "tv": "Characters walk to their places",
+   "phone": "Locked in"
+  },
+  {
+   "tv": "One place collapses and the rest cheer",
+   "phone": "Safe or caught"
+  }
+ ],
+ "hot": [
+  {
+   "tv": "A pudding with a burning fuse",
+   "phone": "It lands on one phone"
+  },
+  {
+   "tv": "It jumps from player to player",
+   "phone": "Tap to throw it on"
+  },
+  {
+   "tv": "Bang, in someone's hands",
+   "phone": "Everyone else is safe"
+  }
+ ],
+ "room": [
+  {
+   "tv": "The rules and what you need",
+   "phone": "A ready button"
+  },
+  {
+   "tv": "People play in the room while the TV counts down",
+   "phone": "A secret word, if you are the performer"
+  },
+  {
+   "tv": "The winner is chosen and gets a trophy",
+   "phone": "Vote, or watch the host pick"
+  }
+ ]
+}

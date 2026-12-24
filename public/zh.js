@@ -1,0 +1,46 @@
+// English to Chinese for everything on the phones. Both languages show together, so there is no switch.
+// Add a line here and it appears wherever that English text is used.
+const ZH = {
+  // joining
+  "Join the party!": "一起来玩！", "You're the first one here": "你是第一个到的", "Surprise me": "随便选", "Your name": "你的名字", "I'm here!": "我来了！", "Lost your place? Type the same name to get your points back.": "断线了？输入同样的名字，分数还在。",
+  "Pick your character": "选你的角色", "That's me!": "就是我！", "Nobody by that name. Try “snow” or “deer”.": "找不到，换个词试试", "All": "全部", "Animals": "动物", "Toys": "玩具", "People": "人物", "Jungle": "丛林", "Treats": "点心", "Snow": "雪", "Santas": "圣诞老人", "Deer": "驯鹿",
+  "No party here yet": "派对还没开始", "Yes, that's me": "对，是我", "No, I'll pick another name": "不是，我换个名字", "Type your name first": "请先输入名字", "Not that one": "不对哦",
+  // tabs and home
+  "Play": "玩", "Scores": "分数", "Games": "游戏", "Me": "我", "Host": "主持", "Guests": "来宾", "Main": "主菜单", "Paused": "暂停", "Back in a moment": "马上回来", "You're watching this one": "这局你在观战", "Join in when the next game comes up.": "下一局再加入吧。", "You're in the party!": "你已加入派对！",
+  "Snowball": "丢雪球", "Clap": "拍手", "Laugh": "大笑", "Cheer": "加油", "Leaderboard": "排行榜", "How to play": "怎么玩", "I want to play this": "我想玩这个", "You asked for this": "你点了这个", "No game matches that. Try another word.": "找不到，换个词试试",
+  "Fast fingers": "拼手速", "Quiz": "问答", "Make it up": "发挥创意", "Votes and secrets": "投票和秘密", "In the room": "现场玩", "tonight": "今晚", "points": "总分", "Change my character": "换角色", "Save": "保存", "Saved": "已保存", "Bigger text": "放大字体", "Easier to read on this phone": "看得更清楚",
+  // before and after a game
+  "What's next?": "接下来玩什么？", "Vote for the next game": "投票选下一个游戏", "You can change your mind": "可以改", "Next game": "下一个游戏", "Be the first one in": "快来当第一个", "You're in! Watch the TV.": "加入了！请看电视。", "Sit this one out": "这局不玩", "I'm in!": "我要玩！", "Watch the demo on the TV": "请看电视上的示范",
+  "points for you": "本局得分", "Double points!": "双倍分数！", "You won!": "你赢了！", "Take a bow.": "太厉害了！", "of the tree": "目前第一", "Top": "第一", "The awards": "颁奖", "Merry Christmas!": "圣诞快乐！",
+  // playing
+  "Look at the TV": "请看电视", "Got it!": "收到！", "Waiting for the others.": "等其他人。", "Stay ready. It could come to you.": "准备好，随时会传给你。", "Safe for now…": "暂时安全…", "Get ready!": "准备！", "Hold your phone tight": "拿稳手机", "Thumbs ready": "拇指准备", "Yes!": "答对了！", "Not this time": "差一点！",
+  "Hold to peek": "按住偷看", "Keep it away from the others": "别让人看到", "Let go to hide it": "放开就会藏起来", "Your secret word": "你的秘密词", "Only you can see this": "只有你看得到", "Act it out": "表演出来", "Get ready to draw": "准备画画",
+  "Which one is true?": "哪个是真的？", "Which is funnier?": "哪个更好笑？", "Who has a different word?": "谁的词不一样？", "Who won that?": "谁赢了？", "Write a lie people will believe": "编一个骗得过人的答案", "Make them laugh": "写个好笑的", "Keep your screen hidden": "别让人看到你的屏幕", "You can still move": "还可以改",
+  "What is it?": "这是什么？", "Type your guess": "输入你的答案", "Type here": "在这里输入", "Guess": "猜！", "Send it": "发送", "Closest wins": "最接近的赢", "Closest without going over": "最接近但不能超过", "Lock it in": "确定", "Type a number first": "请先输入数字",
+  "You've got it! Get rid of it!": "在你手上！快传走！", "Pass it!": "传走！", "Eyes on the TV": "看着电视", "Too early and you're out of this one.": "太早按，这轮就出局。", "Tap when you see this": "看到这个就按", "Freeze!": "别动！", "Move now and you slide back": "现在动就会倒退", "Left, right, left, right!": "左右左右，轮流按！", "Left": "左", "Right": "右",
+  "Shake it!": "用力摇！", "Shake!": "摇！", "Hold on tight": "拿稳手机", "As fast as you can!": "越快越好！", "Tap!": "按！", "Go!": "开始！", "Start": "开始", "Tap to start": "按一下开始", "Stop!": "停！", "Tap when you think it's time": "觉得时间到了就按", "Count in your head. No peeking at a clock.": "心里数，不可以看时钟。",
+  "No letters or numbers": "不可以写字或数字", "Thick line": "粗线", "Thin line": "细线", "Start again": "重画", "Too soon! You're out of this one.": "太早了！这轮出局。", "That's the real answer! Write a lie instead.": "这是真的答案！请编一个假的。", "It blew up on you": "在你手上爆了", "You're safe": "你安全了", "Too soon": "太早了", "Missed it": "错过了", "No stop": "没有按停", "Nobody voted": "没人投票",
+  // host
+  "Remote": "遥控", "Your turn!": "轮到你！", "Tap to aim, tap again to place": "按一下瞄准，再按一下放下", "Turn over a card": "翻一张牌", "Tap a column": "选一列", "Tap a square": "选一格",
+  "Your dice": "你的骰子", "Keep them hidden": "别给人看", "Wait for your turn": "等轮到你", "Say it": "喊", "Bid higher than the last one": "要喊得比上一个大", "How many": "几个", "Which number": "几点", "You go first": "你先喊",
+  "Ones count as any number": "一点可以当任何点数", "Ones are only ones": "一点只算一点", "Bluff! Open!": "吹牛！开！", "Slide up and down": "上下滑动", "You're on the right": "你在右边", "You're on the left": "你在左边", "Don't say the bomb number": "别说中炸弹数字", "A laptop wants to show this party": "有电脑想显示这个派对", "Say yes only if it's yours.": "是你的电脑才按可以", "Yes, show it there": "可以，在那里显示", "No": "不要", "Party code": "派对代码", "Settings": "设置", "On the TV now": "电视现在显示", "Paused on the TV": "电视已暂停", "Join code and guests": "加入码和来宾", "Guests are voting": "大家在投票", "Sign-ups are open": "正在报名", "Rules and demo": "规则和示范", "Game on": "游戏进行中", "Who won": "谁赢了", "Final awards": "最终颁奖", "Lobby": "大厅", "Waiting for you": "等你选赢家",
+  "Close the vote": "结束投票", "Close sign-ups": "结束报名", "Start the game": "开始游戏", "Skip ahead": "跳过", "Show the leaderboard": "显示排行榜", "Next": "下一步", "Who won? Tap everyone who did.": "谁赢了？点选所有赢家。", "Done": "完成", "Choose a game": "选游戏", "Carry on": "继续", "Pause": "暂停", "15 more seconds": "加15秒", "Hide the TV": "遮住电视", "Stop game": "停止游戏", "Tap again to stop": "再按停止",
+  "Surprise us": "随机", "Let guests vote": "大家投票", "Scores on TV": "排行榜", "Join code": "加入码", "Tap anyone to put them in or take them out.": "点名字加入或退出。", "Double points": "双倍分数", "For this game": "这一局", "For the next game": "下一局", "Coming up": "接下来", "Add games to the line-up": "加游戏",
+  "Hidden by family mode": "家庭模式已隐藏", "Turned off": "已关闭", "Play now": "马上玩", "Play later": "排队", "In line-up": "已排队", "A game is on. You can add this one to the line-up for later.": "游戏进行中，可以先排队。", "Rounds": "回合", "Talking time": "讨论时间", "Time each round": "每回合时间", "Use this game tonight": "今晚使用", "Turn off to hide it from everyone": "关掉就不会显示",
+  "Your questions": "你的题目", "Only use mine": "只用我的题目", "Off: yours first, then the built-in ones": "关：先用你的，再用原有的", "Add your own": "自己出题", "Add it": "加入", "Questions about your friends and family are the funniest.": "关于亲友的题目最好笑。", "Leave the choices empty to vote on guests.": "不填选项，就会投票选人。",
+  "Question": "题目", "Right answer": "正确答案", "Wrong answer": "错误答案", "Clue shown on the TV": "电视上的提示", "Answer": "答案", "Also accept": "也算对", "Answer (a number)": "答案（数字）", "Unit, such as kg": "单位", "Fact with ____ for the missing part": "用 ____ 代表空格", "The true missing part": "真正的答案", "Word to draw": "要画的词", "Choice": "选项", "Prompt": "题目", "Word most people get": "大部分人的词", "Different word": "不同的词",
+  "Add someone without a phone": "加没有手机的人", "Their name": "名字", "Add": "加入", "No phone": "没有手机", "Connected": "已连线", "Phone asleep. Score is safe.": "手机休眠，分数还在。", "Make them host": "让他主持", "Remove": "移除", "Tap again. You'll lose the controls.": "再按一次，你会失去控制权", "Tap again to remove": "再按移除",
+  "Family mode": "家庭模式", "Hides any game marked for adults": "隐藏成人游戏", "End of the night": "派对结束", "Show the final awards on the TV.": "在电视上颁奖。", "Start fresh": "重新开始", "After a rehearsal, set every score to zero or clear the guests too.": "彩排后可以清零分数或来宾。", "Set all scores to zero": "分数清零", "Remove all guests and scores": "清除所有来宾和分数", "Tap again to reset scores": "再按清零", "Tap again to delete the party": "再按清除", "Added": "已加入", "Fill in the question and its answers first": "请先填好题目和答案",
+};
+const LIKE = [
+  [/^(\d+) guests? (?:is|are) here already$/, "已有 $1 人加入"], [/^See all (\d+)$/, "全部 $1 个"], [/^Hi, (.+)$/, ""], [/^(.+) is choosing the next game\. Watch the TV\.$/, "$1 正在选游戏，请看电视。"], [/^(\d+) playing so far$/, "$1 人参加"], [/^You came (\d+)\w\w$/, "你得第 $1 名"], [/^of (\d+) players$/, "共 $1 人"],
+  [/^behind (.+)$/, "落后 $1"], [/^won of (\d+)$/, "共 $1 局"], [/^(.+) will carry on in a moment\.$/, "$1 马上继续。"], [/^You said “([\s\S]+)”\. Waiting for the others\.$/, "已收到，等其他人。"], [/^Are you (.+)\?$/, "你是 $1 吗？"], [/^.+ joined earlier on another phone\. Your points will still be there\.$/, "之前用别的手机加入过，分数还在。"],
+  [/^Check the code on the TV\. You opened (.+)\.$/, "请看电视上的加入码。"], [/^(.+) is already here\. Try another name\.$/, "名字有人用了，换一个吧。"], [/^(\d+) or more players\. No limit\.$/, "$1 人以上，人数不限"], [/^(\d+) asked for it\. $/, "$1 人想玩。"], [/^(.+) picks what's next\.$/, "由 $1 决定。"], [/^Draw: (.+)$/, "画出来"], [/^Stop at exactly ([\d.]+) seconds$/, "刚好 $1 秒按停"],
+  [/^(\d+) of (\d+) playing$/, "$2 人中 $1 人参加"], [/^(\d+) here$/, "$1 人"], [/^Usually (.+)$/, "原本 $1"], [/^The other word was (.+)$/, "另一个词：$1"], [/^Bad spot: (.+)$/, "踩雷：$1"], [/^You finished (\d+)\w\w of (\d+)\. Thanks for playing!$/, "$2 人中第 $1 名，谢谢参与！"], [/^Search (\d+) characters$/, "搜索角色"], [/^Search (\d+) games$/, "搜索游戏"],
+];
+export function zh(text) {
+  if (ZH[text]) return ZH[text];
+  for (const [re, out] of LIKE) if (re.test(text)) return text.replace(re, out);
+  return "";
+}
+export const both = (text) => { const z = typeof text === "string" && zh(text); return z ? `${text} ${z}` : text; };
