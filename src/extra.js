@@ -149,13 +149,13 @@ export const EXTRA_TYPES = {
     }
   },
 
-  /** content: { items }. One disappears; the wrong choices were never there, so only memory helps. */
+  /** content: { items, more }. One of the items disappears; the wrong choices come from `more`, things of the same kind that were never there, so only memory helps. */
   async memory(g) {
     const items = g.content(g.opt("rounds", 5)), all = [...new Set((g.def.content ?? []).flatMap((c) => c.items))], seconds = g.opt("seconds", 12);
     for (const [i, item] of items.entries()) {
       const head = { round: i + 1, rounds: items.length }, list = shuffle([...item.items]), gone = list[Math.floor(Math.random() * list.length)];
       await g.show({ ...head, scene: "say", big: list, title: "Remember these!\n记住这些！" }, Math.max(4, 9 - i));
-      const options = shuffle([gone, ...shuffle(all.filter((x) => !list.includes(x))).slice(0, 3)]), answer = options.indexOf(gone);
+      const options = shuffle([gone, ...shuffle(item.more ?? all.filter((x) => !list.includes(x))).slice(0, 3)]), answer = options.indexOf(gone);
       const tv = { ...head, scene: "choice", q: `Which one is gone? 少了哪一样？\n${shuffle(list.filter((x) => x !== gone)).join(" ")}`, options };
       const got = await g.ask({ tv, seconds, phone: () => ({ ui: "buttons", q: "Which one is gone?\n少了哪一样？", options }), check: oneOf(options.length) });
       for (const [pid, a] of got) if (a.v === answer) g.add(pid, speed(a.ms, seconds));

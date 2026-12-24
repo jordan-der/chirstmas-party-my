@@ -13232,7 +13232,6 @@ var init_games = __esm({
             ]
           }
         ],
-        note: "Guess type plus sound: the TV plays content.tune one note at a time with WebAudio. Notes are name+octave:beats, about 150 beats a minute. All tunes are out of copyright.",
         taglineZh: "\u6BD4\u4F60\u7684K\u6B4C\u5BF9\u624B\u66F4\u5FEB",
         rulesZh: [
           "\u542C\u7535\u89C6\u64AD\u7684\u65CB\u5F8B",
@@ -13240,7 +13239,7 @@ var init_games = __esm({
           "\u542C\u8D8A\u5C11\u97F3\u7B26\uFF0C\u5206\u6570\u8D8A\u9AD8"
         ],
         minutes: 4,
-        ready: false,
+        ready: true,
         cat: "music"
       },
       {
@@ -13270,7 +13269,6 @@ var init_games = __esm({
           unit: "RM"
         },
         content: [],
-        note: "Number type with noOver, but the host types the item and its real price on the host screen just before each round. Good items: a gift, a kopi receipt, a durian, last week's grocery bill.",
         taglineZh: "\u5723\u8BDE\u8001\u4EBA\uFF0C\u8FD9\u4E2A\u591A\u5C11\u94B1\uFF1F",
         rulesZh: [
           "\u8F6E\u6D41\u62FF\u51FA\u4E00\u6837\u81EA\u5DF1\u4E70\u7684\u4E1C\u897F",
@@ -13278,7 +13276,7 @@ var init_games = __esm({
           "\u6700\u63A5\u8FD1\u53C8\u6CA1\u8D85\u8FC7\u7684\u8D62"
         ],
         minutes: 4,
-        ready: false,
+        ready: true,
         cat: "quiz"
       },
       {
@@ -13308,7 +13306,6 @@ var init_games = __esm({
           unit: "\u7C92"
         },
         content: [],
-        note: "Number type where the host types the real answer. Guessing can stay open while people arrive. Needs: a jar of counted sweets.",
         taglineZh: "\u91CC\u9762\u6709\u51E0\u7C92\u5927\u767D\u5154\uFF1F",
         rulesZh: [
           "\u4E3B\u6301\u4EBA\u5148\u6570\u597D\u7CD6\u679C\u653E\u8FDB\u7F50\u5B50",
@@ -13316,7 +13313,7 @@ var init_games = __esm({
           "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
         ],
         minutes: 2,
-        ready: false,
+        ready: true,
         cat: "skill"
       },
       {
@@ -13372,7 +13369,6 @@ var init_games = __esm({
             q: "Have you been to Penang only to eat?\n\u4F60\u6709\u6CA1\u6709\u53BB\u69DF\u57CE\u53EA\u662F\u4E3A\u4E86\u5403\uFF1F"
           }
         ],
-        note: "Two steps: a private yes/no from everyone, then a number guess. The answer is the count of yes. Show only the total, never who said what.",
         taglineZh: "\u79D8\u5BC6\u56DE\u7B54\uFF0C\u8BDA\u5B9E\u6570\u5B57",
         rulesZh: [
           "\u5077\u5077\u56DE\u7B54\u662F\u6216\u4E0D\u662F",
@@ -13380,7 +13376,7 @@ var init_games = __esm({
           "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
         ],
         minutes: 5,
-        ready: false,
+        ready: true,
         cat: "together"
       },
       {
@@ -13405,7 +13401,6 @@ var init_games = __esm({
           seconds: 45
         },
         content: [],
-        note: "Each phone sends only a tap; the TV draws one small tower per player. Overhang is cut off. A miss ends that tower. 45 seconds.",
         taglineZh: "\u4E00\u4E2A\u4E00\u4E2A\u6765\uFF0C\u8981\u7A33",
         rulesZh: [
           "\u793C\u7269\u5728\u4E0A\u9762\u6ED1\u6765\u6ED1\u53BB",
@@ -13413,7 +13408,7 @@ var init_games = __esm({
           "\u7535\u89C6\u4E0A\u53E0\u6700\u9AD8\u7684\u8D62"
         ],
         minutes: 2,
-        ready: false,
+        ready: true,
         cat: "skill"
       },
       {
@@ -13450,7 +13445,6 @@ var init_games = __esm({
           "kite\n\u98CE\u7B5D",
           "mountain\n\u5C71"
         ],
-        note: "Draw type with one extra option: the drawing locks when the finger lifts.",
         taglineZh: "\u624B\u6307\u4E0D\u80FD\u79BB\u5F00\u5C4F\u5E55",
         rulesZh: [
           "\u753B\u753B\u7684\u4EBA\u4F1A\u62FF\u5230\u79D8\u5BC6\u8BCD",
@@ -13458,7 +13452,7 @@ var init_games = __esm({
           "\u5176\u4ED6\u4EBA\u8F93\u5165\u7B54\u6848"
         ],
         minutes: 6,
-        ready: false,
+        ready: true,
         cat: "draw"
       },
       {
@@ -13490,7 +13484,6 @@ var init_games = __esm({
           "an auntie at a mega sale\n\u5B89\u5A23\u5728\u5927\u51CF\u4EF7\u73B0\u573A",
           "a cat in a Christmas tree\n\u5723\u8BDE\u6811\u4E0A\u7684\u732B"
         ],
-        note: "Draw input for everyone at once, then the caption type's head-to-head vote.",
         taglineZh: "\u5927\u5BB6\u753B\u4E00\u6837\u7684\u4E1C\u897F",
         rulesZh: [
           "\u6BCF\u4E2A\u4EBA\u753B\u540C\u4E00\u4E2A\u8BCD",
@@ -13498,7 +13491,7 @@ var init_games = __esm({
           "\u6295\u7ED9\u753B\u5F97\u6BD4\u8F83\u597D\u7684"
         ],
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "draw"
       },
       {
@@ -13524,7 +13517,6 @@ var init_games = __esm({
           seconds: 45
         },
         content: [],
-        note: "Groups of three. Each phone draws one third of a canvas with small guide marks at the joins. The TV stacks them, then everyone votes.",
         taglineZh: "\u5934\u3001\u8EAB\u4F53\u3001\u811A\uFF0C\u4E09\u4E2A\u753B\u5BB6",
         rulesZh: [
           "\u753B\u5934\u3001\u8EAB\u4F53\u6216\u811A",
@@ -13532,7 +13524,7 @@ var init_games = __esm({
           "\u7535\u89C6\u62FC\u8D77\u6765\uFF0C\u5927\u5BB6\u6295\u7968"
         ],
         minutes: 2,
-        ready: false,
+        ready: true,
         cat: "draw"
       },
       {
@@ -13567,6 +13559,13 @@ var init_games = __esm({
               "\u{1F9FB}",
               "\u{1F34A}",
               "\u{1F95B}"
+            ],
+            more: [
+              "\u{1F955}",
+              "\u{1F9C5}",
+              "\u{1F345}",
+              "\u{1F954}",
+              "\u{1F336}\uFE0F"
             ]
           },
           {
@@ -13579,6 +13578,13 @@ var init_games = __esm({
               "\u{1F962}",
               "\u{1F9CA}",
               "\u{1F372}"
+            ],
+            more: [
+              "\u{1F980}",
+              "\u{1F96C}",
+              "\u{1F362}",
+              "\u{1F95F}",
+              "\u{1F991}"
             ]
           },
           {
@@ -13591,6 +13597,13 @@ var init_games = __esm({
               "\u{1F375}",
               "\u{1F95F}",
               "\u{1F41F}"
+            ],
+            more: [
+              "\u{1F432}",
+              "\u{1F386}",
+              "\u{1F36C}",
+              "\u{1F4B0}",
+              "\u{1FAAD}"
             ]
           },
           {
@@ -13603,6 +13616,13 @@ var init_games = __esm({
               "\u{1F385}",
               "\u2B50",
               "\u{1F9E6}"
+            ],
+            more: [
+              "\u26C4",
+              "\u{1F98C}",
+              "\u2744\uFE0F",
+              "\u{1F6F7}",
+              "\u{1F56F}\uFE0F"
             ]
           },
           {
@@ -13615,6 +13635,13 @@ var init_games = __esm({
               "\u{1F347}",
               "\u{1F353}",
               "\u{1F351}"
+            ],
+            more: [
+              "\u{1F34E}",
+              "\u{1F350}",
+              "\u{1F34B}",
+              "\u{1F352}",
+              "\u{1F95D}"
             ]
           },
           {
@@ -13627,6 +13654,13 @@ var init_games = __esm({
               "\u{1F9FB}",
               "\u{1FAA5}",
               "\u{1F9FC}"
+            ],
+            more: [
+              "\u{1F9F7}",
+              "\u{1FA92}",
+              "\u{1F5D1}\uFE0F",
+              "\u{1F6BF}",
+              "\u{1FAA0}"
             ]
           },
           {
@@ -13639,6 +13673,13 @@ var init_games = __esm({
               "\u{1F36A}",
               "\u{1F375}",
               "\u{1F944}"
+            ],
+            more: [
+              "\u{1F36F}",
+              "\u{1F950}",
+              "\u{1F95E}",
+              "\u{1F9C7}",
+              "\u{1F369}"
             ]
           },
           {
@@ -13651,6 +13692,13 @@ var init_games = __esm({
               "\u{1F45C}",
               "\u{1F45F}",
               "\u{1F576}\uFE0F"
+            ],
+            more: [
+              "\u{1F457}",
+              "\u{1F9E3}",
+              "\u{1F452}",
+              "\u{1F9E4}",
+              "\u{1F454}"
             ]
           },
           {
@@ -13663,6 +13711,13 @@ var init_games = __esm({
               "\u2708\uFE0F",
               "\u{1F686}",
               "\u{1F6A2}"
+            ],
+            more: [
+              "\u{1F69A}",
+              "\u{1F6FA}",
+              "\u{1F681}",
+              "\u{1F69C}",
+              "\u{1F6F6}"
             ]
           },
           {
@@ -13675,10 +13730,16 @@ var init_games = __esm({
               "\u{1F40D}",
               "\u{1F40E}",
               "\u{1F410}"
+            ],
+            more: [
+              "\u{1F415}",
+              "\u{1F416}",
+              "\u{1F412}",
+              "\u{1F413}",
+              "\u{1F408}"
             ]
           }
         ],
-        note: "Choice type with a first step: show the items for 8 seconds, hide them, then show them again without the missing one. Options are four of the items.",
         taglineZh: "\u4ED6\u53EA\u8BF4\u4E00\u6B21\uFF0C\u4E0D\u4F1A\u518D\u8BF4",
         rulesZh: [
           "\u8BB0\u4F4F\u7535\u89C6\u4E0A\u7684\u4E1C\u897F",
@@ -13686,7 +13747,7 @@ var init_games = __esm({
           "\u70B9\u51FA\u4E0D\u89C1\u7684\u90A3\u4E00\u6837"
         ],
         minutes: 4,
-        ready: false,
+        ready: true,
         cat: "quiz"
       },
       {
@@ -13730,7 +13791,6 @@ var init_games = __esm({
             q: "What was the best Christmas gift you ever got?\n\u4F60\u6536\u8FC7\u6700\u68D2\u7684\u5723\u8BDE\u793C\u7269\u662F\u4EC0\u4E48\uFF1F"
           }
         ],
-        note: "Write step, then a vote on players for five randomly chosen answers. Score for right guesses, and for fooling people.",
         taglineZh: "\u8FD9\u662F\u8C01\u5199\u7684\u4FE1\uFF1F",
         rulesZh: [
           "\u56DE\u7B54\u5723\u8BDE\u8001\u4EBA\u7684\u95EE\u9898",
@@ -13738,7 +13798,7 @@ var init_games = __esm({
           "\u6295\u7968\u731C\u662F\u8C01\u5199\u7684"
         ],
         minutes: 2,
-        ready: false,
+        ready: true,
         cat: "together"
       },
       {
@@ -13763,7 +13823,6 @@ var init_games = __esm({
           seconds: 60
         },
         content: [],
-        note: "Write three lines and mark the lie, then a choice question per chosen player.",
         taglineZh: "\u8DDF\u5723\u8BDE\u8001\u4EBA\u5766\u767D\uFF0C\u4F46\u6492\u4E00\u4E2A\u8C0E",
         rulesZh: [
           "\u5199\u4E24\u4EF6\u771F\u4E8B\u548C\u4E00\u4E2A\u8C0E",
@@ -13771,7 +13830,7 @@ var init_games = __esm({
           "\u70B9\u51FA\u6BCF\u4E2A\u4EBA\u7684\u8C0E\u8BDD"
         ],
         minutes: 8,
-        ready: false,
+        ready: true,
         cat: "bluff"
       },
       {
@@ -13796,7 +13855,6 @@ var init_games = __esm({
           seconds: 12
         },
         content: [],
-        note: "Everyone picks one action every 6 seconds: throw at a player, duck, or make a snowball. A throw uses one snowball. Out players become ghosts who can throw one last snowball. Last one standing wins.",
         taglineZh: "\u4ECA\u5E74\u4F60\u552F\u4E00\u4F1A\u770B\u5230\u7684\u96EA",
         rulesZh: [
           "\u9009\u4E00\u4E2A\u4EBA\u4E22\u96EA\u7403\uFF0C\u6216\u8EB2\u5F00",
@@ -13804,7 +13862,7 @@ var init_games = __esm({
           "\u4E2D\u4E09\u6B21\u4F60\u5C31\u53D8\u96EA\u4EBA"
         ],
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "race"
       },
       {
@@ -13859,7 +13917,6 @@ var init_games = __esm({
             q: "Get someone to shout Huat ah!\n\u8BA9\u522B\u4EBA\u5927\u558A\u201C\u53D1\u554A\uFF01\u201D"
           }
         ],
-        note: "Runs in the background between games. The target confirms on their own phone. One mission a player at a time.",
         taglineZh: "\u6574\u665A\u7684\u79D8\u5BC6\u5DE5\u4F5C",
         rulesZh: [
           "\u624B\u673A\u7ED9\u4F60\u4E00\u4E2A\u79D8\u5BC6\u4EFB\u52A1",
@@ -13867,7 +13924,7 @@ var init_games = __esm({
           "\u8BF7\u5BF9\u65B9\u786E\u8BA4\u5C31\u5F97\u5206"
         ],
         minutes: 5,
-        ready: false,
+        ready: true,
         cat: "bluff"
       },
       {
@@ -13893,7 +13950,6 @@ var init_games = __esm({
           seconds: 12
         },
         content: [],
-        note: "White elephant with virtual gifts on the TV. Hidden values from -20 to 100. Each gift can be stolen twice. With more than 10 players, draw 10 at random and let the rest bet on who ends up best.",
         taglineZh: "\u62C6\u793C\u7269\uFF0C\u8FD8\u662F\u62A2\u522B\u4EBA\u7684",
         rulesZh: [
           "\u8F6E\u5230\u4F60\u65F6\uFF0C\u62C6\u4E00\u4EFD\u6216\u62A2\u4E00\u4EFD",
@@ -13901,7 +13957,7 @@ var init_games = __esm({
           "\u6700\u540E\u624D\u63ED\u6653\u793C\u7269\u7684\u5206\u6570"
         ],
         minutes: 4,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -13926,7 +13982,6 @@ var init_games = __esm({
           seconds: 90
         },
         content: [],
-        note: "Arcade: all sleighs share one sky on the TV and phones send left, right or none. Sleighs pass through one another. Speed rises until one is left.",
         taglineZh: "\u4ED6\u4ECE\u6765\u6CA1\u5728\u665A\u4E0A\u98DE\u8FC7\u5409\u9686\u5761",
         rulesZh: [
           "\u5728\u624B\u673A\u4E0A\u6309\u4F4F\u5DE6\u6216\u53F3",
@@ -13934,7 +13989,7 @@ var init_games = __esm({
           "\u6700\u540E\u8FD8\u5728\u98DE\u7684\u8D62"
         ],
         minutes: 2,
-        ready: false,
+        ready: true,
         cat: "race"
       },
       {
@@ -18405,9 +18460,8 @@ var init_games = __esm({
           mode: "jus"
         },
         content: [],
-        note: "Engine A, secret pick: both players pick in secret, then the TV reveals both at once. Standard rules, first to 3.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -18441,9 +18495,8 @@ var init_games = __esm({
           mode: "penalty"
         },
         content: [],
-        note: "Engine A, secret pick: both players pick in secret, then the TV reveals both at once. Goal if the picks differ. Swap roles after every shot; sudden death at a draw.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "race"
       },
       {
@@ -18481,9 +18534,8 @@ var init_games = __esm({
           mode: "greedy"
         },
         content: [],
-        note: "Engine A, secret pick: both players pick in secret, then the TV reveals both at once. Each round both choose Open or Stop. Every opened ang pow adds RM2 to RM20, with a 1 in 6 chance of an empty one that wipes that round. Highest total after three rounds.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -18518,9 +18570,8 @@ var init_games = __esm({
           mode: "sumo"
         },
         content: [],
-        note: "Engine A, secret pick: both players pick in secret, then the TV reveals both at once. The winner of each pick pushes the loser one step towards the edge. Three steps from the middle and you fall in.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "race"
       },
       {
@@ -18563,9 +18614,8 @@ var init_games = __esm({
           ]
         },
         content: [],
-        note: "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. 3 by 3. When a player places a fourth piece, their oldest one disappears, so there is never a draw.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -18604,9 +18654,8 @@ var init_games = __esm({
           ]
         },
         content: [],
-        note: "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. 7 wide, 6 high, pieces fall down.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -18646,9 +18695,8 @@ var init_games = __esm({
           ]
         },
         content: [],
-        note: "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. Gomoku on 11 by 11. On a phone, tap once to aim and again to confirm.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -18685,9 +18733,8 @@ var init_games = __esm({
           cols: 4
         },
         content: [],
-        note: "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. 4 by 5 cards, ten pairs. Suggested faces: \u{1F385} \u{1F98C} \u26C4 \u{1F9E7} \u{1F3EE} \u{1F981} \u{1F35C} \u{1F362} \u{1F95F} \u{1F004}.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -18721,9 +18768,8 @@ var init_games = __esm({
           target: 1
         },
         content: [],
-        note: "Engine C, hidden hand: each phone shows its own dice, the TV shows only the bids. A bid is a count and a face, such as four 5s; each bid must be higher. Ones are wild until someone bids ones. One hand decides it. No drinking needed.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "bluff"
       },
       {
@@ -18760,9 +18806,8 @@ var init_games = __esm({
           rounds: 1
         },
         content: [],
-        note: "Engine B without a board: the TV shows the range left, such as 34 to 61. The player types a number inside it. The range must shrink every turn.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -18794,9 +18839,8 @@ var init_games = __esm({
           target: 5
         },
         content: [],
-        note: "Engine D, live control: classic pong. Phones send a bat position about 15 times a second. Make the bat large and the start slow, because phones and TV have some delay.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "race"
       },
       {
@@ -18831,9 +18875,8 @@ var init_games = __esm({
           mode: "cards"
         },
         content: [],
-        note: "Engine A with a hidden hand: deal three different cards from 1 to 13 to each player. The order you play them in is the whole game. A tied card replays with a new pair.",
         minutes: 3,
-        ready: false,
+        ready: true,
         cat: "luck"
       },
       {
@@ -26346,13 +26389,13 @@ Which is better? \u54EA\u4E2A\u753B\u5F97\u597D\uFF1F`);
           await gallery(g, head, men, authors, "Which snowman is the best?\n\u54EA\u4E2A\u96EA\u4EBA\u6700\u68D2\uFF1F");
         }
       },
-      /** content: { items }. One disappears; the wrong choices were never there, so only memory helps. */
+      /** content: { items, more }. One of the items disappears; the wrong choices come from `more`, things of the same kind that were never there, so only memory helps. */
       async memory(g) {
         const items = g.content(g.opt("rounds", 5)), all = [...new Set((g.def.content ?? []).flatMap((c) => c.items))], seconds = g.opt("seconds", 12);
         for (const [i, item] of items.entries()) {
           const head = { round: i + 1, rounds: items.length }, list2 = shuffle([...item.items]), gone = list2[Math.floor(Math.random() * list2.length)];
           await g.show({ ...head, scene: "say", big: list2, title: "Remember these!\n\u8BB0\u4F4F\u8FD9\u4E9B\uFF01" }, Math.max(4, 9 - i));
-          const options = shuffle([gone, ...shuffle(all.filter((x) => !list2.includes(x))).slice(0, 3)]), answer = options.indexOf(gone);
+          const options = shuffle([gone, ...shuffle(item.more ?? all.filter((x) => !list2.includes(x))).slice(0, 3)]), answer = options.indexOf(gone);
           const tv = { ...head, scene: "choice", q: `Which one is gone? \u5C11\u4E86\u54EA\u4E00\u6837\uFF1F
 ${shuffle(list2.filter((x) => x !== gone)).join(" ")}`, options };
           const got = await g.ask({ tv, seconds, phone: () => ({ ui: "buttons", q: "Which one is gone?\n\u5C11\u4E86\u54EA\u4E00\u6837\uFF1F", options }), check: oneOf(options.length) });

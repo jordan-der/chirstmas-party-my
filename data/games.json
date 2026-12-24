@@ -9357,7 +9357,6 @@
     ]
    }
   ],
-  "note": "Guess type plus sound: the TV plays content.tune one note at a time with WebAudio. Notes are name+octave:beats, about 150 beats a minute. All tunes are out of copyright.",
   "taglineZh": "比你的K歌对手更快",
   "rulesZh": [
    "听电视播的旋律",
@@ -9365,7 +9364,7 @@
    "听越少音符，分数越高"
   ],
   "minutes": 4,
-  "ready": false,
+  "ready": true,
   "cat": "music"
  },
  {
@@ -9395,7 +9394,6 @@
    "unit": "RM"
   },
   "content": [],
-  "note": "Number type with noOver, but the host types the item and its real price on the host screen just before each round. Good items: a gift, a kopi receipt, a durian, last week's grocery bill.",
   "taglineZh": "圣诞老人，这个多少钱？",
   "rulesZh": [
    "轮流拿出一样自己买的东西",
@@ -9403,7 +9401,7 @@
    "最接近又没超过的赢"
   ],
   "minutes": 4,
-  "ready": false,
+  "ready": true,
   "cat": "quiz"
  },
  {
@@ -9433,7 +9431,6 @@
    "unit": "粒"
   },
   "content": [],
-  "note": "Number type where the host types the real answer. Guessing can stay open while people arrive. Needs: a jar of counted sweets.",
   "taglineZh": "里面有几粒大白兔？",
   "rulesZh": [
    "主持人先数好糖果放进罐子",
@@ -9441,7 +9438,7 @@
    "猜得最接近的赢"
   ],
   "minutes": 2,
-  "ready": false,
+  "ready": true,
   "cat": "skill"
  },
  {
@@ -9497,7 +9494,6 @@
     "q": "Have you been to Penang only to eat?\n你有没有去槟城只是为了吃？"
    }
   ],
-  "note": "Two steps: a private yes/no from everyone, then a number guess. The answer is the count of yes. Show only the total, never who said what.",
   "taglineZh": "秘密回答，诚实数字",
   "rulesZh": [
    "偷偷回答是或不是",
@@ -9505,7 +9501,7 @@
    "猜得最接近的赢"
   ],
   "minutes": 5,
-  "ready": false,
+  "ready": true,
   "cat": "together"
  },
  {
@@ -9530,7 +9526,6 @@
    "seconds": 45
   },
   "content": [],
-  "note": "Each phone sends only a tap; the TV draws one small tower per player. Overhang is cut off. A miss ends that tower. 45 seconds.",
   "taglineZh": "一个一个来，要稳",
   "rulesZh": [
    "礼物在上面滑来滑去",
@@ -9538,7 +9533,7 @@
    "电视上叠最高的赢"
   ],
   "minutes": 2,
-  "ready": false,
+  "ready": true,
   "cat": "skill"
  },
  {
@@ -9575,7 +9570,6 @@
    "kite\n风筝",
    "mountain\n山"
   ],
-  "note": "Draw type with one extra option: the drawing locks when the finger lifts.",
   "taglineZh": "手指不能离开屏幕",
   "rulesZh": [
    "画画的人会拿到秘密词",
@@ -9583,7 +9577,7 @@
    "其他人输入答案"
   ],
   "minutes": 6,
-  "ready": false,
+  "ready": true,
   "cat": "draw"
  },
  {
@@ -9615,7 +9609,6 @@
    "an auntie at a mega sale\n安娣在大减价现场",
    "a cat in a Christmas tree\n圣诞树上的猫"
   ],
-  "note": "Draw input for everyone at once, then the caption type's head-to-head vote.",
   "taglineZh": "大家画一样的东西",
   "rulesZh": [
    "每个人画同一个词",
@@ -9623,7 +9616,7 @@
    "投给画得比较好的"
   ],
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "draw"
  },
  {
@@ -9649,7 +9642,6 @@
    "seconds": 45
   },
   "content": [],
-  "note": "Groups of three. Each phone draws one third of a canvas with small guide marks at the joins. The TV stacks them, then everyone votes.",
   "taglineZh": "头、身体、脚，三个画家",
   "rulesZh": [
    "画头、身体或脚",
@@ -9657,7 +9649,7 @@
    "电视拼起来，大家投票"
   ],
   "minutes": 2,
-  "ready": false,
+  "ready": true,
   "cat": "draw"
  },
  {
@@ -9692,6 +9684,13 @@
      "🧻",
      "🍊",
      "🥛"
+    ],
+    "more": [
+     "🥕",
+     "🧅",
+     "🍅",
+     "🥔",
+     "🌶️"
     ]
    },
    {
@@ -9704,6 +9703,13 @@
      "🥢",
      "🧊",
      "🍲"
+    ],
+    "more": [
+     "🦀",
+     "🥬",
+     "🍢",
+     "🥟",
+     "🦑"
     ]
    },
    {
@@ -9716,6 +9722,13 @@
      "🍵",
      "🥟",
      "🐟"
+    ],
+    "more": [
+     "🐲",
+     "🎆",
+     "🍬",
+     "💰",
+     "🪭"
     ]
    },
    {
@@ -9728,6 +9741,13 @@
      "🎅",
      "⭐",
      "🧦"
+    ],
+    "more": [
+     "⛄",
+     "🦌",
+     "❄️",
+     "🛷",
+     "🕯️"
     ]
    },
    {
@@ -9740,6 +9760,13 @@
      "🍇",
      "🍓",
      "🍑"
+    ],
+    "more": [
+     "🍎",
+     "🍐",
+     "🍋",
+     "🍒",
+     "🥝"
     ]
    },
    {
@@ -9752,6 +9779,13 @@
      "🧻",
      "🪥",
      "🧼"
+    ],
+    "more": [
+     "🧷",
+     "🪒",
+     "🗑️",
+     "🚿",
+     "🪠"
     ]
    },
    {
@@ -9764,6 +9798,13 @@
      "🍪",
      "🍵",
      "🥄"
+    ],
+    "more": [
+     "🍯",
+     "🥐",
+     "🥞",
+     "🧇",
+     "🍩"
     ]
    },
    {
@@ -9776,6 +9817,13 @@
      "👜",
      "👟",
      "🕶️"
+    ],
+    "more": [
+     "👗",
+     "🧣",
+     "👒",
+     "🧤",
+     "👔"
     ]
    },
    {
@@ -9788,6 +9836,13 @@
      "✈️",
      "🚆",
      "🚢"
+    ],
+    "more": [
+     "🚚",
+     "🛺",
+     "🚁",
+     "🚜",
+     "🛶"
     ]
    },
    {
@@ -9800,10 +9855,16 @@
      "🐍",
      "🐎",
      "🐐"
+    ],
+    "more": [
+     "🐕",
+     "🐖",
+     "🐒",
+     "🐓",
+     "🐈"
     ]
    }
   ],
-  "note": "Choice type with a first step: show the items for 8 seconds, hide them, then show them again without the missing one. Options are four of the items.",
   "taglineZh": "他只说一次，不会再说",
   "rulesZh": [
    "记住电视上的东西",
@@ -9811,7 +9872,7 @@
    "点出不见的那一样"
   ],
   "minutes": 4,
-  "ready": false,
+  "ready": true,
   "cat": "quiz"
  },
  {
@@ -9855,7 +9916,6 @@
     "q": "What was the best Christmas gift you ever got?\n你收过最棒的圣诞礼物是什么？"
    }
   ],
-  "note": "Write step, then a vote on players for five randomly chosen answers. Score for right guesses, and for fooling people.",
   "taglineZh": "这是谁写的信？",
   "rulesZh": [
    "回答圣诞老人的问题",
@@ -9863,7 +9923,7 @@
    "投票猜是谁写的"
   ],
   "minutes": 2,
-  "ready": false,
+  "ready": true,
   "cat": "together"
  },
  {
@@ -9888,7 +9948,6 @@
    "seconds": 60
   },
   "content": [],
-  "note": "Write three lines and mark the lie, then a choice question per chosen player.",
   "taglineZh": "跟圣诞老人坦白，但撒一个谎",
   "rulesZh": [
    "写两件真事和一个谎",
@@ -9896,7 +9955,7 @@
    "点出每个人的谎话"
   ],
   "minutes": 8,
-  "ready": false,
+  "ready": true,
   "cat": "bluff"
  },
  {
@@ -9921,7 +9980,6 @@
    "seconds": 12
   },
   "content": [],
-  "note": "Everyone picks one action every 6 seconds: throw at a player, duck, or make a snowball. A throw uses one snowball. Out players become ghosts who can throw one last snowball. Last one standing wins.",
   "taglineZh": "今年你唯一会看到的雪",
   "rulesZh": [
    "选一个人丢雪球，或躲开",
@@ -9929,7 +9987,7 @@
    "中三次你就变雪人"
   ],
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "race"
  },
  {
@@ -9984,7 +10042,6 @@
     "q": "Get someone to shout Huat ah!\n让别人大喊“发啊！”"
    }
   ],
-  "note": "Runs in the background between games. The target confirms on their own phone. One mission a player at a time.",
   "taglineZh": "整晚的秘密工作",
   "rulesZh": [
    "手机给你一个秘密任务",
@@ -9992,7 +10049,7 @@
    "请对方确认就得分"
   ],
   "minutes": 5,
-  "ready": false,
+  "ready": true,
   "cat": "bluff"
  },
  {
@@ -10018,7 +10075,6 @@
    "seconds": 12
   },
   "content": [],
-  "note": "White elephant with virtual gifts on the TV. Hidden values from -20 to 100. Each gift can be stolen twice. With more than 10 players, draw 10 at random and let the rest bet on who ends up best.",
   "taglineZh": "拆礼物，还是抢别人的",
   "rulesZh": [
    "轮到你时，拆一份或抢一份",
@@ -10026,7 +10082,7 @@
    "最后才揭晓礼物的分数"
   ],
   "minutes": 4,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
@@ -10051,7 +10107,6 @@
    "seconds": 90
   },
   "content": [],
-  "note": "Arcade: all sleighs share one sky on the TV and phones send left, right or none. Sleighs pass through one another. Speed rises until one is left.",
   "taglineZh": "他从来没在晚上飞过吉隆坡",
   "rulesZh": [
    "在手机上按住左或右",
@@ -10059,7 +10114,7 @@
    "最后还在飞的赢"
   ],
   "minutes": 2,
-  "ready": false,
+  "ready": true,
   "cat": "race"
  },
  {
@@ -14530,9 +14585,8 @@
    "mode": "jus"
   },
   "content": [],
-  "note": "Engine A, secret pick: both players pick in secret, then the TV reveals both at once. Standard rules, first to 3.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
@@ -14566,9 +14620,8 @@
    "mode": "penalty"
   },
   "content": [],
-  "note": "Engine A, secret pick: both players pick in secret, then the TV reveals both at once. Goal if the picks differ. Swap roles after every shot; sudden death at a draw.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "race"
  },
  {
@@ -14606,9 +14659,8 @@
    "mode": "greedy"
   },
   "content": [],
-  "note": "Engine A, secret pick: both players pick in secret, then the TV reveals both at once. Each round both choose Open or Stop. Every opened ang pow adds RM2 to RM20, with a 1 in 6 chance of an empty one that wipes that round. Highest total after three rounds.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
@@ -14643,9 +14695,8 @@
    "mode": "sumo"
   },
   "content": [],
-  "note": "Engine A, secret pick: both players pick in secret, then the TV reveals both at once. The winner of each pick pushes the loser one step towards the edge. Three steps from the middle and you fall in.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "race"
  },
  {
@@ -14688,9 +14739,8 @@
    ]
   },
   "content": [],
-  "note": "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. 3 by 3. When a player places a fourth piece, their oldest one disappears, so there is never a draw.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
@@ -14729,9 +14779,8 @@
    ]
   },
   "content": [],
-  "note": "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. 7 wide, 6 high, pieces fall down.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
@@ -14771,9 +14820,8 @@
    ]
   },
   "content": [],
-  "note": "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. Gomoku on 11 by 11. On a phone, tap once to aim and again to confirm.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
@@ -14810,9 +14858,8 @@
    "cols": 4
   },
   "content": [],
-  "note": "Engine B, shared board: the board is on the TV, players take turns by tapping a square on the phone, 10 seconds a turn. 4 by 5 cards, ten pairs. Suggested faces: 🎅 🦌 ⛄ 🧧 🏮 🦁 🍜 🍢 🥟 🀄.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
@@ -14846,9 +14893,8 @@
    "target": 1
   },
   "content": [],
-  "note": "Engine C, hidden hand: each phone shows its own dice, the TV shows only the bids. A bid is a count and a face, such as four 5s; each bid must be higher. Ones are wild until someone bids ones. One hand decides it. No drinking needed.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "bluff"
  },
  {
@@ -14885,9 +14931,8 @@
    "rounds": 1
   },
   "content": [],
-  "note": "Engine B without a board: the TV shows the range left, such as 34 to 61. The player types a number inside it. The range must shrink every turn.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
@@ -14919,9 +14964,8 @@
    "target": 5
   },
   "content": [],
-  "note": "Engine D, live control: classic pong. Phones send a bat position about 15 times a second. Make the bat large and the start slow, because phones and TV have some delay.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "race"
  },
  {
@@ -14956,9 +15000,8 @@
    "mode": "cards"
   },
   "content": [],
-  "note": "Engine A with a hidden hand: deal three different cards from 1 to 13 to each player. The order you play them in is the whole game. A tied card replays with a new pair.",
   "minutes": 3,
-  "ready": false,
+  "ready": true,
   "cat": "luck"
  },
  {
