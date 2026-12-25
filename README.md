@@ -18,7 +18,7 @@ Plug a laptop into the TV. Guests scan the code, pick a character and play, with
 - **313 games 个游戏:** 246 for the whole room and 67 one-on-one, most of them played with only taps
 - **156 characters 个角色** that wave, laugh, cry and dance on the TV
 - **2 to 20 or more people**, and anyone can sit a round out
-- **Music, sound effects and a voice** that reads the rules and questions in English and Mandarin
+- **18 songs, sound effects and a voice** that reads the rules and questions in English and Mandarin
 - **Free**, with no ads and no sign-up for guests
 
 ## Start your own party 开派对
@@ -122,4 +122,9 @@ To change games for good, edit `data/games.json`. Each game has a type, such as 
 
 Free to use, change and share under the [MIT licence](LICENSE).
 
-Fonts: Fredoka and Lilita One (SIL Open Font License). Music: traditional tunes and tunes written for this game, played on the FluidR3 sound set by Frank Wen (MIT). Details are in [`licenses/`](licenses).
+- **Fonts:** Fredoka and Lilita One (SIL Open Font License).
+- **Music:** old tunes that are free for everyone, in our own arrangements, plus a few written for this game, played on the FluidR3 sound set by Frank Wen (MIT).
+- **Voices in the sound effects:** made with Kokoro (Apache 2.0) and WORLD (BSD).
+- **Recordings, all CC0:** from [freesound.org](https://freesound.org), crying by bonehead, laughing by caculo, clapping by dianadesim and cheering by AlaskaRobotics. The room full of people is from [OpenGameArt](https://opengameart.org).
+
+The licence texts for the fonts and the sound set are in [`licenses/`](licenses).

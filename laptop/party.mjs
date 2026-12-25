@@ -36572,17 +36572,23 @@ var init_tracks = __esm({
   "public/tracks.js"() {
     TRACKS = [
       { id: "jingle", name: "Jingle Bells Swing", nameZh: "\u94C3\u513F\u54CD\u53EE\u5F53", icon: "\u{1F514}", mood: "lively" },
-      { id: "lion", name: "Jingle Bells Lion Dance", nameZh: "\u821E\u72EE\u94C3\u513F\u54CD\u53EE\u5F53", icon: "\u{1F981}", mood: "lively" },
-      { id: "huat", name: "Huat Ah Santa", nameZh: "\u5723\u8BDE\u53D1\u53D1\u53D1", icon: "\u{1F9E7}", mood: "lively" },
       { id: "deck", name: "Deck the Halls", nameZh: "\u88C5\u9970\u5927\u5385", icon: "\u{1F384}", mood: "lively" },
       { id: "wish", name: "We Wish You a Merry Christmas", nameZh: "\u795D\u4F60\u5723\u8BDE\u5FEB\u4E50", icon: "\u{1F381}", mood: "lively" },
       { id: "joy", name: "Joy to the World Dance", nameZh: "\u666E\u4E16\u6B22\u817E", icon: "\u{1FAA9}", mood: "lively" },
+      { id: "bells", name: "Carol of the Bells Dance", nameZh: "\u949F\u58F0\u9882\u6B4C", icon: "\u{1F6CE}\uFE0F", mood: "lively" },
+      { id: "nick", name: "Jolly Old St Nicholas Disco", nameZh: "\u5FEB\u4E50\u7684\u5723\u5C3C\u53E4\u62C9", icon: "\u{1F385}", mood: "lively" },
+      { id: "angels", name: "Angels We Have Heard on High", nameZh: "\u5929\u4F7F\u6B4C\u5531\u5728\u9AD8\u5929", icon: "\u{1F47C}", mood: "lively" },
+      { id: "hark", name: "Hark the Herald Swing", nameZh: "\u542C\u554A\u5929\u4F7F\u9AD8\u58F0\u5531", icon: "\u{1F4EF}", mood: "lively" },
       { id: "rest", name: "God Rest Ye Ska", nameZh: "\u5723\u8BDE\u559C\u4E50", icon: "\u{1F3BA}", mood: "lively" },
+      { id: "wences", name: "Good King Wenceslas Island Style", nameZh: "\u597D\u56FD\u738B\u6E29\u745F\u62C9", icon: "\u{1F3DD}\uFE0F", mood: "lively" },
       { id: "kopi", name: "Kopitiam Christmas", nameZh: "\u5496\u5561\u5E97\u5723\u8BDE", icon: "\u2615", mood: "calm" },
-      { id: "moli", name: "Jasmine in the Snow", nameZh: "\u96EA\u4E2D\u8309\u8389\u82B1", icon: "\u{1F33C}", mood: "calm" },
       { id: "tree", name: "O Christmas Tree Jazz", nameZh: "\u5723\u8BDE\u6811\u7235\u58EB", icon: "\u{1F3B7}", mood: "calm" },
       { id: "snow", name: "Snow in KL", nameZh: "\u5409\u9686\u5761\u4E0B\u96EA\u4E86", icon: "\u2744\uFE0F", mood: "calm" },
-      { id: "silent", name: "Silent Night", nameZh: "\u5E73\u5B89\u591C", icon: "\u{1F319}", mood: "calm" }
+      { id: "green", name: "Greensleeves Jazz Waltz", nameZh: "\u7EFF\u8896\u5B50", icon: "\u{1F343}", mood: "calm" },
+      { id: "faith", name: "O Come All Ye Faithful", nameZh: "\u9F50\u6765\u5D07\u62DC", icon: "\u{1F3B8}", mood: "calm" },
+      { id: "noel", name: "The First Noel", nameZh: "\u7B2C\u4E00\u4E2A\u5723\u8BDE", icon: "\u2B50", mood: "calm" },
+      { id: "silent", name: "Silent Night", nameZh: "\u5E73\u5B89\u591C", icon: "\u{1F319}", mood: "calm" },
+      { id: "auld", name: "Auld Lang Syne", nameZh: "\u53CB\u8C0A\u5730\u4E45\u5929\u957F", icon: "\u{1F91D}", mood: "calm" }
     ];
     MIXES = [
       { id: "mix", name: "Party mix", nameZh: "\u6D3E\u5BF9\u7CBE\u9009", icon: "\u{1F389}", note: "All the songs, shuffled", of: () => true },

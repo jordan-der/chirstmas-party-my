@@ -60,7 +60,10 @@ function deck() {
   };
 }
 let party, bed, song = null, queue = [], talking = false, hushUntil = 0, hushTimer, songTimer;
-const listOf = (id) => { const m = MIXES.find((x) => x.id === id); return (m ? TRACKS.filter(m.of) : TRACKS.filter((t) => t.id === id)).map((t) => t.id); };
+const listOf = (id) => { // a song that has since been taken out plays the party mix instead
+  const m = MIXES.find((x) => x.id === id) ?? (TRACKS.some((t) => t.id === id) ? null : MIXES[0]);
+  return (m ? TRACKS.filter(m.of) : TRACKS.filter((t) => t.id === id)).map((t) => t.id);
+};
 /** The next song: shuffled, and none twice before all have played. */
 function nextSong() {
   const all = listOf(set.music); queue = queue.filter((x) => all.includes(x));
@@ -171,15 +174,16 @@ if (!mirror) setInterval(() => {
 // ---------- players playing with each other ----------
 
 let yam = null;
+const YAM_LOOP = [0.7, 2.9]; // seconds: the "y" plays once, then the long "aaa" goes round for as long as people hold
 function yamStop(secs = 0.15) { if (!yam) return; const y = yam; yam = null; clearTimeout(y.timer); y.g.gain.setTargetAtTime(0, ac.currentTime, secs); y.o.stop(ac.currentTime + secs * 6); }
 function yamStart() {
   if (!on() || !set.fx || yam || !buffers.has("yam")) return;
-  const o = ac.createBufferSource(), g = ac.createGain(); o.buffer = buffers.get("yam"); o.loop = true; g.gain.value = 0; o.connect(g).connect(fxOut); o.start();
+  const o = ac.createBufferSource(), g = ac.createGain(); o.buffer = buffers.get("yam"); o.loop = true; o.loopStart = YAM_LOOP[0]; o.loopEnd = YAM_LOOP[1]; g.gain.value = 0; o.connect(g).connect(fxOut); o.start();
   yam = { o, g }; yamLevel(1, 0);
 }
 function yamLevel(n, secs) {
   if (!yam) yamStart(); if (!yam) return;
-  yam.g.gain.setTargetAtTime(Math.min(1, 0.3 + n * 0.06) * (n ? 1 : 0), ac.currentTime, 0.12); yam.o.playbackRate.setTargetAtTime(0.88 + Math.min(0.55, secs * 0.05), ac.currentTime, 0.2);
+  yam.g.gain.setTargetAtTime(Math.min(1, 0.45 + n * 0.06) * (n ? 1 : 0), ac.currentTime, 0.12); yam.o.playbackRate.setTargetAtTime(0.95 + Math.min(0.27, secs * 0.027), ac.currentTime, 0.2);
   clearTimeout(yam.timer); yam.timer = setTimeout(yamStop, 1500); // if the end never arrives
   hushFor(1);
 }
@@ -196,7 +200,7 @@ function cast(name, d = {}) {
     case "fans": return fx("fans", { gap: 1500 });
     case "yam": return yamStart();
     case "yamLevel": return yamLevel(d.n ?? 1, d.secs ?? 0);
-    case "seng": yamStop(); fx("seng", { gap: 1000 }); return hushFor(2.5);
+    case "seng": yamStop(0.05); fx("seng", { gap: 1000 }); return hushFor(2.5);
     case "photoCount": return fx("count", { rate: 1 + (3 - d.n) * 0.12, gap: 0 });
     case "photo": return fx("photo");
   }

@@ -2,17 +2,23 @@
 // To add a song: put name.mp3 in public/music/ and a line here. Only use music that is free to share.
 export const TRACKS = [
   { id: "jingle", name: "Jingle Bells Swing", nameZh: "铃儿响叮当", icon: "🔔", mood: "lively" },
-  { id: "lion", name: "Jingle Bells Lion Dance", nameZh: "舞狮铃儿响叮当", icon: "🦁", mood: "lively" },
-  { id: "huat", name: "Huat Ah Santa", nameZh: "圣诞发发发", icon: "🧧", mood: "lively" },
   { id: "deck", name: "Deck the Halls", nameZh: "装饰大厅", icon: "🎄", mood: "lively" },
   { id: "wish", name: "We Wish You a Merry Christmas", nameZh: "祝你圣诞快乐", icon: "🎁", mood: "lively" },
   { id: "joy", name: "Joy to the World Dance", nameZh: "普世欢腾", icon: "🪩", mood: "lively" },
+  { id: "bells", name: "Carol of the Bells Dance", nameZh: "钟声颂歌", icon: "🛎️", mood: "lively" },
+  { id: "nick", name: "Jolly Old St Nicholas Disco", nameZh: "快乐的圣尼古拉", icon: "🎅", mood: "lively" },
+  { id: "angels", name: "Angels We Have Heard on High", nameZh: "天使歌唱在高天", icon: "👼", mood: "lively" },
+  { id: "hark", name: "Hark the Herald Swing", nameZh: "听啊天使高声唱", icon: "📯", mood: "lively" },
   { id: "rest", name: "God Rest Ye Ska", nameZh: "圣诞喜乐", icon: "🎺", mood: "lively" },
+  { id: "wences", name: "Good King Wenceslas Island Style", nameZh: "好国王温瑟拉", icon: "🏝️", mood: "lively" },
   { id: "kopi", name: "Kopitiam Christmas", nameZh: "咖啡店圣诞", icon: "☕", mood: "calm" },
-  { id: "moli", name: "Jasmine in the Snow", nameZh: "雪中茉莉花", icon: "🌼", mood: "calm" },
   { id: "tree", name: "O Christmas Tree Jazz", nameZh: "圣诞树爵士", icon: "🎷", mood: "calm" },
   { id: "snow", name: "Snow in KL", nameZh: "吉隆坡下雪了", icon: "❄️", mood: "calm" },
+  { id: "green", name: "Greensleeves Jazz Waltz", nameZh: "绿袖子", icon: "🍃", mood: "calm" },
+  { id: "faith", name: "O Come All Ye Faithful", nameZh: "齐来崇拜", icon: "🎸", mood: "calm" },
+  { id: "noel", name: "The First Noel", nameZh: "第一个圣诞", icon: "⭐", mood: "calm" },
   { id: "silent", name: "Silent Night", nameZh: "平安夜", icon: "🌙", mood: "calm" },
+  { id: "auld", name: "Auld Lang Syne", nameZh: "友谊地久天长", icon: "🤝", mood: "calm" },
 ];
 /** Lists the host can choose instead of one song. */
 export const MIXES = [
