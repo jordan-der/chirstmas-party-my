@@ -30,3 +30,10 @@ test("asking twice gives the same answer", () => {
 test("works before games have a category, and without any hearts", () => {
   const bare = all.map(({ cat, ...x }) => x); assert.equal(similarity(bare[0], bare[1]), 0.5); assert.deepEqual(ask(["q1", "d1", "r1"], undefined), []);
 });
+test("a game that needs typing comes after an equal one that does not", () => {
+  const typed = g("q4", "quiz", "choice", "easy", "typing"), list = [typed, ...all.filter((x) => x.id !== "q3")];
+  for (const extra of [[], ["a1"], ["a1", "l1"]]) {
+    const ids = suggestions({ all: list, pool: list, played: ["q1", "d1", "r1", ...extra], loves: { q1: ["p1"] } }).map((x) => x.id);
+    assert(ids.indexOf("q2") === 0 && ids.indexOf("q4") > 0, ids.join());
+  }
+});

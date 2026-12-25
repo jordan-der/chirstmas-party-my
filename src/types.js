@@ -1,3 +1,4 @@
+import { WILD } from "./cards.js";
 import { DUEL_TYPES } from "./duels.js";
 import { EXTRA_TYPES } from "./extra.js";
 import { clean, matches, shuffle } from "./util.js";
@@ -101,14 +102,16 @@ export const TYPES = {
       if (!g.players.includes(artist)) continue;
       const item = items[i % items.length];
       const word = item.word ?? item;
-      const answers = [...word.split("\n"), ...(item.answers ?? [])];
-      const right = new Map();
+      const right = new Map(), tried = new Set();
       const strokes = [];
+      // Guessers pick from a few words, one try each, so nobody has to type.
+      const others = shuffle(g.def.content.map((c) => c.word ?? c).filter((w) => w !== word));
+      const options = shuffle([word, ...others.slice(0, g.opt("choices", 6) - 1)]);
       const head = { scene: "draw", artist, round: i + 1, rounds: artists.length };
       await g.show({ ...head, stage: "ready" }, 4, (pid) => (pid === artist ? { ui: "secret", label: "准备画 Get ready to draw", text: word } : { ui: "look" }));
       await g.stream({
-        tv: { ...head, stage: "draw", strokes, right: [], letters: word.replace(/\S/g, "_") }, seconds, noPause: false,
-        phone: (pid, inGame) => (!inGame ? { ui: "look" } : pid === artist ? { ui: "draw", word, strokes, one: g.opt("oneLine", false) } : right.has(pid) ? { ui: "sent" } : { ui: "text", q: "画的是什么？ What is it?", max: 40, retry: true }),
+        tv: { ...head, stage: "draw", strokes, right: [], letters: "?" }, seconds, noPause: false,
+        phone: (pid, inGame) => (!inGame ? { ui: "look" } : pid === artist ? { ui: "draw", word, strokes, one: g.opt("oneLine", false) } : right.has(pid) || tried.has(pid) ? { ui: "sent" } : { ui: "buttons", q: "What is it? One try!\n画的是什么？只能猜一次", options }),
         onAct: (pid, v, live) => {
           if (pid === artist) {
             if (v?.clear && !g.opt("oneLine", false)) { strokes.length = 0; g.tv({ t: "clear" }); }
@@ -118,12 +121,11 @@ export const TYPES = {
             }
             return;
           }
-          if (right.has(pid)) return;
-          if (!matches(v, answers)) return g.tell(pid, { t: "nope" });
-          right.set(pid, Date.now() - live.startedAt);
+          if (right.has(pid) || tried.has(pid) || !options[v]) return;
+          if (options[v] === word) right.set(pid, Date.now() - live.startedAt); else tried.add(pid);
           live.tv.right = [...right.keys()];
           g.sync();
-          if (g.present().every((p) => p === artist || right.has(p))) setTimeout(live.finish, 700);
+          if (g.present().every((p) => p === artist || right.has(p) || tried.has(p))) setTimeout(live.finish, 700);
         },
       });
       for (const [pid, ms] of right) g.add(pid, speed(ms, seconds));
@@ -154,15 +156,22 @@ export const TYPES = {
 
   async caption(g) {
     const items = g.content(g.opt("rounds", 2));
+    // With the "cards" option each phone is dealt four ready-made lines (two of the game's own, two wild) and taps one instead of writing.
+    const deck = (all) => { let left = []; return () => { if (!left.length) left = shuffle([...all]); return left.pop(); }; };
+    const own = deck(g.def.cards ?? WILD), wild = deck(WILD);
     for (const [i, item] of items.entries()) {
-      const head = { scene: "caption", q: item.prompt, round: i + 1, rounds: items.length };
-      const got = await g.ask({ tv: { ...head, stage: "write" }, seconds: g.opt("seconds", 45), phone: () => ({ ui: "text", q: item.prompt, max: 80, label: "写到大家笑 Make them laugh" }), check: (v) => clean(v, 80) || undefined });
-      const entries = shuffle([...got].map(([pid, a]) => ({ pid, text: a.v })));
+      const cards = g.opt("cards", false), hands = new Map();
+      const hand = (pid) => { if (!hands.has(pid)) hands.set(pid, shuffle([...new Set([own(), own(), wild(), wild()])])); return hands.get(pid); };
+      const head = { cards, scene: "caption", q: item.prompt, round: i + 1, rounds: items.length };
+      const got = await g.ask({ tv: { ...head, stage: "write" }, seconds: g.opt("seconds", 45), phone: (pid) => (cards ? { ui: "buttons", q: item.prompt, options: hand(pid) } : { ui: "text", q: item.prompt, max: 80, label: "写到大家笑 Make them laugh" }),
+        check: (v, pid) => (cards ? hand(pid)[v] : clean(v, 80) || undefined) });
+      const entries = shuffle([...got].map(([pid, a]) => ({ pid, text: a.v }))).sort((a, b) => (a.text < b.text ? -1 : a.text > b.text ? 1 : 0));
       // Head to head, in groups of two (three when the count is odd), at most six votes.
-      const groups = [];
-      const size = Math.max(2, Math.ceil(entries.length / 6));
-      for (let k = 0; k < entries.length; k += size) groups.push(entries.slice(k, k + size));
-      if (groups.length > 1 && groups.at(-1).length === 1) groups.at(-2).push(...groups.pop());
+      // Sorted lines are dealt round the groups, so two copies of one card do not meet.
+      const size = Math.max(2, Math.ceil(entries.length / 6)), n = Math.ceil(entries.length / size), groups = Array.from({ length: Math.max(1, entries.length % size === 1 ? n - 1 : n) }, () => []);
+      entries.forEach((e, k) => groups[k % groups.length].push(e));
+      shuffle(groups);
+      if (!entries.length) continue;
       for (const group of groups) {
         if (group.length < 2) { g.add(group[0].pid, 500); continue; }
         const options = group.map((e) => e.text);

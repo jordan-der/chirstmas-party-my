@@ -24,13 +24,22 @@ export function moves(u, state, clue) {
   }
 }
 
-export function pretendGuest({ url, name, secret, clue, haste = 1, Socket = WebSocket }) {
-  const ws = new Socket(url), bot = { ws, name, state: null, close: () => { clearInterval(bot.live); ws.close(); } }, seen = new Set();
+export function pretendGuest({ url, name, secret, clue, haste = 1, lively = false, Socket = WebSocket }) {
+  const ws = new Socket(url), bot = { ws, name, state: null, close: () => { clearInterval(bot.live); clearInterval(bot.fun); ws.close(); } }, seen = new Set();
   const send = (m) => { if (ws.readyState === 1) ws.send(JSON.stringify(m)); };
   let joined = false, mash = -1;
+  if (lively) bot.fun = setInterval(() => {
+    const x = bot.state; if (!x?.me || x.paused || rnd(3)) return;
+    const free = !x.running || ["result", "duelresult"].includes(x.screen), who = x.players[rnd(x.players.length)]?.id;
+    if (free && !rnd(4)) { send({ t: "yam", on: true }); return setTimeout(() => send({ t: "yam", on: false }), 2500 + rnd(2500)); }
+    if (x.ui && x.ui.ui !== "look" && x.ui.ui !== "sent") return;
+    send([{ t: "emote", v: ["wave", "dance", "laugh", "cheer", "wow"][rnd(5)] }, { t: "throw", v: ["snowball", "orange", "angpow", "firecracker", "pie"][rnd(5)], to: who }, { t: "duo", v: ["highfive", "hug", "toast"][rnd(3)], to: who }][rnd(3)]);
+  }, 9000 + rnd(5000));
   ws.onopen = () => send({ t: "hello", secret });
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
+    // In practice, pretend guests answer a throw or a hug, and join a toast now and then.
+    if (lively && m.t === "got" && rnd(3)) setTimeout(() => send({ t: m.kind, v: m.v, to: m.from }), 900 + rnd(1500));
     if (m.t !== "state") return;
     bot.state = m;
     if (!m.me) { if (!joined) { joined = true; send({ t: "join", name, secret }); } return; }

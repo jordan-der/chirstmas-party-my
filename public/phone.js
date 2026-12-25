@@ -49,6 +49,8 @@ function onMessage(m) {
   if (m.t === "state" && !m.me && !autoJoined) { autoJoined = true; return send({ t: "join", name: new URLSearchParams(location.search).get("name") ?? "Guest", secret }); }
   if (m.t === "state") { s = m; s.at = Date.now(); if (s.step !== lastStep) { lastStep = s.step; answered = ""; if (["signup", "ballot"].includes(s.screen) && me() && tab !== "host") { tab = "play"; picking = false; home1(); } } return draw(); }
   if (m.t === "toast" || m.t === "error") return toast(m.text);
+  if (m.t === "got") return got(m);
+  if (m.t === "photo") { buzz([40, 60, 40]); return toast("Look at the TV and smile!"); }
   if (m.t === "nope") {
     const i = app.querySelector("form .field"), box = app.querySelector(".tried");
     if (i?.value) { box?.append(h("s", {}, i.value)); i.value = ""; }
@@ -75,21 +77,51 @@ setInterval(() => document.querySelectorAll(".clock").forEach((c) => c.classList
 /** A character on a snowbank with a headline, a line of text and anything else. */
 const hero = (char, mood, title, text, ...more) => h("div.hero.grow", {}, feel(char, mood, "star"), h("div.bank", {}, h("div", {}, h("h1", {}, title), text && h("p", {}, text)), more));
 let rest = 0;
-/** For when hands are free: make my character do something here and on the TV, throw snowballs, and cheer for a side in a match. */
+const chosen = { throw: "snowball", duo: "highfive" };
+const THROWS = [{ v: "snowball", icon: "❄️", name: "Snowball", got: "threw a snowball at you!" }, { v: "orange", icon: "🍊", name: "Orange", got: "gave you a lucky orange!" }, { v: "angpow", icon: "🧧", name: "Ang pow", got: "gave you an ang pow!" },
+  { v: "firecracker", icon: "🧨", name: "Firecracker", got: "threw a firecracker at you!" }, { v: "pie", icon: "🥧", name: "Cream pie", got: "got you with a cream pie!" }];
+const DUOS = [{ v: "highfive", icon: "🙌", name: "High five", got: "gave you a high five!" }, { v: "hug", icon: "🤗", name: "Hug", got: "gave you a hug!" }, { v: "toast", icon: "🥂", name: "Clink glasses", got: "clinked glasses with you!" }];
+
+/** Hold to toast with everyone. Listening on the window means a redrawn button can't leave us holding. */
+let yamming = 0;
+function letGo() { if (!yamming) return; clearTimeout(yamming); yamming = 0; send({ t: "yam", on: false }); document.querySelectorAll(".yam").forEach((b) => { b.classList.remove("on"); b.replaceChildren(...yamText()); }); }
+for (const x of ["pointerup", "pointercancel", "blur", "pagehide"]) addEventListener(x, letGo);
+document.addEventListener("visibilitychange", () => { if (document.hidden) letGo(); });
+const yamText = () => lines("🥂 ", h("span", {}, yamming ? "Yaaaaaam…" : "Hold for Yam Seng!"), !!yamming && h("small", {}, "Shout it out loud, then let go together"));
+const yamButton = () => h("button.btn.berry.yam", { type: "button", class: yamming ? "on" : "", onContextmenu: (e) => e.preventDefault(), onPointerdown: (e) => {
+  if (yamming) return;
+  e.preventDefault(); buzz([30, 40, 30, 40, 60]); send({ t: "yam", on: true }); yamming = setTimeout(letGo, 12000);
+  e.currentTarget.classList.add("on"); e.currentTarget.replaceChildren(...yamText());
+} }, yamText());
+
+/** Someone threw something at me: say who, with one tap to answer. Never while I am answering or playing. */
+function got(m) {
+  const from = player(m.from), x = (m.kind === "duo" ? DUOS : THROWS).find((y) => y.v === m.v);
+  if (!from || !x || s.emotes === false || !app.querySelector(".tray")) return;
+  document.querySelector(".got")?.remove(); buzz(m.kind === "duo" ? 40 : [20, 30, 60]);
+  const box = h("div.got", { role: "status" }, pic(from.char, "happy"), h("p", {}, h("b", {}, document.createTextNode(from.name)), h("span", {}, x.got)), btn([`${x.icon} `, m.kind === "duo" ? "Send one back" : "Throw one back"], "sm", () => { box.remove(); buzz(20); send({ t: m.kind, v: x.v, to: m.from }); }));
+  document.body.append(box); setTimeout(() => box.remove(), 6000);
+}
+/** For when hands are free: make my character do something here and on the TV, throw things, do something with a friend, toast together, and cheer for a side in a match. */
 function emotes() {
   if (s.emotes === false) return;
   const tray = h("div.tray"), others = s.players.filter((x) => !isMe(x.id)), sides = inDuel() && !isMe(s.duel.a) && !isMe(s.duel.b) && s.screen !== "duelresult" && [s.duel.a, s.duel.b].map(player).filter(Boolean);
   /** The server takes one emote every 1.2 seconds and one cheer every 0.4, so the buttons rest that long. */
   const tap = (ms, m, then) => (ev) => { if (Date.now() < rest) return; rest = Date.now() + ms; buzz(20); send(m); then?.(ev.currentTarget); tray.classList.add("rest"); setTimeout(() => tray.classList.remove("rest"), ms); };
-  const throwIt = (b) => { const box = b.getBoundingClientRect(), f = h("i.fly", { style: { left: `${box.left + box.width / 2 - 24}px`, top: `${box.top}px` } }, "❄️"); document.body.append(f); setTimeout(() => f.remove(), 900); };
+  const flyUp = (icon) => (b) => { const box = b.getBoundingClientRect(), f = h("i.fly", { style: { left: `${box.left + box.width / 2 - 24}px`, top: `${box.top}px` } }, icon); document.body.append(f); setTimeout(() => f.remove(), 900); };
   const flip = (v) => () => { aiming = v; fill(); };
-  const fill = () => tray.replaceChildren(...(aiming ? [
-    h("div.aim", {}, h("b", {}, "Tap who to hit"), ib("x", "Stop throwing", flip(false))),
-    h("div.targets", {}, h("button", { type: "button", onClick: tap(400, { t: "cheer", v: 0 }, throwIt) }, h("span.gi", {}, "📺"), "Whole TV"), others.map((p) => h("button", { type: "button", onClick: tap(400, { t: "cheer", v: 0, to: p.id }, throwIt) }, pic(p.char), p.name))),
-  ] : [
+  /** Choose what to do, then tap who gets it. */
+  const pickOne = (kind) => {
+    const list = kind === "throw" ? THROWS : DUOS, now = list.find((x) => x.v === chosen[kind]) ?? list[0], ms = kind === "throw" ? 400 : 1200;
+    return [h("div.aim", {}, h("b", {}, kind === "throw" ? "Tap who to hit" : "Tap a friend"), ib("x", "Close", flip(false))),
+      h("div.ammo", {}, list.map((x) => h("button", { type: "button", "aria-pressed": String(x === now), onClick: () => { chosen[kind] = x.v; fill(); } }, h("span", {}, x.icon), h("span", {}, x.name)))),
+      h("div.targets", {}, kind === "throw" && h("button", { type: "button", onClick: tap(ms, { t: "throw", v: now.v }, flyUp(now.icon)) }, h("span.gi", {}, "📺"), "Whole TV"), others.map((p) => h("button", { type: "button", onClick: tap(ms, { t: kind, v: now.v, to: p.id }, flyUp(now.icon)) }, pic(p.char), p.name)))];
+  };
+  const fill = () => tray.replaceChildren(...(aiming ? pickOne(aiming) : [
     sides && h("div.two", {}, sides.map((p, i) => btn(`Cheer for ${p.name}`, `sm ${i ? "pine" : "berry"}`, tap(400, { t: "cheer", v: 1, to: p.id })))),
     h("div.emotes", { role: "group", "aria-label": "Make your character move" }, EMOTES.map((e) => h("button", { type: "button", onClick: tap(1200, { t: "emote", v: e.id }, () => playEmote(app.querySelector(".star"), e.id)) }, h("span", {}, e.icon), e.name, h("i.zh", { lang: "zh-Hans" }, e.nameZh)))),
-    btn("❄️ Throw snowballs", "sm plain", flip(true)),
+    others.length > 0 && h("div.two", {}, btn(["❄️ ", "Throw something"], "sm plain", flip("throw")), btn(["🙌 ", "With a friend"], "sm plain", flip("duo"))),
+    (!s.running || ["result", "duelresult"].includes(s.screen)) && yamButton(),
   ]).filter(Boolean));
   fill();
   return tray;
@@ -102,6 +134,7 @@ function draw() {
   const p = me(), playing = s.playing.includes(s.me), voting = s.screen === "play" && !playing && s.ui && s.ui.ui !== "look"; // watchers can vote in a match
   const busy = p && (["signup", "ballot", "awards", "versus", "duelround", "duelresult"].includes(s.screen) || voting || (playing && ["intro", "play", "result"].includes(s.screen)));
   const full = p && s.screen === "play" && (playing || voting) && tab !== "host"; // no tab bar while playing, so thumbs can't slip
+  if (full) document.querySelector(".got")?.remove();
   if (full) { picking = false; home1(); tab = "play"; }
   const asked = p && !full && !picking && !asking && tab !== "host" && !["signup", "ballot"].includes(s.screen) && !(playing && s.running) && incoming();
   const showing = !p ? "join" : picking ? "picker" : asked ? "invited" : asking ? "setup" : looking ? "person" : finding ? "rivals" : tab !== "play" ? tab : busy ? "stage" : "home";

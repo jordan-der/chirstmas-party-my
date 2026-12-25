@@ -72,6 +72,7 @@ export class Room {
   webSocketClose(ws) {
     const c = this.sockets.get(ws);
     if (!this.sockets.delete(ws)) return;
+    if (c.pid && !this.online(c.pid)) this.yam(c.pid, false);
     const p = this.s.players[c.pid];
     if (p && !this.online(p.id)) { p.seen = Date.now(); this.save(); }
     this.syncSoon();
@@ -125,7 +126,8 @@ export class Room {
     if (m.t === "edit") return this.editProfile(c.pid, m);
     if (m.t === "in") return this.signup(c.pid, m.on !== false);
     if (m.t === "pick") return this.pickVote(c.pid, m.id);
-    if (m.t === "emote" || m.t === "cheer") return this.emote(c.pid, m);
+    if (["emote", "cheer", "throw", "duo"].includes(m.t)) return this.emote(c.pid, m);
+    if (m.t === "yam") return this.yam(c.pid, !!m.on);
     if (m.t === "ask") return this.ask(c.pid, m);
     if (m.t === "love") return this.love(c.pid, m.id, m.on !== false);
     if (m.t === "challenge") return this.challenge(c.pid, m);
@@ -177,11 +179,24 @@ export class Room {
   /** A guest's character acts on the TV. `to` aims it at someone. Too many too fast are dropped. */
   emote(pid, m) {
     if (this.s.emotes === false) return;
-    const cheer = m.t === "cheer", now = Date.now(), last = (this.emoted ??= new Map()), key = `${m.t}/${pid}`;
-    if (cheer ? ![0, 1, 2, 3].includes(m.v) : !/^[a-z-]{2,20}$/.test(m.v)) return;
-    if (now - (last.get(key) ?? 0) < (cheer ? 400 : 1200)) return;
+    const quick = m.t === "cheer" || m.t === "throw", now = Date.now(), last = (this.emoted ??= new Map()), key = `${quick}/${pid}`;
+    if (m.t === "cheer" ? ![0, 1, 2, 3].includes(m.v) : typeof m.v !== "string" || !/^[a-z-]{2,20}$/.test(m.v)) return;
+    const to = typeof m.to === "string" && m.to !== pid && Object.hasOwn(this.s.players, m.to) ? m.to : undefined;
+    if (m.t === "duo" && !to) return;
+    if (now - (last.get(key) ?? 0) < (quick ? 400 : 1200)) return;
     last.set(key, now);
-    this.toTV({ t: m.t, pid, v: m.v, to: typeof m.to === "string" && Object.hasOwn(this.s.players, m.to) ? m.to : undefined });
+    this.toTV({ t: m.t, pid, v: m.v, to });
+    // The other person's phone hears about it, so they can answer back. At most one every 2 seconds.
+    if (to && m.t !== "cheer" && now - (last.get(`got/${to}`) ?? 0) > 2000) { last.set(`got/${to}`, now); this.toPlayer(to, { t: "got", from: pid, kind: m.t, v: m.v }); }
+  }
+
+  /** A Yam Seng toast: people hold a button together between games. Only the start and end of each hold is sent. */
+  yam(pid, on) {
+    const holding = (this.yams ??= new Set());
+    if (on === holding.has(pid)) return;
+    if (on && (this.s.emotes === false || (this.run && !["result", "duelresult"].includes(this.live?.screen)))) return;
+    if (on) holding.add(pid); else holding.delete(pid);
+    this.toTV({ t: "yam", pid, on });
   }
 
   /** A guest asks for a game, joins someone else's request, or takes theirs back. */
@@ -244,6 +259,9 @@ export class Room {
         for (const [ws, c] of this.sockets) if (c.asking) { this.mark(ws, { asking: false }); this.send(ws, m.yes ? { t: "tvKey", key: this.s.tvKey } : { t: "denied" }); }
         return this.sync();
       case "double": this.s.double = !this.s.double; break;
+      case "photo":
+        if (!this.run) for (const ws of this.sockets.keys()) this.send(ws, { t: "photo" });
+        return;
       case "emotes": this.s.emotes = this.s.emotes === false; break;
       case "family": this.s.family = !this.s.family; break;
       case "board": if (!this.run) this.show({ screen: "board" }); break;
@@ -335,7 +353,8 @@ export class Room {
     const options = { ...def.options };
     if (c.rounds) options.rounds = c.rounds;
     if (c.seconds) options[def.type === "imposter" ? "talkSeconds" : "seconds"] = c.seconds;
-    const extra = (c.extra ?? []).map((item) => (typeof item === "string" ? { word: item, mine: true } : { ...item, mine: true }));
+    // Questions saved before a game changed from typing to tapping have no options, so they are left out.
+    const extra = (c.extra ?? []).filter((item) => def.type !== "choice" || item.options).map((item) => (typeof item === "string" ? { word: item, mine: true } : { ...item, mine: true }));
     return { ...def, options, content: c.onlyMine && extra.length ? extra : [...extra, ...(def.content ?? [])] };
   }
   toHost(msg) { this.toTV(msg); if (this.s.hostId) this.toPlayer(this.s.hostId, msg); }

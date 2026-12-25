@@ -22,6 +22,11 @@ const ZH = {
   "You've got it! Get rid of it!": "在你手上！快传走！", "Pass it!": "传走！", "Eyes on the TV": "看着电视", "Too early and you're out of this one.": "太早按，这轮就出局。", "Tap when you see this": "看到这个就按", "Freeze!": "别动！", "Move now and you slide back": "现在动就会倒退", "Left, right, left, right!": "左右左右，轮流按！", "Left": "左", "Right": "右",
   "Shake it!": "用力摇！", "Shake!": "摇！", "Hold on tight": "拿稳手机", "As fast as you can!": "越快越好！", "Tap!": "按！", "Go!": "开始！", "Start": "开始", "Tap to start": "按一下开始", "Stop!": "停！", "Tap when you think it's time": "觉得时间到了就按", "Count in your head. No peeking at a clock.": "心里数，不可以看时钟。",
   "No letters or numbers": "不可以写字或数字", "One line only! Don't lift your finger": "只能画一笔，手指不要离开", "Thick line": "粗线", "Thin line": "细线", "Start again": "重画", "Too soon! You're out of this one.": "太早了！这轮出局。", "That's the real answer! Write a lie instead.": "这是真的答案！请编一个假的。", "It blew up on you": "在你手上爆了", "You're safe": "你安全了", "Too soon": "太早了", "Missed it": "错过了", "No stop": "没有按停", "Nobody voted": "没人投票",
+  "Group photo": "大合照", "With a friend": "找朋友玩", "Throw something": "丢东西", "Tap a friend": "点一个朋友", "Ang pow": "红包",
+  "Hold for Yam Seng!": "按住，一起饮胜！", "Yaaaaaam…": "饮～～～～", "Shout it out loud, then let go together": "大声喊，再一起放手",
+  "Snowball": "雪球", "Orange": "橘子", "Firecracker": "鞭炮", "Cream pie": "奶油派", "High five": "击掌", "Hug": "抱抱", "Clink glasses": "碰杯",
+  "threw a snowball at you!": "用雪球丢你！", "gave you a lucky orange!": "送你一粒大橘！", "gave you an ang pow!": "给你一个红包！", "threw a firecracker at you!": "用鞭炮丢你！", "got you with a cream pie!": "用奶油派打中你！", "gave you a high five!": "跟你击掌！", "gave you a hug!": "抱了你一下！", "clinked glasses with you!": "跟你碰杯！",
+  "Throw one back": "丢回去", "Send one back": "回一个", "Look at the TV and smile!": "看电视，笑一个！",
   "Tap who to hit": "点谁就丢谁", "Stop throwing": "不丢了", "Whole TV": "整个电视", "❄️ Throw snowballs": "丢雪球", "Emotes and snowballs": "表情和雪球", "Guests can make their characters move on the TV": "来宾可以让电视上的角色动起来", "Make your character move": "让角色动起来",
   // medals and one-on-one
   "1st places": "第一名", "2nd places": "第二名", "3rd places": "第三名", "Most 1st places": "看谁最多第一名", "Most one-on-one wins": "看谁单挑赢最多", "Everyone": "大家", "One-on-one": "单挑", "Everyone else": "其他人", "Beat the best": "挑战高手", "No matches yet": "还没单挑", "No rank yet": "还没排名",

@@ -1,6 +1,6 @@
 // The group games that need rules of their own. Each reuses the TV scenes and phone controllers where it can;
 // the scenes `say`, `list`, `gallery`, `royale` and `snatch` are in public/screens-more.js, `stack` and `dodge` in public/pads.js.
-import { clean, matches, shuffle } from "./util.js";
+import { clean, shuffle } from "./util.js";
 
 const oneOf = (n) => (v) => (Number.isInteger(v) && v >= 0 && v < n ? v : undefined);
 const speed = (ms, seconds) => Math.round(500 + 500 * Math.max(0, 1 - ms / (seconds * 1000)));
@@ -57,11 +57,13 @@ export const EXTRA_TYPES = {
   /** content: { tune: "E4:1 E4:1 ...", answers }. The TV plays the tune over and over. */
   async tune(g) {
     const seconds = g.opt("seconds", 30), items = g.content(g.opt("rounds", 4)), q = "🎵 Which song is this?\n这是什么歌？";
+    const title = (c) => [c.answers[0].replace(/(^| )[a-z]/g, (x) => x.toUpperCase()), CAROLS[c.answers[0].toLowerCase()]?.[0]].filter(Boolean).join("\n");
     for (const [i, item] of items.entries()) {
-      const zh = CAROLS[item.answers[0].toLowerCase()] ?? [], answers = [...item.answers, ...zh], head = { scene: "guess", q, hints: [], round: i + 1, rounds: items.length };
-      const got = await g.ask({ tv: { ...head, tune: item.tune }, seconds, phone: () => ({ ui: "text", q, max: 40, retry: true }), check: (v) => (matches(v, answers) ? clean(v, 40) : undefined) });
+      const head = { scene: "guess", q, hints: [], round: i + 1, rounds: items.length };
+      const answer = title(item), options = shuffle([answer, ...shuffle(g.def.content.filter((c) => c !== item).map(title)).filter((t) => t !== answer).slice(0, 3)]);
+      const all = await g.ask({ tv: { ...head, tune: item.tune, options }, seconds, phone: () => ({ ui: "buttons", q, options }), check: oneOf(options.length) });
+      const got = new Map([...all].filter(([, a]) => options[a.v] === answer));
       for (const [pid, a] of got) g.add(pid, speed(a.ms, seconds));
-      const answer = [item.answers[0].replace(/\b[a-z]/g, (c) => c.toUpperCase()), zh[0]].filter(Boolean).join("\n");
       await g.show({ ...head, answer, picks: [...got].map(([pid, a]) => ({ pid, text: (a.ms / 1000).toFixed(1) + "s" })) }, 6, (pid) => ({ ui: "verdict", good: got.has(pid), text: answer }));
     }
   },

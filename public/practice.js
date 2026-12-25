@@ -35,7 +35,7 @@ setInterval(() => ws?.readyState === 1 && ws.send('{"t":"ping"}'), 10000);
 function fill() {
   const n = Number($("count").value);
   while (bots.length > n) { const b = bots.pop(); const p = s.players.find((x) => x.name === b.name); b.close(); if (p) host("remove", { pid: p.id }); }
-  while (bots.length < n) { const i = bots.length; bots.push(pretendGuest({ url, name: NAMES[i], secret: `practice-guest-${party.code}-${i}-xxxxxxxx` })); }
+  while (bots.length < n) { const i = bots.length; bots.push(pretendGuest({ url, name: NAMES[i], lively: true, secret: `practice-guest-${party.code}-${i}-xxxxxxxx` })); }
 }
 function play(g) {
   want = g; tried.add(g.id); localStorage.setItem("tried", JSON.stringify([...tried])); list();

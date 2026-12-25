@@ -21,6 +21,7 @@ export const gameRules = (g) => h("ol.steps", {}, g.rules.map((r, i) => { const 
 
 const ICON = {
   play: '<path d="M12 2 5 11h3l-5 7h18l-5-7h3zM12 18v4"/>', board: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v4M8 21h8"/>',
+  cam: '<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.500" r="3.500"/>',
   games: '<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C6 9 6 3 9 3s3 6 3 6 0-6 3-6 3 6-3 6"/>', me: '<circle cx="12" cy="8" r="4.500"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',
   host: '<path d="M4 17C5 9 9 4 14 4c4 0 5 4 6 8M3 17h15v4H3z"/><circle cx="20" cy="14" r="2"/>', x: '<path d="M5 5l14 14M19 5 5 19"/>', back: '<path d="m15 4-8 8 8 8"/>', dice: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01"/>',
   check: '<path d="m4 13 5 5L20 6"/>', pause: '<path d="M8 4v16M16 4v16"/>', go: '<path d="m7 4 13 8-13 8z"/>', plus: '<path d="M12 4v16M4 12h16"/>', minus: '<path d="M4 12h16"/>', stop: '<rect x="5" y="5" width="14" height="14" rx="3"/>',

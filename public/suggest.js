@@ -1,8 +1,11 @@
 // Picks similar games from the hearts people gave. Pure functions, used by the server and by the phones.
 
 /** Tags too common to say anything about taste. */
-const PLAIN = new Set(["seated", "duel", "adults"]);
+const PLAIN = new Set(["seated", "duel", "adults", "typing"]);
 const useful = (g) => (g.tags ?? []).filter((t) => !PLAIN.has(t));
+
+/** Typing is hard for some guests, so those games need to be a much better match to be suggested. */
+const ease = (g) => (g.tags?.includes("typing") ? 0.5 : 1);
 
 /** How alike two games are, from 0 to 1: the shelf counts most, then the shared moods, then the way it is played. */
 export function similarity(a, b) {
@@ -36,7 +39,7 @@ export function suggestions({ all, pool, played, loves, gap = 2, enough = 1, lim
     if (done.has(g.id) || (justPlayed?.cat && g.cat === justPlayed.cat)) continue;
     let best = null;
     for (const s of sources) { const alike = similarity(s.g, g), score = alike * s.weight; if (alike >= 0.35 && (!best || score > best.score)) best = { id: g.id, because: s.g.id, score }; }
-    if (best) found.push({ ...best, score: best.score * (0.8 + 0.4 * chance(g.id + played.length)) });
+    if (best) found.push({ ...best, score: best.score * ease(g) * (0.8 + 0.4 * chance(g.id + played.length)) });
   }
   found.sort((a, b) => b.score - a.score);
   // One idea per loved game first, then fill up.

@@ -25,7 +25,7 @@ const practice = new URLSearchParams(location.search).has("practice");
 let s, send, room, update = () => {}, known = 0, lastStep = -1, lastTick = 0, paused = false;
 const categories = await fetch("/shelves.json").then((r) => r.json()).then((d) => d.categories ?? d).catch(() => []);
 TV.mount(root, { games: [...data.games.values()], categories, character, emote, onAction });
-const cast = createCast(root); // guests' emotes, snowballs and cheers
+const cast = createCast(root, { on: (name, detail) => sound.cast?.(name, detail) }); // everything guests do to each other
 
 // The settings menu: closed with its own button, Esc, H, or a click anywhere on the TV picture.
 const panelBody = h("div"), menu = (open) => { panel.hidden = !open; if (!open) document.activeElement?.blur(); };
