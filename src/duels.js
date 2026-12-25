@@ -239,7 +239,7 @@ export const DUEL_TYPES = {
         }
         const f = frame();
         Object.assign(live.tv, f);
-        g.tv({ t: "pong", ...f });
+        g.tv({ t: "ball", ...f });
         if (Math.max(...score) >= target) live.finish();
       },
     });

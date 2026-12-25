@@ -1,4 +1,4 @@
-import { data, connect, snow, paintStroke, clearCanvas, inks } from "./common.js";
+import { data, connect, syncClocks, snow, paintStroke, clearCanvas, inks } from "./common.js";
 import { hostPanel } from "./host.js";
 import { keepPlace } from "./place.js";
 import { stackPad, dodgePad } from "./pads.js";
@@ -47,7 +47,7 @@ const updateHost = hostPanel(hostRoot, send, { was: was.host });
 let autoJoined = !as;
 function onMessage(m) {
   if (m.t === "state" && !m.me && !autoJoined) { autoJoined = true; return send({ t: "join", name: new URLSearchParams(location.search).get("name") ?? "Guest", secret }); }
-  if (m.t === "state") { s = m; s.at = Date.now(); if (s.step !== lastStep) { lastStep = s.step; answered = ""; if (["signup", "ballot"].includes(s.screen) && me() && tab !== "host") { tab = "play"; picking = false; home1(); } } return draw(); }
+  if (m.t === "state") { s = m; s.at = Date.now(); if (s.step !== lastStep) { lastStep = s.step; answered = ""; if (["signup", "ballot"].includes(s.screen) && me() && tab !== "host") { tab = "play"; picking = false; home1(); } } draw(); return syncClocks(s); }
   if (m.t === "toast" || m.t === "error") return toast(m.text);
   if (m.t === "got") return got(m);
   if (m.t === "photo") { buzz([40, 60, 40]); return toast("Look at the TV and smile!"); }
@@ -72,7 +72,7 @@ async function askMotion() {
 // ---------- layout ----------
 
 const top = (title, ...right) => h("header.top", {}, h("h2", {}, title), right);
-const clock = () => s.left != null && !s.paused && h("span.clock", { "data-until": s.at + s.left, "aria-label": "Seconds left" }, Math.ceil(s.left / 1000));
+const clock = () => s.left != null && !s.paused && h("span.clock", { "data-until": s.reading ? null : s.at + s.left, "aria-label": "Seconds left" }, Math.ceil(s.left / 1000));
 setInterval(() => document.querySelectorAll(".clock").forEach((c) => c.classList.toggle("low", c.dataset.until - Date.now() < 5000)), 400);
 /** A character on a snowbank with a headline, a line of text and anything else. */
 const hero = (char, mood, title, text, ...more) => h("div.hero.grow", {}, feel(char, mood, "star"), h("div.bank", {}, h("div", {}, h("h1", {}, title), text && h("p", {}, text)), more));

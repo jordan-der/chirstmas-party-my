@@ -35435,7 +35435,7 @@ Open another? \u518D\u5F00\u4E00\u4E2A\uFF1F`, options: ["\u{1F9E7} Open\n\u5F00
             }
             const f = frame();
             Object.assign(live.tv, f);
-            g.tv({ t: "pong", ...f });
+            g.tv({ t: "ball", ...f });
             if (Math.max(...score) >= target) live.finish();
           }
         });
@@ -36566,8 +36566,36 @@ var init_suggest = __esm({
   }
 });
 
+// public/tracks.js
+var TRACKS, MIXES, USUAL;
+var init_tracks = __esm({
+  "public/tracks.js"() {
+    TRACKS = [
+      { id: "jingle", name: "Jingle Bells Swing", nameZh: "\u94C3\u513F\u54CD\u53EE\u5F53", icon: "\u{1F514}", mood: "lively" },
+      { id: "lion", name: "Jingle Bells Lion Dance", nameZh: "\u821E\u72EE\u94C3\u513F\u54CD\u53EE\u5F53", icon: "\u{1F981}", mood: "lively" },
+      { id: "huat", name: "Huat Ah Santa", nameZh: "\u5723\u8BDE\u53D1\u53D1\u53D1", icon: "\u{1F9E7}", mood: "lively" },
+      { id: "deck", name: "Deck the Halls", nameZh: "\u88C5\u9970\u5927\u5385", icon: "\u{1F384}", mood: "lively" },
+      { id: "wish", name: "We Wish You a Merry Christmas", nameZh: "\u795D\u4F60\u5723\u8BDE\u5FEB\u4E50", icon: "\u{1F381}", mood: "lively" },
+      { id: "joy", name: "Joy to the World Dance", nameZh: "\u666E\u4E16\u6B22\u817E", icon: "\u{1FAA9}", mood: "lively" },
+      { id: "rest", name: "God Rest Ye Ska", nameZh: "\u5723\u8BDE\u559C\u4E50", icon: "\u{1F3BA}", mood: "lively" },
+      { id: "kopi", name: "Kopitiam Christmas", nameZh: "\u5496\u5561\u5E97\u5723\u8BDE", icon: "\u2615", mood: "calm" },
+      { id: "moli", name: "Jasmine in the Snow", nameZh: "\u96EA\u4E2D\u8309\u8389\u82B1", icon: "\u{1F33C}", mood: "calm" },
+      { id: "tree", name: "O Christmas Tree Jazz", nameZh: "\u5723\u8BDE\u6811\u7235\u58EB", icon: "\u{1F3B7}", mood: "calm" },
+      { id: "snow", name: "Snow in KL", nameZh: "\u5409\u9686\u5761\u4E0B\u96EA\u4E86", icon: "\u2744\uFE0F", mood: "calm" },
+      { id: "silent", name: "Silent Night", nameZh: "\u5E73\u5B89\u591C", icon: "\u{1F319}", mood: "calm" }
+    ];
+    MIXES = [
+      { id: "mix", name: "Party mix", nameZh: "\u6D3E\u5BF9\u7CBE\u9009", icon: "\u{1F389}", note: "All the songs, shuffled", of: () => true },
+      { id: "lively", name: "Lively songs", nameZh: "\u70ED\u95F9\u6B4C\u66F2", icon: "\u{1F57A}", note: "For dancing and games", of: (t) => t.mood === "lively" },
+      { id: "calm", name: "Dinner songs", nameZh: "\u8F7B\u677E\u6B4C\u66F2", icon: "\u{1F37D}\uFE0F", note: "Soft, for eating and chatting", of: (t) => t.mood === "calm" },
+      { id: "off", name: "No music", nameZh: "\u4E0D\u64AD\u97F3\u4E50", icon: "\u{1F507}", note: "Sound effects still play", of: () => false }
+    ];
+    USUAL = { music: "mix", level: 6, fx: 8, games: true, skip: 0 };
+  }
+});
+
 // src/room.js
-var PLAYABLE, card, CATALOG, TWO_PLAYER_TYPES, text, list, QUESTION, between, Aborted, Room, Game;
+var PLAYABLE, card, CATALOG, TWO_PLAYER_TYPES, text, list, QUESTION, between, Aborted, VOICE, READ_MS, Room, Game;
 var init_room = __esm({
   "src/room.js"() {
     init_games();
@@ -36577,6 +36605,7 @@ var init_room = __esm({
     init_scoring();
     init_lineup();
     init_suggest();
+    init_tracks();
     PLAYABLE = games_default.filter((g) => TYPES[g.type]);
     card = (g) => ({
       id: g.id,
@@ -36635,6 +36664,8 @@ var init_room = __esm({
     };
     Aborted = class extends Error {
     };
+    VOICE = { lang: "both", rate: 1, volume: 1 };
+    READ_MS = 4e4;
     Room = class {
       constructor(ctx, env2) {
         if (env2?.LOG_WAKE) console.log("room awake");
@@ -36704,8 +36735,12 @@ var init_room = __esm({
           this.sockets.delete(ws);
         }
       }
+      /** To every board. The control window gets only words for the host. */
       toTV(msg) {
-        for (const [ws, c] of this.sockets) if (c.role === "tv") this.send(ws, msg);
+        for (const [ws, c] of this.sockets) if (c.role === "tv" && (c.kind !== "control" || msg.t === "toast")) this.send(ws, msg);
+      }
+      tvs(kind) {
+        return [...this.sockets.values()].filter((c) => c.role === "tv" && c.kind === kind).length;
       }
       toPlayer(pid, msg) {
         for (const [ws, c] of this.sockets) if (c.pid === pid) this.send(ws, msg);
@@ -36727,8 +36762,16 @@ var init_room = __esm({
             this.save();
           }
           if (m.key !== this.s.tvKey) return this.send(ws, { t: "denied" });
-          this.mark(ws, { role: "tv" });
+          this.mark(ws, { role: "tv", kind: ["control", "mirror"].includes(m.kind) ? m.kind : void 0 });
           return this.sync();
+        }
+        if (m.t === "voice") {
+          if (c.role !== "tv" || c.kind) return;
+          if (m.names) {
+            this.mark(ws, { voices: { en: clean(m.names.en, 80), zh: clean(m.names.zh, 80) } });
+            return this.syncSoon();
+          }
+          return m.on ? this.reading(m.step) : this.readDone(m.step);
         }
         if (m.t === "tvAsk") {
           if (!this.s.tvKey) return this.send(ws, { t: "noroom" });
@@ -36881,7 +36924,7 @@ var init_room = __esm({
             if (l?.deadline && l.arm) {
               l.deadline += 15e3;
               l.seconds += 15;
-              if (!l.pausedAt) l.arm();
+              if (!l.pausedAt && !l.readingAt) l.arm();
               this.sync();
             }
             return;
@@ -36906,6 +36949,15 @@ var init_room = __esm({
           case "lineBoard":
             if (!this.run) this.show({ screen: "lineup" });
             break;
+          case "voice": {
+            const v = this.s.voice = { ...VOICE, ...this.s.voice };
+            if (["both", "en", "zh", "off"].includes(m.lang)) v.lang = m.lang;
+            if ([0.85, 1, 1.2].includes(m.rate)) v.rate = m.rate;
+            if (m.volume >= 0 && m.volume <= 1) v.volume = m.volume;
+            break;
+          }
+          case "say":
+            return this.toTV({ t: "say" });
           case "requests":
             this.s.requests = this.s.requests === false;
             break;
@@ -36924,6 +36976,17 @@ var init_room = __esm({
           case "emotes":
             this.s.emotes = this.s.emotes === false;
             break;
+          case "sound": {
+            const o = this.s.sound = { ...USUAL, ...this.s.sound }, level = (v) => Math.min(10, Math.max(0, Math.round(Number(v)) || 0));
+            if ([...TRACKS, ...MIXES].some((x) => x.id === m.music)) {
+              if (o.music !== "off") o.last = o.music;
+              o.music = m.music;
+            }
+            for (const k of ["level", "fx"]) if (k in m) o[k] = level(m[k]);
+            if ("games" in m) o.games = !!m.games;
+            if (m.skip) o.skip++;
+            break;
+          }
           case "family":
             this.s.family = !this.s.family;
             break;
@@ -37048,7 +37111,9 @@ var init_room = __esm({
         return { ...def, options, content: c.onlyMine && extra.length ? extra : [...extra, ...def.content ?? []] };
       }
       toHost(msg) {
-        this.toTV(msg);
+        if (this.tvs("control")) {
+          for (const [ws, c] of this.sockets) if (c.kind === "control") this.send(ws, msg);
+        } else this.toTV(msg);
         if (this.s.hostId) this.toPlayer(this.s.hostId, msg);
       }
       async startBallot() {
@@ -37220,6 +37285,7 @@ var init_room = __esm({
           const live = { ...fields, step: ++this.stepNo, startedAt: Date.now(), deadline: Date.now() + seconds * 1e3, seconds };
           const end = (fn) => (v) => {
             clearTimeout(timer);
+            clearTimeout(live.readTimer);
             live.finish = live.skip = live.abort = () => {
             };
             live.onAct = void 0;
@@ -37243,9 +37309,39 @@ var init_room = __esm({
           this.sync();
         });
       }
+      /** The clock of a step stands still while the TV reads it aloud. Answers already count. */
+      reading(step) {
+        const l = this.live;
+        if (!l?.arm || l.step !== step || l.noPause || l.pausedAt || l.readingAt || l.read) return;
+        l.readingAt = Date.now();
+        l.read = true;
+        l.hold();
+        l.readTimer = setTimeout(() => this.readDone(step), READ_MS);
+        this.sync();
+      }
+      readDone(step) {
+        const l = this.live;
+        if (l?.step !== step || !l.readingAt) return;
+        const gap = Date.now() - l.readingAt;
+        clearTimeout(l.readTimer);
+        l.readingAt = null;
+        if (l.screen === "intro") l.deadline = Math.max(l.deadline, Date.now() + 4200);
+        else {
+          l.deadline += gap;
+          l.startedAt += gap * 0.9;
+        }
+        if (!l.pausedAt) l.arm();
+        this.sync();
+      }
+      /** How long an answer took. Time while the voice reads counts for a tenth: hardly any points, but the first is still first. */
+      took(l) {
+        const now = Date.now();
+        return Math.round(l.readingAt ? l.readingAt - l.startedAt + (now - l.readingAt) / 10 : now - l.startedAt);
+      }
       togglePause() {
         const l = this.live;
         if (!l?.arm || l.noPause) return;
+        this.readDone(l.step);
         if (l.pausedAt) {
           const gap = Date.now() - l.pausedAt;
           l.deadline += gap;
@@ -37295,7 +37391,10 @@ var init_room = __esm({
           screen: l?.screen ?? "lobby",
           off: Object.keys(this.s.custom).filter((id) => this.s.custom[id].off),
           step: l?.step ?? 0,
-          left: l?.deadline ? l.deadline - (l.pausedAt ?? now) : null,
+          left: l?.deadline ? l.deadline - (l.pausedAt ?? l.readingAt ?? now) : null,
+          reading: !!l?.readingAt,
+          voice: { ...VOICE, ...this.s.voice },
+          voices: [...this.sockets.values()].find((x) => x.voices)?.voices,
           seconds: l?.seconds,
           paused: !!l?.pausedAt,
           game: l?.game ?? (this.run?.def && card(this.run.def)),
@@ -37306,6 +37405,7 @@ var init_room = __esm({
           awards: l?.awards,
           cheers: this.s.emotes !== false,
           emotes: this.s.emotes !== false,
+          sound: this.s.sound,
           lineup: this.waiting(),
           requests: this.s.requests !== false,
           asked: this.run?.asked?.filter((x) => this.s.players[x]) ?? [],
@@ -37321,10 +37421,11 @@ var init_room = __esm({
           duelGames: this.duelCatalog().map((g) => g.id),
           challenges: openDuels(this.s, now).map((d) => ({ ...d, left: d.status === "asked" ? d.at + ASK_MS - now : null }))
         };
+        const controls = this.tvs("control"), boards = this.tvs(void 0);
         for (const [ws, c] of this.sockets) {
           const seen = l?.tv?.art && c.art === l.step;
           if (c.role === "tv") c.art = l?.step;
-          if (c.role === "tv") this.send(ws, { ...base, tv: seen ? { ...l.tv, art: void 0 } : l?.tv, hidden: !!l?.hidden, judge: l?.judge, custom: this.s.custom });
+          if (c.role === "tv") this.send(ws, { ...base, controls, boards, tv: c.kind === "control" ? void 0 : seen ? { ...l.tv, art: void 0 } : l?.tv, hidden: !!l?.hidden, judge: l?.judge, custom: this.s.custom });
           else if (c.role === "phone") {
             const host = !!c.pid && c.pid === this.s.hostId;
             const inGame = this.run?.players.has(c.pid);
@@ -37406,7 +37507,6 @@ var init_room = __esm({
       async ask({ tv, phone, rest, seconds, who, check = (v) => v, change = false, crowd = false, clock = false }) {
         const asked = new Set(who ?? this.phones);
         const got = /* @__PURE__ */ new Map();
-        const started = Date.now();
         const waiting = () => [...asked].filter((pid) => !got.has(pid) && (crowd || this.run.players.has(pid)) && this.room.online(pid));
         const allIn = () => got.size > 0 && waiting().length === 0;
         let live;
@@ -37418,7 +37518,7 @@ var init_room = __esm({
           if (!asked.has(pid) || got.has(pid) && !change) return;
           const ok = check(v, pid);
           if (ok === void 0) return this.room.toPlayer(pid, { t: "nope" });
-          got.set(pid, { v: ok, ms: Date.now() - started });
+          got.set(pid, { v: ok, ms: this.room.took(live) });
           live.tv.answered = [...got.keys()];
           this.room.syncSoon();
           if (!change && allIn()) setTimeout(live.finish, 500);
@@ -37474,6 +37574,7 @@ var init_worker = __esm({
           return env2.ROOM.get(env2.ROOM.idFromName(ws[1])).fetch(request);
         }
         if (url.pathname === "/" || url.pathname === "/tv") return page(env2, url, "/tv.html");
+        if (url.pathname === "/control") return page(env2, url, "/control.html");
         if (/^\/[A-Za-z]{4}$/.test(url.pathname)) return page(env2, url, "/phone.html");
         return new Response("Not found", { status: 404 });
       }

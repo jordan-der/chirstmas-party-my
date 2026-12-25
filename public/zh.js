@@ -1,8 +1,13 @@
 // English to Chinese for everything on the phones. Both languages show together, so there is no switch.
 // Add a line here and it appears wherever that English text is used.
 const ZH = {
+  // the reading voice
+  "Reading voice": "朗读声音", "The TV reads the rules and the questions aloud. The clock waits for it.": "电视会读出规则和题目，读完才开始计时。", "Both": "双语", "Off": "关", "Slow": "慢", "Normal": "正常", "Fast": "快", "Soft": "小声", "Medium": "中", "Loud": "大声", "Try the voice": "试听", "Read it again": "再读一次",
   // the laptop's settings menu
-  "Host controls": "主持人控制", "Close": "关闭", "Full screen on or off": "全屏开／关", "Another party": "换派对", "Go back to the first screen. This party stays saved.": "回到开始画面，这个派对会保存。", "Switch party": "换派对", "Tap again to switch": "再按一次",
+  "Host controls": "主持人控制", "Use two screens": "双屏：电视看画面，电脑做控制", "Fill the TV": "电视全屏", "Open the TV board": "打开电视画面", "The TV has no board yet. Open it, then drag it to the TV if it isn't there.": "电视还没有画面。打开后，如果不在电视上，就拖过去。", "Click the board on the TV, then press F": "点一下电视画面，再按 F", "The browser blocked the new window. Allow pop-ups for this page, then try again.": "浏览器挡住了新窗口。请允许弹出窗口再试。", "Type the party code shown on the TV.": "输入电视上的派对代码。", "Open the controls": "打开控制", "Host: open the Host tab on your phone and say yes.": "主持人：请在手机上按“可以”。", "That didn't work. Check the code on the TV and try again.": "不行。请看看电视上的代码再试。", "Close": "关闭", "Full screen on or off": "全屏开／关", "Another party": "换派对", "Go back to the first screen. This party stays saved.": "回到开始画面，这个派对会保存。", "Switch party": "换派对", "Tap again to switch": "再按一次",
+  // music and sound
+  "Music and sound": "音乐和音效", "Everything plays from the TV.": "全部从电视播放。", "Music volume": "音乐音量", "Sound effects": "音效音量", "0 is silent": "0 就是静音", "Game tunes": "游戏配乐", "Quiz, race and showdown tunes play during games. Off: your music carries on, softly.": "游戏时换成答题、赛跑、对决的配乐。关掉就小声继续播你选的音乐。",
+  "Choose a mix": "选一组音乐", "Or repeat one song": "或者重复一首歌", "Next song": "下一首", "Music off": "关掉音乐", "Music on": "打开音乐", "All the songs, shuffled": "全部歌曲随机播", "For dancing and games": "适合跳舞和玩游戏", "Soft, for eating and chatting": "适合吃饭聊天", "Sound effects still play": "音效照样有",
   // joining
   "Join the party!": "一起来玩！", "You're the first one here": "你是第一个到的", "Surprise me": "随便选", "Your name": "你的名字", "I'm here!": "我来了！", "Lost your place? Type the same name to get your medals back.": "断线了？输入同样的名字，分数还在。",
   "Pick your character": "选你的角色", "That's me!": "就是我！", "Nobody by that name. Try “snow” or “deer”.": "找不到，换个词试试", "All": "全部", "Animals": "动物", "Toys": "玩具", "People": "人物", "Jungle": "丛林", "Treats": "点心", "Snow": "雪", "Santas": "圣诞老人", "Deer": "驯鹿",
@@ -48,6 +53,7 @@ const ZH = {
   "Family mode": "家庭模式", "Hides any game marked for adults": "隐藏成人游戏", "End of the night": "派对结束", "Show the final awards on the TV.": "在电视上颁奖。", "Start fresh": "重新开始", "After a rehearsal, set every score to zero or clear the guests too.": "彩排后可以清零分数或来宾。", "Set all scores to zero": "分数清零", "Remove all guests and scores": "清除所有来宾和分数", "Tap again to reset scores": "再按清零", "Tap again to delete the party": "再按清除", "Added": "已加入", "Fill in the question and its answers first": "请先填好题目和答案",
 };
 const LIKE = [
+  [/^This laptop has no .+ voice\. Open the TV page in Microsoft Edge\.$/, "这台电脑没有这个语言的声音，请用 Microsoft Edge 打开电视页面。"],
   [/^#(\d+) in the line-up$/, "排第 $1"],
   [/^Cheer for (.+)$/, "为 $1 加油"],
   [/^(\d+) won, (\d+) lost$/, "$1 胜 $2 负"], [/^You (\d+) : (\d+) .+$/, "你 $1 比 $2"], [/^Challenge (.+)$/, "挑战 $1"], [/^(.+) challenges you!$/, "$1 向你挑战！"], [/^Waiting for (.+) to answer$/, "等 $1 回应"], [/^.+ said yes! (.+) will start it\.$/, "对方答应了！等 $1 开始。"], [/^(.+) said not now$/, "$1 说下次"], [/^(\d+)\w\w place$/, "第 $1 名"], [/^(\d+) group games played$/, "玩了 $1 场团体游戏"],

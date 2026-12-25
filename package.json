@@ -2,6 +2,7 @@
   "name": "christmas-party",
   "version": "1.0.0",
   "description": "A Christmas party game for one TV and everyone's phones",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

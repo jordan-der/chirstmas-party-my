@@ -12,6 +12,7 @@ export default {
       return env.ROOM.get(env.ROOM.idFromName(ws[1])).fetch(request);
     }
     if (url.pathname === "/" || url.pathname === "/tv") return page(env, url, "/tv.html");
+    if (url.pathname === "/control") return page(env, url, "/control.html");
     if (/^\/[A-Za-z]{4}$/.test(url.pathname)) return page(env, url, "/phone.html");
     return new Response("Not found", { status: 404 });
   },

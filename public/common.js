@@ -68,6 +68,12 @@ setInterval(() => {
   }
 }, 100);
 
+/** Clocks stand still while the TV reads aloud, then run again, without redrawing the page they are on. */
+export function syncClocks(s, root = document) {
+  if (s.left == null) return;
+  for (const el of root.querySelectorAll("span.clock")) { if (s.reading) { delete el.dataset.until; el.textContent = Math.ceil(s.left / 1000); } else el.dataset.until = s.at + s.left; }
+}
+
 export function snow(canvas, count) {
   const c = canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

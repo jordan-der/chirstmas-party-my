@@ -1,0 +1,29 @@
+import {createRequire} from 'module'; const r=createRequire('/opt/node22/lib/node_modules/'); let pw; try{pw=r('playwright')}catch{pw=r('playwright-core')}
+import fs from 'fs'; fs.mkdirSync('T',{recursive:true});
+const b=await pw.chromium.launch(), ctx=await b.newContext({viewport:{width:1280,height:720}}), p=await ctx.newPage(), sl=t=>new Promise(r=>setTimeout(r,t)); let errs=0;
+const ok=(c,t)=>{console.log(c?'ok  ':'FAIL',t);if(!c)errs++}, watch=(p,n)=>{p.on('pageerror',e=>{errs++;console.log(n,'ERR',e.message)});p.on('console',m=>m.type()==='error'&&console.log(n,m.text()))};
+// headless has one screen: say there is a second, without the placing permission
+await ctx.addInitScript(()=>{Object.defineProperty(screen,'isExtended',{get:()=>true}); const A=window.AudioContext; window.audios=0; if(A) window.AudioContext=class extends A{constructor(...a){super(...a);window.audios++}}});
+watch(p,'board'); const base='http://localhost:8787'; await p.goto(base+'/'); await sl(300); ok(await p.getAttribute('.begin .two','aria-checked')==='true','two screens on by itself'); await p.screenshot({path:'T/0.png'});
+let [c]=await Promise.all([ctx.waitForEvent('page'),p.click('.begin .xm-btn')]); watch(c,'control'); await c.setViewportSize({width:1280,height:720}); await sl(1500);
+const code=await p.evaluate(()=>JSON.parse(localStorage.party).code); ok(c.url().includes('/control?party='+code),'controls opened');
+const phone=async n=>{const x=await b.newContext({viewport:{width:390,height:800},hasTouch:true,isMobile:true}),h=await x.newPage();watch(h,n);await h.goto(base+'/'+code);await h.fill('#name',n);await h.click('button[type=submit]');await sl(600);return h};
+const ph=[]; for(const n of ['Mei Ling','Uncle Tan','Ah Boy','Auntie Lim']) ph.push(await phone(n)); await sl(500);
+await c.screenshot({path:'T/1.png'}); await p.mouse.move(400,300); await p.mouse.move(420,320); await sl(500); await p.screenshot({path:'T/2.png'});
+const bar=()=>p.$$eval('.hostbar [data-act]',l=>l.map(x=>x.dataset.act).join()); ok(await bar()==='control','board shows only Controls: '+await bar());
+await p.keyboard.press('g'); await sl(200); ok(!await p.$('.doors'),'G ignored on the board'); await p.keyboard.press('h'); await sl(200); ok(!await p.$eval('#panel',e=>e.hidden),'H still opens settings'); await p.keyboard.press('h');
+ok(!await c.$('.warn'),'control knows the board is open'); const fr=()=>c.frames().find(f=>f.url().includes('mirror')); const scr=f=>f.evaluate(()=>document.getElementById('tv').dataset.screen);
+ok(await scr(fr())===await scr(p),'live picture matches'); ok(await fr().evaluate(()=>audios)===0&&await c.evaluate(()=>audios)===0,'no sound in the control window'); ok(await p.evaluate(()=>audios)>0,'sound in the board');
+for(const [w,h] of [[1280,720],[1366,650],[1536,730],[900,700]]){await c.setViewportSize({width:w,height:h});await sl(300);ok(await c.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('#panel .main')].every(m=>m.scrollWidth<=m.clientWidth+1)),'no sideways overflow at '+w);if(w!==1280)await c.screenshot({path:`T/w${w}.png`})} await c.setViewportSize({width:1280,height:720});
+await c.click('text=Surprise us'); await sl(1200); ok(await scr(p)!=='lobby','control starts a game: '+await scr(p)); await c.screenshot({path:'T/3.png'}); await p.mouse.move(1,1); await sl(3500); await p.screenshot({path:'T/4.png'});
+for(const h of ph){const x=await h.$('text=/^(Join|I.m in|Play)/');await x?.click().catch(()=>{})}
+const seen=new Set; await c.bringToFront(); 
+await c.keyboard.press('p'); await sl(400); ok(await p.evaluate(()=>/Snack break/.test(document.getElementById("tv").innerText)),'P pauses from the control window'); await c.keyboard.press('p');
+await c.reload(); await sl(1500); ok(await scr(fr())===await scr(p),'control refresh: same game'); ok(!await c.$('.warn'),'board found again');
+const before=await scr(p); await p.reload(); await sl(1500); ok(await scr(p)===before||before==='signup','board refresh: '+before+' > '+await scr(p)); ok(!!await p.$('.press.low'),'sound pill after refresh'); await p.screenshot({path:'T/5.png'}); await p.click('.press'); ok(!await p.$('.press'),'pill goes');
+for(let i=0;i<40&&await scr(p)!=='lobby';i++){seen.add(await scr(p)); if(await scr(p)!==await scr(fr())){await sl(300);if(await scr(p)!==await scr(fr()))ok(false,'pictures differ')} await c.bringToFront(); await c.evaluate(()=>document.activeElement?.blur()); await c.keyboard.press('n'); await sl(500); if(!(await c.evaluate(()=>/Stop game/.test(document.body.innerText))))break;}
+console.log('screens seen',[...seen].join(' ')); 
+if(await scr(p)!=="lobby"){console.log("ended on",await scr(p))}; ok(!await c.evaluate(()=>/Stop game/.test(document.body.innerText)),"whole game played from the controls"); await c.click('.seg >> text=Line-up'); await sl(300); await c.screenshot({path:'T/6.png'});
+await p.close(); await sl(900); ok(!!await c.$('.warn'),'control says the board is closed'); await c.screenshot({path:'T/7.png'}); const [p2]=await Promise.all([ctx.waitForEvent('page'),c.click('text=Open the TV board')]); watch(p2,'board2'); await sl(2000); ok(await scr(p2)===await scr(fr()),'board opened from the controls'); ok(!await c.$('.warn'),'warning gone'); await c.click('.bar >> text=Fill the TV'); await sl(700); console.log('fullscreen',await p2.evaluate(()=>!!document.fullscreenElement), !!await p2.$('.press'));
+await p2.evaluate(()=>document.querySelector('.press')?.remove()); await c.close(); await sl(900); await p2.mouse.move(300,300); await p2.mouse.move(320,320); await sl(400); const l=await p2.$$eval('.hostbar [data-act]',l=>l.map(x=>x.dataset.act).join()); ok(l.includes('games')&&l.includes('control'),'bar returns: '+l); await p2.screenshot({path:'T/8.png'});
+console.log('problems',errs); await b.close(); process.exit();

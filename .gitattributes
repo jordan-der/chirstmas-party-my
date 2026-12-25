@@ -1,3 +1,5 @@
 *.bat -text
 *.command text eol=lf
 laptop/party.mjs linguist-generated
+# Keeps the demo out of the ZIP people download
+docs export-ignore

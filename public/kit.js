@@ -20,10 +20,12 @@ export const gameTag = (g) => own(g, "tagline");
 export const gameRules = (g) => h("ol.steps", {}, g.rules.map((r, i) => { const z = (g.rulesZh ?? data.games.get(g.id)?.rulesZh)?.[i]; return h("li", {}, h("div", {}, r, z && plain("span.zh", { lang: "zh-Hans" }, z))); }));
 
 const ICON = {
+  voice: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/>',
   play: '<path d="M12 2 5 11h3l-5 7h18l-5-7h3zM12 18v4"/>', board: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v4M8 21h8"/>',
   cam: '<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.500" r="3.500"/>',
   games: '<path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C6 9 6 3 9 3s3 6 3 6 0-6 3-6 3 6-3 6"/>', me: '<circle cx="12" cy="8" r="4.500"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',
   host: '<path d="M4 17C5 9 9 4 14 4c4 0 5 4 6 8M3 17h15v4H3z"/><circle cx="20" cy="14" r="2"/>', x: '<path d="M5 5l14 14M19 5 5 19"/>', back: '<path d="m15 4-8 8 8 8"/>', dice: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01"/>',
+  note: '<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>', mute: '<path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/>', skip: '<path d="m5 4 10 8-10 8zM19 5v14"/>',
   check: '<path d="m4 13 5 5L20 6"/>', pause: '<path d="M8 4v16M16 4v16"/>', go: '<path d="m7 4 13 8-13 8z"/>', plus: '<path d="M12 4v16M4 12h16"/>', minus: '<path d="M4 12h16"/>', stop: '<rect x="5" y="5" width="14" height="14" rx="3"/>',
   del: '<path d="M21 5H9l-6 7 6 7h12zM12 9l6 6M18 9l-6 6"/>', hand: '<path d="M7 12V6a1.6 1.6 0 0 1 3.200 0v5V4a1.6 1.6 0 0 1 3.200 0v7V5.500a1.6 1.6 0 0 1 3.200 0V13l1.400-2a1.700 1.700 0 0 1 3 1.600L18 18c-1 2-2.500 3-5 3-4 0-6-2.500-6-6z"/>', up: '<path d="m5 15 7-7 7 7"/>', down: '<path d="m5 9 7 7 7-7"/>', qr: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v6h-6v-2"/>',
   duel: '<path d="M4 3l11 11M20 3 9 14M4 3v3l9 9M20 3v3l-9 9M6 13l5 5M18 13l-5 5M7 17l-4 4M17 17l4 4"/>', undo: '<path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/>', cal: '<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>',

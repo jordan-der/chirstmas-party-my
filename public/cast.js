@@ -231,8 +231,8 @@ export function createCast(root, { on = () => {} } = {}) {
       if (!s || !between(s) || !s.players.length) return;
       stop(); yam.stop(); for (const a of [...actors.values()]) a.end();
       box = el("cast-photo"); air.append(box);
-      const people = s.players.slice(0, 40), rows = people.length > 24 ? 4 : people.length > 12 ? 3 : people.length > 5 ? 2 : 1, per = Math.ceil(people.length / rows), group = el("cast-group");
-      group.style.setProperty("--face", `${Math.min(38, 62 / rows, 150 / per)}cqh`);
+      const people = s.players.slice(0, 40), size = (r) => Math.min(62, 72 / r, 165 / Math.ceil(people.length / r)), rows = [1, 2, 3, 4].reduce((a, b) => (size(b) > size(a) ? b : a)), per = Math.ceil(people.length / rows), group = el("cast-group");
+      group.style.setProperty("--face", `${size(rows)}cqh`);
       for (let r = 0; r < rows; r++) { const line = el("cast-line"); for (const p of people.slice(r * per, (r + 1) * per)) { const one = el("cast-face"), i = el("", "", "img"); i.alt = ""; i.src = characterURI(p.char, "happy"); i.dataset.char = p.char; one.append(i, el("", p.name, "span")); line.append(one); } group.append(line); }
       const count = el("cast-count"), title = words("cast-title", { zh: "圣诞快乐！", en: `Merry Christmas ${new Date().getFullYear()}` });
       box.append(title, group, count);
@@ -240,7 +240,7 @@ export function createCast(root, { on = () => {} } = {}) {
       say("3"); on("photoCount", { n: 3 });
       timers = [setTimeout(() => { say("2"); on("photoCount", { n: 2 }); }, 1000), setTimeout(() => { say("1"); on("photoCount", { n: 1 }); }, 2000),
         setTimeout(() => {
-          count.remove(); on("photo", {}); box.append(el("cast-flash")); const cheese = words("cast-cheese", { zh: "茄子！", en: "Cheese!" }); box.append(cheese); timers.push(setTimeout(() => cheese.remove(), 1500));
+          count.remove(); on("photo", {}); box.append(el("cast-flash")); const cheese = words("cast-cheese", { zh: "茄子！", en: "Cheese!" }); box.append(cheese); title.style.visibility = "hidden"; timers.push(setTimeout(() => { cheese.remove(); title.style.visibility = ""; }, 1500));
           box.querySelectorAll("img").forEach((i, k) => { i.src = characterURI(i.dataset.char, ["cheer", "happy", "wave", "laugh", "love"][k % 5]); });
         }, 3000), setTimeout(stop, 14000)];
     } };

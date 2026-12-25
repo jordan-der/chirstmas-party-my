@@ -5,6 +5,7 @@ import { shuffle, clean } from "./util.js";
 import * as Score from "./scoring.js";
 import * as Line from "./lineup.js";
 import { suggestions } from "../public/suggest.js";
+import { TRACKS, MIXES, USUAL } from "../public/tracks.js";
 
 const PLAYABLE = games.filter((g) => TYPES[g.type]);
 const card = (g) => ({ id: g.id, name: g.name, nameZh: g.nameZh, icon: g.icon, tagline: g.tagline, taglineZh: g.taglineZh,
@@ -30,6 +31,8 @@ export const QUESTION = {
 const between = (v, lo, hi) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n > 0 ? Math.min(hi, Math.max(lo, n)) : undefined; };
 
 class Aborted extends Error {}
+const VOICE = { lang: "both", rate: 1, volume: 1 };
+const READ_MS = 40000; // the longest the TV's voice may stop the clock
 
 /** One party. Holds every connection, profile and score, and runs one game at a time. */
 export class Room {
@@ -90,7 +93,9 @@ export class Room {
   // ---------- connections ----------
 
   send(ws, msg) { try { ws.send(JSON.stringify(msg)); } catch { this.sockets.delete(ws); } }
-  toTV(msg) { for (const [ws, c] of this.sockets) if (c.role === "tv") this.send(ws, msg); }
+  /** To every board. The control window gets only words for the host. */
+  toTV(msg) { for (const [ws, c] of this.sockets) if (c.role === "tv" && (c.kind !== "control" || msg.t === "toast")) this.send(ws, msg); }
+  tvs(kind) { return [...this.sockets.values()].filter((c) => c.role === "tv" && c.kind === kind).length; }
   toPlayer(pid, msg) { for (const [ws, c] of this.sockets) if (c.pid === pid) this.send(ws, msg); }
   online(pid) { for (const c of this.sockets.values()) if (c.pid === pid) return true; return false; }
   playerBySecret(secret) { return secret && Object.values(this.s.players).find((p) => p.secret === secret); }
@@ -102,8 +107,15 @@ export class Room {
     if (m.t === "tv") {
       if (!this.s.tvKey) { this.s.tvKey = String(m.key).slice(0, 64); this.save(); }
       if (m.key !== this.s.tvKey) return this.send(ws, { t: "denied" });
-      this.mark(ws, { role: "tv" });
+      // A laptop may also open the controls, or a small copy of the board inside them.
+      this.mark(ws, { role: "tv", kind: ["control", "mirror"].includes(m.kind) ? m.kind : undefined });
       return this.sync();
+    }
+    // The voice on the TV: which voices the laptop has, and when it starts and stops reading a step.
+    if (m.t === "voice") {
+      if (c.role !== "tv" || c.kind) return; // only a real board has a voice
+      if (m.names) { this.mark(ws, { voices: { en: clean(m.names.en, 80), zh: clean(m.names.zh, 80) } }); return this.syncSoon(); }
+      return m.on ? this.reading(m.step) : this.readDone(m.step);
     }
     // A laptop that lost its key asks for this party back; the host says yes on their phone.
     if (m.t === "tvAsk") {
@@ -247,13 +259,21 @@ export class Room {
       case "pause": return this.togglePause();
       case "hide": if (this.live) { this.live.hidden = !this.live.hidden; this.sync(); } return;
       case "stop": return this.stopGame();
-      case "more": { const l = this.live; if (l?.deadline && l.arm) { l.deadline += 15000; l.seconds += 15; if (!l.pausedAt) l.arm(); this.sync(); } return; }
+      case "more": { const l = this.live; if (l?.deadline && l.arm) { l.deadline += 15000; l.seconds += 15; if (!l.pausedAt && !l.readingAt) l.arm(); this.sync(); } return; }
       case "lineAdd": case "lineTop": if (this.catalog().some((g) => g.id === m.game)) (m.cmd === "lineAdd" ? Line.add : Line.first)(this.s, m.game); break;
       case "lineOut": Line.remove(this.s, m.game); break;
       case "lineMove": Line.move(this.s, m.game, Number(m.by) || 0, this.run?.def?.id); break;
       case "lineClear": this.s.lineup = Line.lineup(this.s).filter((e) => e.id === this.run?.def?.id); break;
       case "lineNext": { const e = this.waiting()[0]; return e && this.startGame(e.id); }
       case "lineBoard": if (!this.run) this.show({ screen: "lineup" }); break;
+      case "voice": {
+        const v = (this.s.voice = { ...VOICE, ...this.s.voice });
+        if (["both", "en", "zh", "off"].includes(m.lang)) v.lang = m.lang;
+        if ([0.85, 1, 1.2].includes(m.rate)) v.rate = m.rate;
+        if (m.volume >= 0 && m.volume <= 1) v.volume = m.volume;
+        break;
+      }
+      case "say": return this.toTV({ t: "say" });
       case "requests": this.s.requests = this.s.requests === false; break;
       case "tvAnswer":
         for (const [ws, c] of this.sockets) if (c.asking) { this.mark(ws, { asking: false }); this.send(ws, m.yes ? { t: "tvKey", key: this.s.tvKey } : { t: "denied" }); }
@@ -263,6 +283,14 @@ export class Room {
         if (!this.run) for (const ws of this.sockets.keys()) this.send(ws, { t: "photo" });
         return;
       case "emotes": this.s.emotes = this.s.emotes === false; break;
+      case "sound": { // music and effects on the TV: only what is named changes
+        const o = (this.s.sound = { ...USUAL, ...this.s.sound }), level = (v) => Math.min(10, Math.max(0, Math.round(Number(v)) || 0));
+        if ([...TRACKS, ...MIXES].some((x) => x.id === m.music)) { if (o.music !== "off") o.last = o.music; o.music = m.music; }
+        for (const k of ["level", "fx"]) if (k in m) o[k] = level(m[k]);
+        if ("games" in m) o.games = !!m.games;
+        if (m.skip) o.skip++;
+        break;
+      }
       case "family": this.s.family = !this.s.family; break;
       case "board": if (!this.run) this.show({ screen: "board" }); break;
       case "awards": if (!this.run) this.show({ screen: "awards", awards: this.awards() }); break;
@@ -357,7 +385,10 @@ export class Room {
     const extra = (c.extra ?? []).filter((item) => def.type !== "choice" || item.options).map((item) => (typeof item === "string" ? { word: item, mine: true } : { ...item, mine: true }));
     return { ...def, options, content: c.onlyMine && extra.length ? extra : [...extra, ...(def.content ?? [])] };
   }
-  toHost(msg) { this.toTV(msg); if (this.s.hostId) this.toPlayer(this.s.hostId, msg); }
+  toHost(msg) {
+    if (this.tvs("control")) { for (const [ws, c] of this.sockets) if (c.kind === "control") this.send(ws, msg); } else this.toTV(msg);
+    if (this.s.hostId) this.toPlayer(this.s.hostId, msg);
+  }
 
   async startBallot() {
     if (this.run) return;
@@ -523,7 +554,7 @@ export class Room {
     return new Promise((resolve, reject) => {
       let timer;
       const live = { ...fields, step: (++this.stepNo), startedAt: Date.now(), deadline: Date.now() + seconds * 1000, seconds };
-      const end = (fn) => (v) => { clearTimeout(timer); live.finish = live.skip = live.abort = () => {}; live.onAct = undefined; fn(v); };
+      const end = (fn) => (v) => { clearTimeout(timer); clearTimeout(live.readTimer); live.finish = live.skip = live.abort = () => {}; live.onAct = undefined; fn(v); };
       live.finish = live.skip = end(resolve);
       live.hold = () => clearTimeout(timer);
       live.abort = end(() => reject(new Aborted()));
@@ -536,9 +567,37 @@ export class Room {
     });
   }
 
+  /** The clock of a step stands still while the TV reads it aloud. Answers already count. */
+  reading(step) {
+    const l = this.live;
+    if (!l?.arm || l.step !== step || l.noPause || l.pausedAt || l.readingAt || l.read) return;
+    l.readingAt = Date.now(); l.read = true; // once a step, so reading again never adds time
+    l.hold();
+    l.readTimer = setTimeout(() => this.readDone(step), READ_MS);
+    this.sync();
+  }
+  readDone(step) {
+    const l = this.live;
+    if (l?.step !== step || !l.readingAt) return;
+    const gap = Date.now() - l.readingAt;
+    clearTimeout(l.readTimer);
+    l.readingAt = null;
+    // After the rules only a moment is left to get ready. A question gets its whole time.
+    if (l.screen === "intro") l.deadline = Math.max(l.deadline, Date.now() + 4200);
+    else { l.deadline += gap; l.startedAt += gap * 0.9; } // see `took`
+    if (!l.pausedAt) l.arm();
+    this.sync();
+  }
+  /** How long an answer took. Time while the voice reads counts for a tenth: hardly any points, but the first is still first. */
+  took(l) {
+    const now = Date.now();
+    return Math.round(l.readingAt ? l.readingAt - l.startedAt + (now - l.readingAt) / 10 : now - l.startedAt);
+  }
+
   togglePause() {
     const l = this.live;
     if (!l?.arm || l.noPause) return;
+    this.readDone(l.step);
     if (l.pausedAt) {
       const gap = Date.now() - l.pausedAt;
       l.deadline += gap; l.startedAt += gap; l.pausedAt = null; l.arm();
@@ -564,16 +623,17 @@ export class Room {
     const now = Date.now();
     const base = {
       t: "state", now, players, hostId: this.s.hostId, family: this.s.family, double: !!this.s.double, running: !!this.run,
-      screen: l?.screen ?? "lobby", off: Object.keys(this.s.custom).filter((id) => this.s.custom[id].off), step: l?.step ?? 0, left: l?.deadline ? l.deadline - (l.pausedAt ?? now) : null, seconds: l?.seconds,
+      screen: l?.screen ?? "lobby", off: Object.keys(this.s.custom).filter((id) => this.s.custom[id].off), step: l?.step ?? 0, left: l?.deadline ? l.deadline - (l.pausedAt ?? l.readingAt ?? now) : null, reading: !!l?.readingAt, voice: { ...VOICE, ...this.s.voice }, voices: [...this.sockets.values()].find((x) => x.voices)?.voices, seconds: l?.seconds,
       paused: !!l?.pausedAt, game: l?.game ?? (this.run?.def && card(this.run.def)), playing: this.run ? [...this.run.players] : [],
-      choices: l?.choices, votes: l?.votes, rows: l?.rows, awards: l?.awards, cheers: this.s.emotes !== false, emotes: this.s.emotes !== false, lineup: this.waiting(), requests: this.s.requests !== false, asked: this.run?.asked?.filter((x) => this.s.players[x]) ?? [], loves: this.s.loves ?? {}, played: this.s.played, last: this.s.played.at(-1) ?? null, suggest: this.suggest(), unit: l?.unit, wasDouble: l?.double,
+      choices: l?.choices, votes: l?.votes, rows: l?.rows, awards: l?.awards, cheers: this.s.emotes !== false, emotes: this.s.emotes !== false, sound: this.s.sound, lineup: this.waiting(), requests: this.s.requests !== false, asked: this.run?.asked?.filter((x) => this.s.players[x]) ?? [], loves: this.s.loves ?? {}, played: this.s.played, last: this.s.played.at(-1) ?? null, suggest: this.suggest(), unit: l?.unit, wasDouble: l?.double,
       won: l?.won, duel: this.run?.duel, rivals: Score.rivalries(this.s), duelGames: this.duelCatalog().map((g) => g.id),
       challenges: Score.openDuels(this.s, now).map((d) => ({ ...d, left: d.status === "asked" ? d.at + Score.ASK_MS - now : null })),
     };
+    const controls = this.tvs("control"), boards = this.tvs(undefined);
     for (const [ws, c] of this.sockets) {
       // Drawings are large, so each laptop gets them once a step.
       const seen = l?.tv?.art && c.art === l.step; if (c.role === "tv") c.art = l?.step;
-      if (c.role === "tv") this.send(ws, { ...base, tv: seen ? { ...l.tv, art: undefined } : l?.tv, hidden: !!l?.hidden, judge: l?.judge, custom: this.s.custom });
+      if (c.role === "tv") this.send(ws, { ...base, controls, boards, tv: c.kind === "control" ? undefined : seen ? { ...l.tv, art: undefined } : l?.tv, hidden: !!l?.hidden, judge: l?.judge, custom: this.s.custom });
       else if (c.role === "phone") {
         const host = !!c.pid && c.pid === this.s.hostId;
         const inGame = this.run?.players.has(c.pid);
@@ -628,7 +688,6 @@ class Game {
   async ask({ tv, phone, rest, seconds, who, check = (v) => v, change = false, crowd = false, clock = false }) {
     const asked = new Set(who ?? this.phones);
     const got = new Map();
-    const started = Date.now();
     const waiting = () => [...asked].filter((pid) => !got.has(pid) && (crowd || this.run.players.has(pid)) && this.room.online(pid));
     const allIn = () => got.size > 0 && waiting().length === 0;
     let live;
@@ -639,7 +698,7 @@ class Game {
       if (!asked.has(pid) || (got.has(pid) && !change)) return;
       const ok = check(v, pid);
       if (ok === undefined) return this.room.toPlayer(pid, { t: "nope" });
-      got.set(pid, { v: ok, ms: Date.now() - started });
+      got.set(pid, { v: ok, ms: this.room.took(live) });
       live.tv.answered = [...got.keys()];
       this.room.syncSoon();
       if (!change && allIn()) setTimeout(live.finish, 500);
