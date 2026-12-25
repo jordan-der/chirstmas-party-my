@@ -5042,45 +5042,6 @@ var init_games = __esm({
         cat: "quiz"
       },
       {
-        id: "yam-seng",
-        name: "Santa's Yam Seng",
-        nameZh: "\u5723\u8BDE\u996E\u80DC",
-        type: "room",
-        icon: "\u{1F942}",
-        tagline: "Longest yaaaaaaam wins the toast",
-        rules: [
-          "Take one deep breath",
-          "Shout Yaaaaam... and hold it",
-          "Longest before Seng! wins"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "crazy",
-          "funny",
-          "active",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "One by one or table against table. No alcohol needed; any drink or none will do. The TV can show a stopwatch.",
-        taglineZh: "\u558A\u5F97\u6700\u957F\u7684\u4EBA\u8D62",
-        rulesZh: [
-          "\u6DF1\u6DF1\u5438\u4E00\u53E3\u6C14",
-          "\u5927\u558A\u996E\u2026\u2026\u4E0D\u8981\u505C",
-          "\u558A\u201C\u80DC\u201D\u4E4B\u524D\u6700\u957F\u7684\u8D62"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
         id: "doodle-lah",
         name: "Santa's Holiday Doodle",
         nameZh: "\u5723\u8BDE\u5927\u9A6C\u4F60\u753B\u6211\u731C",
@@ -5473,25 +5434,23 @@ var init_games = __esm({
         id: "malaysian-charades",
         name: "Santa Goes Local Charades",
         nameZh: "\u5723\u8BDE\u6BD4\u624B\u753B\u811A",
-        type: "room",
+        type: "act",
         icon: "\u{1F3AD}",
         tagline: "Santa tries Malaysian life, without a sound",
         rules: [
           "One person's phone shows a secret",
           "Act it out, no talking",
-          "First to shout it scores, with the actor"
+          "Everyone taps the answer on their phone"
         ],
         minPlayers: 4,
         tags: [
           "funny",
-          "local"
+          "local",
+          "posing"
         ],
         options: {
-          rounds: 4,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: true
+          rounds: 5,
+          seconds: 30
         },
         content: [
           "opening a durian\n\u5F00\u69B4\u83B2",
@@ -5517,7 +5476,7 @@ var init_games = __esm({
         rulesZh: [
           "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u4F1A\u663E\u793A\u79D8\u5BC6",
           "\u7528\u52A8\u4F5C\u6F14\uFF0C\u4E0D\u80FD\u8BF4\u8BDD",
-          "\u6700\u5148\u558A\u5BF9\u7684\u4EBA\u548C\u6F14\u7684\u4EBA\u90FD\u5F97\u5206"
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
         ],
         minutes: 6,
         ready: true,
@@ -5527,13 +5486,13 @@ var init_games = __esm({
         id: "ktv-hum",
         name: "KTV Hum",
         nameZh: "\u54FC\u6B4C\u731C\u66F2",
-        type: "room",
+        type: "act",
         icon: "\u{1F3A4}",
         tagline: "Hum it, no words allowed",
         rules: [
           "One person's phone shows a song",
           "Hum it, no words",
-          "First to shout the title scores, with the hummer"
+          "Everyone taps the answer on their phone"
         ],
         minPlayers: 3,
         tags: [
@@ -5542,11 +5501,8 @@ var init_games = __esm({
           "shows"
         ],
         options: {
-          rounds: 4,
-          seconds: 45,
-          judge: "host",
-          needs: [],
-          performer: true
+          rounds: 5,
+          seconds: 30
         },
         content: [
           "Jingle Bells\n\u94C3\u513F\u54CD\u53EE\u5F53",
@@ -5570,7 +5526,7 @@ var init_games = __esm({
         rulesZh: [
           "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u4F1A\u663E\u793A\u4E00\u9996\u6B4C",
           "\u54FC\u51FA\u6765\uFF0C\u4E0D\u80FD\u6709\u6B4C\u8BCD",
-          "\u6700\u5148\u558A\u5BF9\u6B4C\u540D\u7684\u4EBA\u548C\u54FC\u7684\u4EBA\u90FD\u5F97\u5206"
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
         ],
         minutes: 5,
         ready: true,
@@ -5661,44 +5617,6 @@ var init_games = __esm({
         cat: "bluff"
       },
       {
-        id: "radish-squat",
-        name: "Reindeer Squat",
-        nameZh: "\u9A6F\u9E7F\u8E72",
-        type: "room",
-        icon: "\u{1F98C}",
-        tagline: "Reindeer squat, reindeer squat, then who squats?",
-        rules: [
-          "Teams take a name, like Santa or Durian",
-          "Squat and chant, then call another team",
-          "Miss your turn and your team is out"
-        ],
-        minPlayers: 6,
-        tags: [
-          "easy",
-          "teams",
-          "active",
-          "animals"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 180,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Chant: Santa squat, Santa squat, after Santa squats, Durian squats! Suggested team names: Santa, Rudolph, Durian, Teh Tarik, Lion.",
-        taglineZh: "\u9A6F\u9E7F\u8E72\uFF0C\u9A6F\u9E7F\u8E72\uFF0C\u9A6F\u9E7F\u8E72\u5B8C\u8C01\u6765\u8E72\uFF1F",
-        rulesZh: [
-          "\u6BCF\u961F\u53D6\u540D\uFF0C\u4F8B\u5982\u5723\u8BDE\u8001\u4EBA\u6216\u69B4\u83B2",
-          "\u8FB9\u8E72\u8FB9\u558A\uFF0C\u518D\u70B9\u53E6\u4E00\u961F",
-          "\u63A5\u4E0D\u4E0A\uFF0C\u5168\u961F\u51FA\u5C40"
-        ],
-        minutes: 4,
-        ready: true,
-        cat: "move"
-      },
-      {
         id: "perfect-maggi",
         name: "Santa's Midnight Maggi",
         nameZh: "\u5723\u8BDE\u5BB5\u591C\u6CE1\u9762",
@@ -5731,47 +5649,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "race"
-      },
-      {
-        id: "toilet-paper-lion",
-        name: "Toilet Paper Reindeer Lion",
-        nameZh: "\u5395\u7EB8\u9A6F\u9E7F\u72EE",
-        type: "room",
-        icon: "\u{1F981}",
-        tagline: "Half lion, half Rudolph, all toilet paper",
-        rules: [
-          "Make teams and pick a volunteer each",
-          "Wrap them as a Christmas lion",
-          "They dance, then everyone votes"
-        ],
-        minPlayers: 6,
-        tags: [
-          "crazy",
-          "teams",
-          "active",
-          "local",
-          "animals"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "vote",
-          needs: [
-            "2 toilet rolls per team\n\u6BCF\u961F 2 \u5377\u5395\u7EB8"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u4E00\u534A\u72EE\u5B50\uFF0C\u4E00\u534A\u9C81\u9053\u592B\uFF0C\u5168\u8EAB\u5395\u7EB8",
-        rulesZh: [
-          "\u5206\u961F\uFF0C\u6BCF\u961F\u9009\u4E00\u4E2A\u4EBA",
-          "\u628A\u4ED6\u5305\u6210\u5723\u8BDE\u72EE\u5B50",
-          "\u4ED6\u8981\u8DF3\u821E\uFF0C\u7136\u540E\u5927\u5BB6\u6295\u7968"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "move"
+        cat: "memory"
       },
       {
         id: "lion-dance-steps",
@@ -7405,7 +7283,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "quiz"
+        cat: "memory"
       },
       {
         id: "badly-told-movies",
@@ -9941,7 +9819,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "quiz"
+        cat: "memory"
       },
       {
         id: "dont-bust-the-budget",
@@ -11431,7 +11309,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "race"
+        cat: "memory"
       },
       {
         id: "waiting-for-a-table",
@@ -11464,7 +11342,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "race"
+        cat: "memory"
       },
       {
         id: "where-are-we",
@@ -12055,548 +11933,30 @@ var init_games = __esm({
         ],
         minutes: 3,
         ready: true,
-        cat: "talk"
-      },
-      {
-        id: "forbidden-seven",
-        name: "Ho Ho Seven",
-        nameZh: "\u5475\u5475\u6570\u4E03",
-        type: "room",
-        icon: "7\uFE0F\u20E3",
-        tagline: "Do not say seven. Say Ho Ho Ho",
-        rules: [
-          "Count up around the circle",
-          "For any 7 or multiple of 7, say Ho Ho Ho",
-          "Say the number by mistake and you are out"
-        ],
-        minPlayers: 4,
-        tags: [
-          "competitive",
-          "talking",
-          "seated"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 150,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "1, 2, 3, 4, 5, 6, Ho Ho Ho, 8 ... 14, 17, 21, 27 and 28 are all Ho Ho Ho. Go faster every round.",
-        taglineZh: "\u4E0D\u80FD\u8BF4\u4E03\uFF0C\u8981\u8BF4 Ho Ho Ho",
-        rulesZh: [
-          "\u56F4\u6210\u4E00\u5708\u8F6E\u6D41\u6570\u6570",
-          "\u9047\u5230 7 \u6216 7 \u7684\u500D\u6570\u5C31\u558A Ho Ho Ho",
-          "\u4E0D\u5C0F\u5FC3\u8BF4\u51FA\u6570\u5B57\u5C31\u51FA\u5C40"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "talk"
-      },
-      {
-        id: "three-gardens",
-        name: "Santa's Three Gardens",
-        nameZh: "\u5723\u8BDE\u901B\u4E09\u56ED",
-        type: "room",
-        icon: "\u{1F333}",
-        tagline: "Santa's workshop, zoo, or pasar malam?",
-        rules: [
-          "The caller names a place",
-          "Take turns naming one thing you find there",
-          "Repeat or freeze and you are out"
-        ],
-        minPlayers: 4,
-        tags: [
-          "easy",
-          "talking",
-          "seated",
-          "local",
-          "childhood"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 150,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Classic chant: \u661F\u671F\u5929,\u901B\u4E09\u56ED. Traditional three: fruit garden, vegetable garden, zoo. Extra places: pasar malam, dim sum shop, Santa's workshop, the mall, Grandma's kitchen.",
-        taglineZh: "\u5723\u8BDE\u5DE5\u5382\u3001\u52A8\u7269\u56ED\u8FD8\u662F\u591C\u5E02\uFF1F",
-        rulesZh: [
-          "\u4E3B\u6301\u4EBA\u8BF4\u4E00\u4E2A\u5730\u65B9",
-          "\u8F6E\u6D41\u8BF4\u4E00\u6837\u90A3\u91CC\u6709\u7684\u4E1C\u897F",
-          "\u91CD\u590D\u6216\u63A5\u4E0D\u4E0A\u5C31\u51FA\u5C40"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "talk"
-      },
-      {
-        id: "one-two-jus",
-        name: "Christmas One Two Jus",
-        nameZh: "\u5723\u8BDE\u526A\u5200\u77F3\u5934\u5E03",
-        type: "room",
-        icon: "\u270C\uFE0F",
-        tagline: "Losers become your cheering reindeer",
-        rules: [
-          "Pair up and play one two jus",
-          "Losers cheer behind the winner",
-          "Two big cheering lines meet in the final"
-        ],
-        minPlayers: 4,
-        tags: [
-          "competitive",
-          "active",
-          "local",
-          "childhood",
-          "animals"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u8F93\u7684\u4EBA\u53D8\u6210\u4F60\u7684\u5566\u5566\u961F\u9A6F\u9E7F",
-        rulesZh: [
-          "\u4E24\u4EBA\u4E00\u7EC4\u731C\u62F3",
-          "\u8F93\u7684\u4EBA\u6392\u5728\u8D62\u5BB6\u540E\u9762\u52A0\u6CB9",
-          "\u6700\u540E\u4E24\u6761\u957F\u9F99\u51B3\u8D5B"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "pepsi-cola",
-        name: "Elf Stomp Pepsi Cola",
-        nameZh: "\u7CBE\u7075\u8E29\u811A\u5927\u6218",
-        type: "room",
-        icon: "\u{1F964}",
-        tagline: "The recess game, now in Christmas socks",
-        rules: [
-          "Stand in a circle, chant, jump back",
-          "Take turns: one jump to step on a foot",
-          "Stepped on? You are out"
-        ],
-        minPlayers: 3,
-        tags: [
-          "competitive",
-          "active",
-          "food",
-          "childhood",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 150,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Shoes off or soft shoes, and clear the floor first.",
-        taglineZh: "\u4E0B\u8BFE\u73A9\u7684\u6E38\u620F\uFF0C\u8FD9\u6B21\u7A7F\u5723\u8BDE\u889C",
-        rulesZh: [
-          "\u56F4\u6210\u5708\uFF0C\u558A\u53E3\u53F7\uFF0C\u5F80\u540E\u8DF3",
-          "\u8F6E\u6D41\u8DF3\u4E00\u6B65\uFF0C\u8E29\u522B\u4EBA\u7684\u811A",
-          "\u88AB\u8E29\u5230\u5C31\u51FA\u5C40"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "chopstick-relay",
-        name: "Chopstick Snowball Relay",
-        nameZh: "\u7B77\u5B50\u5939\u96EA\u7403",
-        type: "room",
-        icon: "\u{1F962}",
-        tagline: "Cotton snowballs first, dignity later",
-        rules: [
-          "Use chopsticks to move cotton snowballs",
-          "One bowl to the other, then tag a friend",
-          "Most moved in the time wins"
-        ],
-        minPlayers: 4,
-        tags: [
-          "competitive",
-          "teams",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "Chopsticks\n\u7B77\u5B50",
-            "2 bowls per team\n\u6BCF\u961F 2 \u4E2A\u7897",
-            "Cotton balls\n\u68C9\u82B1\u7403"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u5148\u5939\u96EA\u7403\uFF0C\u9762\u5B50\u7B49\u4E00\u4E0B\u518D\u8BF4",
-        rulesZh: [
-          "\u7528\u7B77\u5B50\u5939\u68C9\u82B1\u96EA\u7403",
-          "\u4ECE\u4E00\u4E2A\u7897\u5939\u5230\u53E6\u4E00\u4E2A\uFF0C\u518D\u6362\u4EBA",
-          "\u65F6\u95F4\u5185\u5939\u6700\u591A\u7684\u8D62"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "orange-chin-pass",
-        name: "Christmas Orange Chin Pass",
-        nameZh: "\u4E0B\u5DF4\u4F20\u5723\u8BDE\u67D1",
-        type: "room",
-        icon: "\u{1F34A}",
-        tagline: "No hands, just chins",
-        rules: [
-          "Stand in a line, orange under your chin",
-          "Pass it down the line, no hands",
-          "Drop it and start again; first team wins"
-        ],
-        minPlayers: 6,
-        tags: [
-          "crazy",
-          "teams",
-          "active",
-          "food"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "1 mandarin orange per team\n\u6BCF\u961F 1 \u4E2A\u67D1"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u4E0D\u80FD\u7528\u624B\uFF0C\u53EA\u80FD\u7528\u4E0B\u5DF4",
-        rulesZh: [
-          "\u6392\u6210\u4E00\u6392\uFF0C\u67D1\u5939\u5728\u4E0B\u5DF4",
-          "\u4E00\u4E2A\u4F20\u4E00\u4E2A\uFF0C\u4E0D\u80FD\u7528\u624B",
-          "\u6389\u4E86\u91CD\u6765\uFF0C\u6700\u5148\u4F20\u5B8C\u7684\u961F\u8D62"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "batu-seremban",
-        name: "Jingle Batu Seremban",
-        nameZh: "\u5723\u8BDE\u629B\u77F3\u5B50",
-        type: "room",
-        icon: "\u26AA",
-        tagline: "Can your hands still remember?",
-        rules: [
-          "Throw one up, grab from the floor, catch",
-          "Pick one, then two, then more",
-          "Longest without dropping wins"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "local",
-          "childhood"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "5 small stones, bean bags or wrapped sweets\n5 \u7C92\u5C0F\u77F3\u5934\u3001\u5C0F\u6C99\u5305\u6216\u7CD6\u679C"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u4F60\u7684\u624B\u8FD8\u8BB0\u5F97\u600E\u4E48\u73A9\u5417\uFF1F",
-        rulesZh: [
-          "\u629B\u4E00\u7C92\uFF0C\u6293\u5730\u4E0A\u7684\uFF0C\u518D\u63A5\u4F4F",
-          "\u5148\u6293\u4E00\u7C92\uFF0C\u518D\u4E24\u7C92\uFF0C\u8D8A\u6765\u8D8A\u591A",
-          "\u6491\u6700\u4E45\u6CA1\u6389\u7684\u8D62"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "tongue-twister",
-        name: "Santa's Tongue Twister",
-        nameZh: "\u5723\u8BDE\u7ED5\u53E3\u4EE4",
-        type: "room",
-        icon: "\u{1F445}",
-        tagline: "Say it fast, say it wrong, everybody happy",
-        rules: [
-          "One person's phone shows a twister",
-          "Say it three times, fast",
-          "The host picks who did it best"
-        ],
-        minPlayers: 2,
-        tags: [
-          "crazy",
-          "funny",
-          "talking",
-          "seated",
-          "childhood"
-        ],
-        options: {
-          rounds: 5,
-          seconds: 30,
-          judge: "host",
-          needs: [],
-          performer: true
-        },
-        content: [
-          "\u56DB\u662F\u56DB\uFF0C\u5341\u662F\u5341\uFF0C\u5341\u56DB\u662F\u5341\u56DB\uFF0C\u56DB\u5341\u662F\u56DB\u5341 (s\xEC sh\xEC s\xEC, sh\xED sh\xEC sh\xED)",
-          "\u5403\u8461\u8404\u4E0D\u5410\u8461\u8404\u76AE (ch\u012B p\xFA tao b\xF9 t\u01D4 p\xFA tao p\xED)",
-          "\u5165\u5B9E\u9A8C\u5BA4\u63FF\u7D27\u6025\u63A3 (Cantonese)",
-          "She sells satay sticks beside the sea",
-          "Red lorry, yellow lorry",
-          "Santa's sleigh slides on slippery sambal",
-          "Six thick sticks of sticky satay",
-          "\u7EA2\u51E4\u51F0\uFF0C\u7C89\u51E4\u51F0\uFF0C\u7C89\u7EA2\u51E4\u51F0 (h\xF3ng f\xE8ng hu\xE1ng)",
-          "Uncle's kopi, copper kopi cup",
-          "Fresh fried fish balls, five for five"
-        ],
-        taglineZh: "\u8BF4\u5F97\u5FEB\uFF0C\u8BF4\u5F97\u9519\uFF0C\u5927\u5BB6\u90FD\u5F00\u5FC3",
-        rulesZh: [
-          "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u4F1A\u663E\u793A\u7ED5\u53E3\u4EE4",
-          "\u5FEB\u901F\u8BF4\u4E09\u6B21",
-          "\u4E3B\u6301\u4EBA\u9009\u8BF4\u5F97\u6700\u597D\u7684"
-        ],
-        minutes: 5,
-        ready: true,
-        cat: "talk"
-      },
-      {
-        id: "broken-telephone",
-        name: "Santa's Broken Telephone",
-        nameZh: "\u5723\u8BDE\u4F20\u8BDD\u6E38\u620F",
-        type: "room",
-        icon: "\u260E\uFE0F",
-        tagline: "Starts as gossip, ends as nonsense",
-        rules: [
-          "Make two lines; the first reads a sentence",
-          "Whisper it down the line, once only",
-          "Closest at the end wins"
-        ],
-        minPlayers: 8,
-        tags: [
-          "crazy",
-          "funny",
-          "teams",
-          "talking",
-          "seated",
-          "childhood"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: true
-        },
-        content: [
-          "Auntie May's cat ate the turkey, so tonight we are having bak kut teh\n\u963FMay\u5B89\u5A23\u7684\u732B\u5403\u4E86\u706B\u9E21\uFF0C\u6240\u4EE5\u4ECA\u665A\u5403\u8089\u9AA8\u8336",
-          "Santa parked at the wrong gate and Uncle Lim wants a new flower pot\n\u5723\u8BDE\u8001\u4EBA\u505C\u9519\u95E8\u53E3\uFF0C\u6797\u5B89\u54E5\u8981\u4ED6\u8D54\u4E00\u4E2A\u82B1\u76C6",
-          "Buy six kopi peng, two less sugar, one no ice, and do not tell Mum\n\u4E70\u516D\u676F\u51B0\u5496\u5561\uFF0C\u4E24\u676F\u5C11\u7CD6\uFF0C\u4E00\u676F\u8D70\u51B0\uFF0C\u4E0D\u8981\u544A\u8BC9\u5988\u5988",
-          "Rudolph got a saman in Bangsar because his nose was too bright\n\u9C81\u9053\u592B\u5728\u5B5F\u6C99\u88AB\u6284\u724C\uFF0C\u56E0\u4E3A\u9F3B\u5B50\u592A\u4EAE"
-        ],
-        note: "Performer mode shows the sentence to one person. Read the final version aloud next to the original.",
-        taglineZh: "\u5F00\u5934\u662F\u516B\u5366\uFF0C\u7ED3\u5C3E\u662F\u5E9F\u8BDD",
-        rulesZh: [
-          "\u5206\u4E24\u6392\uFF0C\u7B2C\u4E00\u4E2A\u4EBA\u770B\u53E5\u5B50",
-          "\u5C0F\u58F0\u4F20\u4E0B\u53BB\uFF0C\u53EA\u80FD\u8BF4\u4E00\u6B21",
-          "\u6700\u540E\u6700\u63A5\u8FD1\u539F\u53E5\u7684\u8D62"
-        ],
-        minutes: 5,
-        ready: true,
-        cat: "talk"
-      },
-      {
-        id: "lion-dance-freeze",
-        name: "Jingle Lion Freeze",
-        nameZh: "\u5723\u8BDE\u821E\u72EE\u5B9A\u683C",
-        type: "room",
-        icon: "\u{1F941}",
-        tagline: "Dance with the drum, freeze with the drum",
-        rules: [
-          "Dance like a lion while the drum plays",
-          "Freeze the moment it stops",
-          "Anyone still moving is out"
-        ],
-        minPlayers: 3,
-        tags: [
-          "easy",
-          "music",
-          "active",
-          "local",
-          "animals",
-          "shows"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "The TV should play a drum beat and stop it at random moments every 6 to 15 seconds.",
-        taglineZh: "\u8DDF\u7740\u9F13\u58F0\u8DF3\uFF0C\u8DDF\u7740\u9F13\u58F0\u505C",
-        rulesZh: [
-          "\u9F13\u58F0\u54CD\u5C31\u50CF\u72EE\u5B50\u4E00\u6837\u8DF3",
-          "\u9F13\u58F0\u4E00\u505C\u5C31\u522B\u52A8",
-          "\u8FD8\u5728\u52A8\u7684\u4EBA\u51FA\u5C40"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "music"
-      },
-      {
-        id: "santa-says",
-        name: "Boss Santa Says",
-        nameZh: "\u5723\u8BDE\u8001\u677F\u8BF4",
-        type: "room",
-        icon: "\u{1F9D1}\u200D\u{1F4BC}",
-        tagline: "Only if the boss says so",
-        rules: [
-          "The host gives orders",
-          "Obey only if it starts with Boss says",
-          "Get caught and you sit down"
-        ],
-        minPlayers: 3,
-        tags: [
-          "easy",
-          "active",
-          "childhood"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Ideas: Boss says fan the satay; pull teh tarik; Boss says pose like Santa; work overtime (nobody moves).",
-        taglineZh: "\u8001\u677F\u8BF4\u4E86\u624D\u7B97",
-        rulesZh: [
-          "\u4E3B\u6301\u4EBA\u4E0B\u6307\u4EE4",
-          "\u6709\u201C\u8001\u677F\u8BF4\u201D\u624D\u53EF\u4EE5\u505A",
-          "\u505A\u9519\u5C31\u5750\u4E0B"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "zodiac-line-up",
-        name: "Pull the Sleigh in Zodiac Order",
-        nameZh: "\u751F\u8096\u62C9\u96EA\u6A47",
-        type: "room",
-        icon: "\u{1F409}",
-        tagline: "Line up by animal, no talking",
-        rules: [
-          "Line up in zodiac order, Rat to Pig",
-          "No talking; act out your animal",
-          "Everyone in the right place scores"
-        ],
-        minPlayers: 5,
-        tags: [
-          "teams",
-          "active",
-          "animals",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Order: Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog, Pig. The TV shows it only at the end.",
-        taglineZh: "\u6309\u751F\u8096\u6392\u961F\uFF0C\u4E0D\u80FD\u8BF4\u8BDD",
-        rulesZh: [
-          "\u6309\u751F\u8096\u4ECE\u9F20\u5230\u732A\u6392\u597D",
-          "\u4E0D\u80FD\u8BF4\u8BDD\uFF0C\u7528\u52A8\u4F5C\u6F14\u4F60\u7684\u751F\u8096",
-          "\u7AD9\u5BF9\u4F4D\u7F6E\u7684\u90FD\u5F97\u5206"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "scavenger-dash",
-        name: "Santa Forgot Something!",
-        nameZh: "\u5723\u8BDE\u5BFB\u5B9D\u5FEB\u8DD1",
-        type: "room",
-        icon: "\u{1F3C3}",
-        tagline: "First back with the thing wins",
-        rules: [
-          "The TV names something to find",
-          "Bring it to the host",
-          "First one back scores"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "active"
-        ],
-        options: {
-          rounds: 5,
-          seconds: 45,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Things to show: something red; a slipper that is not yours; a receipt; medicated oil or balm; a plastic bag inside a plastic bag; something gold; a RM5 note; something with a lucky 8; a reusable shopping bag; a packet of tissue.",
-        taglineZh: "\u6700\u5FEB\u627E\u56DE\u6765\u7684\u8D62",
-        rulesZh: [
-          "\u7535\u89C6\u8BF4\u8981\u627E\u4EC0\u4E48",
-          "\u62FF\u6765\u7ED9\u4E3B\u6301\u4EBA",
-          "\u7B2C\u4E00\u4E2A\u56DE\u6765\u7684\u5F97\u5206"
-        ],
-        minutes: 6,
-        ready: true,
-        cat: "move"
+        cat: "act"
       },
       {
         id: "dont-say-it",
         name: "Santa's Forbidden Word",
         nameZh: "\u4E0D\u80FD\u8BF4\u7684\u5723\u8BDE\u8BCD",
-        type: "room",
+        type: "act",
         icon: "\u{1F64A}",
         tagline: "Describe it without the obvious words",
         rules: [
           "One person's phone shows a secret word",
           "Describe it without saying any part of it",
-          "First to shout it scores, with the speaker"
+          "Everyone taps the answer on their phone"
         ],
         minPlayers: 4,
         tags: [
           "easy",
           "talking",
-          "seated",
-          "local"
+          "local",
+          "posing"
         ],
         options: {
           rounds: 5,
-          seconds: 45,
-          judge: "host",
-          needs: [],
-          performer: true
+          seconds: 30
         },
         content: [
           "durian\n\u69B4\u83B2",
@@ -12622,36 +11982,34 @@ var init_games = __esm({
         rulesZh: [
           "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u4F1A\u663E\u793A\u79D8\u5BC6\u8BCD",
           "\u5F62\u5BB9\u5B83\uFF0C\u4E00\u4E2A\u5B57\u90FD\u4E0D\u80FD\u8BF4\u4E2D",
-          "\u6700\u5148\u558A\u5BF9\u7684\u4EBA\u548C\u5F62\u5BB9\u7684\u4EBA\u90FD\u5F97\u5206"
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
         ],
         minutes: 6,
         ready: true,
-        cat: "talk"
+        cat: "act"
       },
       {
         id: "sound-effects",
         name: "Pasar Malam Silent Night",
         nameZh: "\u5E73\u5B89\u591C\u4E0D\u5E73\u5B89",
-        type: "room",
+        type: "act",
         icon: "\u{1F50A}",
         tagline: "Sound effects only, the louder the better",
         rules: [
           "One person's phone shows a secret thing",
           "Make its sound, no words, no acting",
-          "First to shout it scores, with the noise maker"
+          "Everyone taps the answer on their phone"
         ],
         minPlayers: 3,
         tags: [
           "crazy",
           "funny",
-          "local"
+          "local",
+          "posing"
         ],
         options: {
           rounds: 5,
-          seconds: 30,
-          judge: "host",
-          needs: [],
-          performer: true
+          seconds: 30
         },
         content: [
           "a motorbike that will not start\n\u542F\u52A8\u4E0D\u4E86\u7684\u6469\u6258",
@@ -12673,7 +12031,7 @@ var init_games = __esm({
         rulesZh: [
           "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u4F1A\u663E\u793A\u79D8\u5BC6\u4E1C\u897F",
           "\u6A21\u4EFF\u58F0\u97F3\uFF0C\u4E0D\u80FD\u8BF4\u8BDD\u6216\u505A\u52A8\u4F5C",
-          "\u6700\u5148\u558A\u5BF9\u7684\u4EBA\u548C\u6A21\u4EFF\u7684\u4EBA\u90FD\u5F97\u5206"
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
         ],
         minutes: 5,
         ready: true,
@@ -12683,26 +12041,24 @@ var init_games = __esm({
         id: "poker-face-present",
         name: "Poker Face Present",
         nameZh: "\u6536\u5230\u70C2\u793C\u7269",
-        type: "room",
+        type: "act",
         icon: "\u{1F62C}",
         tagline: "Love it. Honestly. You love it.",
         rules: [
           "One person's phone shows a terrible gift",
           "React as if you just opened it, no words",
-          "First to guess the gift scores, with the actor"
+          "Everyone taps the answer on their phone"
         ],
         minPlayers: 4,
         tags: [
           "crazy",
           "funny",
-          "gifts"
+          "gifts",
+          "posing"
         ],
         options: {
-          rounds: 4,
-          seconds: 45,
-          judge: "host",
-          needs: [],
-          performer: true
+          rounds: 5,
+          seconds: 30
         },
         content: [
           "one slipper\n\u4E00\u53EA\u62D6\u978B",
@@ -12722,163 +12078,11 @@ var init_games = __esm({
         rulesZh: [
           "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u4F1A\u663E\u793A\u70C2\u793C\u7269",
           "\u5047\u88C5\u521A\u62C6\u5F00\uFF0C\u4E0D\u80FD\u8BF4\u8BDD",
-          "\u6700\u5148\u731C\u4E2D\u7684\u4EBA\u548C\u6F14\u7684\u4EBA\u90FD\u5F97\u5206"
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
         ],
         minutes: 5,
         ready: true,
         cat: "act"
-      },
-      {
-        id: "cup-tower",
-        name: "Cup Christmas Tree",
-        nameZh: "\u53E0\u676F\u5723\u8BDE\u6811",
-        type: "room",
-        icon: "\u{1F964}",
-        tagline: "Build it up, take it down",
-        rules: [
-          "Teams stack cups into a tree",
-          "Then take it apart into one stack",
-          "Fastest team wins"
-        ],
-        minPlayers: 4,
-        tags: [
-          "competitive",
-          "teams"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "36 paper cups per team\n\u6BCF\u961F 36 \u4E2A\u7EB8\u676F"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u53E0\u4E0A\u53BB\uFF0C\u518D\u6536\u56DE\u6765",
-        rulesZh: [
-          "\u6BCF\u961F\u628A\u676F\u5B50\u53E0\u6210\u5723\u8BDE\u6811",
-          "\u518D\u6536\u56DE\u6210\u4E00\u53E0",
-          "\u6700\u5FEB\u7684\u961F\u8D62"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "biscuit-face",
-        name: "Rudolph Biscuit Face",
-        nameZh: "\u9C81\u9053\u592B\u989D\u5934\u997C\u5E72",
-        type: "room",
-        icon: "\u{1F36A}",
-        tagline: "Forehead to mouth, no hands",
-        rules: [
-          "Put a biscuit on your forehead",
-          "Move it to your mouth, no hands",
-          "First to eat it wins"
-        ],
-        minPlayers: 2,
-        tags: [
-          "crazy",
-          "food",
-          "animals"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Small biscuits or pineapple tarts\n\u5C0F\u997C\u5E72\u6216\u9EC4\u68A8\u631E"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u4ECE\u989D\u5934\u5230\u5634\u5DF4\uFF0C\u4E0D\u80FD\u7528\u624B",
-        rulesZh: [
-          "\u628A\u997C\u5E72\u653E\u5728\u989D\u5934\u4E0A",
-          "\u79FB\u5230\u5634\u91CC\uFF0C\u4E0D\u80FD\u7528\u624B",
-          "\u6700\u5148\u5403\u5230\u7684\u8D62"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "one-handed-wrap",
-        name: "One-Handed Wrap",
-        nameZh: "\u5355\u624B\u5305\u793C\u7269",
-        type: "room",
-        icon: "\u{1F380}",
-        tagline: "Two people, one hand each",
-        rules: [
-          "Pair up, each uses one hand",
-          "Wrap the box together",
-          "Everyone votes for the neatest"
-        ],
-        minPlayers: 4,
-        tags: [
-          "teams",
-          "gifts"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "vote",
-          needs: [
-            "Boxes\n\u76D2\u5B50",
-            "Wrapping paper\n\u5305\u88C5\u7EB8",
-            "Tape\n\u80F6\u7EB8"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u4E24\u4E2A\u4EBA\uFF0C\u4E00\u4EBA\u4E00\u53EA\u624B",
-        rulesZh: [
-          "\u4E24\u4EBA\u4E00\u7EC4\uFF0C\u6BCF\u4EBA\u53EA\u80FD\u7528\u4E00\u53EA\u624B",
-          "\u4E00\u8D77\u628A\u76D2\u5B50\u5305\u597D",
-          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u6574\u9F50\u7684"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "mystery-bag",
-        name: "Santa's Mystery Sack",
-        nameZh: "\u5723\u8BDE\u8001\u4EBA\u7684\u888B\u5B50",
-        type: "room",
-        icon: "\u{1FAF3}",
-        tagline: "Feel it, name it, no peeking",
-        rules: [
-          "Feel what is inside the bag",
-          "Name as many things as you can",
-          "Most right wins"
-        ],
-        minPlayers: 2,
-        tags: [
-          "competitive"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [
-            "A cloth bag\n\u5E03\u888B",
-            "8 small objects\n8 \u6837\u5C0F\u4E1C\u897F"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Good objects: mahjong tile, ginger, chopstick rest, key, star anise, bauble, 50 sen coin, garlic.",
-        taglineZh: "\u7528\u624B\u6478\uFF0C\u4E0D\u80FD\u5077\u770B",
-        rulesZh: [
-          "\u6478\u6478\u888B\u5B50\u91CC\u6709\u4EC0\u4E48",
-          "\u8BF4\u51FA\u8D8A\u591A\u8D8A\u597D",
-          "\u731C\u5BF9\u6700\u591A\u7684\u8D62"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "skill"
       },
       {
         id: "ktv-battle",
@@ -12897,7 +12101,6 @@ var init_games = __esm({
           "competitive",
           "easy",
           "crazy",
-          "teams",
           "music",
           "shows"
         ],
@@ -12905,11 +12108,10 @@ var init_games = __esm({
           rounds: 1,
           seconds: 90,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
-        note: "One group can sing a Christmas song and the other a CNY song.",
         taglineZh: "\u4E24\u7EC4\u4EBA\uFF0C\u4E00\u4E2A\u51A0\u519B\uFF0C\u4E0D\u7559\u60C5\u9762",
         rulesZh: [
           "\u5206\u6210\u4E24\u7EC4",
@@ -12935,14 +12137,15 @@ var init_games = __esm({
         minPlayers: 3,
         tags: [
           "crazy",
-          "funny"
+          "funny",
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 120,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         taglineZh: "\u8EAB\u4E0A\u7A7F\u4EC0\u4E48\u5C31\u79C0\u4EC0\u4E48",
@@ -12970,14 +12173,15 @@ var init_games = __esm({
         minPlayers: 3,
         tags: [
           "crazy",
-          "funny"
+          "funny",
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 60,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         taglineZh: "\u5723\u8BDE\u8001\u4EBA\u7684\u7B11\u58F0\uFF0C\u6211\u4EEC\u7684\u7248\u672C",
@@ -12989,163 +12193,6 @@ var init_games = __esm({
         minutes: 2,
         ready: true,
         cat: "act"
-      },
-      {
-        id: "left-right-gift",
-        name: "Left, Right, Gift",
-        nameZh: "\u5DE6\u4F20\u53F3\u4F20",
-        type: "room",
-        icon: "\u{1F449}",
-        tagline: "Listen carefully and keep passing",
-        rules: [
-          "Sit in a circle, some hold gifts",
-          "Pass left or right when the story says so",
-          "Whoever holds a gift at the end scores"
-        ],
-        minPlayers: 5,
-        tags: [
-          "easy",
-          "calm",
-          "luck",
-          "seated",
-          "gifts"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "3 or 4 wrapped gifts\n3 \u5230 4 \u4EFD\u5305\u597D\u7684\u793C\u7269"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Story: Uncle Lim LEFT the house RIGHT after lunch to buy a Christmas gift. At the junction he turned LEFT, but the mall was on the RIGHT. All the parking was gone, so he LEFT the car RIGHT in front of a gate. Auntie called. RIGHT, she said, have you LEFT my shopping bag at home? It was RIGHT there on the table. He turned RIGHT around. When he got back, there was no food LEFT. Serve him RIGHT.",
-        taglineZh: "\u4ED4\u7EC6\u542C\uFF0C\u4E0D\u505C\u4F20",
-        rulesZh: [
-          "\u56F4\u6210\u5708\u5750\uFF0C\u6709\u4E9B\u4EBA\u62FF\u793C\u7269",
-          "\u542C\u5230\u5DE6\u5C31\u4F20\u5DE6\uFF0C\u542C\u5230\u53F3\u5C31\u4F20\u53F3",
-          "\u6700\u540E\u62FF\u7740\u793C\u7269\u7684\u4EBA\u5F97\u5206"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "luck"
-      },
-      {
-        id: "heads-or-tails",
-        name: "Santa Flips a Coin",
-        nameZh: "\u5723\u8BDE\u731C\u786C\u5E01",
-        type: "room",
-        icon: "\u{1F4B0}",
-        tagline: "Flower or number, up or down",
-        rules: [
-          "Hands on head for flower, hips for number",
-          "The TV flips a coin",
-          "Wrong guessers sit down; last one wins"
-        ],
-        minPlayers: 3,
-        tags: [
-          "easy",
-          "calm",
-          "luck",
-          "seated",
-          "shows"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "The TV should flip a 50 sen coin on each host tap: flower (bunga raya) or number.",
-        taglineZh: "\u82B1\u8FD8\u662F\u5B57",
-        rulesZh: [
-          "\u82B1\u5C31\u6478\u5934\uFF0C\u5B57\u5C31\u53C9\u8170",
-          "\u7535\u89C6\u4F1A\u629B\u786C\u5E01",
-          "\u731C\u9519\u5C31\u5750\u4E0B\uFF0C\u6700\u540E\u4E00\u4E2A\u8D62"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "luck"
-      },
-      {
-        id: "pingpong-bounce",
-        name: "Snowball Bounce",
-        nameZh: "\u96EA\u7403\u5F39\u676F",
-        type: "room",
-        icon: "\u{1F3D3}",
-        tagline: "One bounce, into the cup",
-        rules: [
-          "Bounce a ping-pong ball into a cup",
-          "Everyone gets five tries",
-          "Most balls in wins"
-        ],
-        minPlayers: 2,
-        tags: [
-          "competitive"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "Ping-pong balls\n\u4E52\u4E53\u7403",
-            "Cups or bowls\n\u676F\u5B50\u6216\u7897"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u5F39\u4E00\u4E0B\uFF0C\u8FDB\u676F\u5B50",
-        rulesZh: [
-          "\u4E52\u4E53\u7403\u5F39\u4E00\u4E0B\u8FDB\u676F",
-          "\u6BCF\u4EBA\u6709\u4E94\u6B21\u673A\u4F1A",
-          "\u8FDB\u6700\u591A\u7684\u8D62"
-        ],
-        minutes: 3,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "blind-portrait",
-        name: "Santa on Your Head",
-        nameZh: "\u5934\u9876\u753B\u5723\u8BDE\u8001\u4EBA",
-        type: "room",
-        icon: "\u{1F3A8}",
-        tagline: "Draw him without seeing it",
-        rules: [
-          "Hold paper on top of your head",
-          "Draw what the TV says, without looking",
-          "Everyone votes for the best"
-        ],
-        minPlayers: 3,
-        tags: [
-          "crazy",
-          "funny",
-          "seated"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "vote",
-          needs: [
-            "Paper or paper plates\n\u7EB8\u6216\u7EB8\u76D8",
-            "Pens\n\u7B14"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Show one line every 12 seconds: draw Santa's face; add a big beard; give him sunglasses; put a durian on his head; draw KLCC beside him.",
-        taglineZh: "\u770B\u4E0D\u5230\u4E5F\u8981\u753B\u4ED6",
-        rulesZh: [
-          "\u628A\u7EB8\u653E\u5728\u5934\u9876",
-          "\u542C\u7535\u89C6\u7684\u6307\u793A\u753B\uFF0C\u4E0D\u80FD\u770B",
-          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u597D\u7684"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "draw"
       },
       {
         id: "name-that-carol",
@@ -13250,7 +12297,7 @@ var init_games = __esm({
         icon: "\u{1F3F7}\uFE0F",
         tagline: "How much ah, Santa?",
         rules: [
-          "Take turns to show one thing you bought",
+          "Take turns to name one thing you bought",
           "The owner types the price in secret",
           "Closest guess without going over wins"
         ],
@@ -13266,55 +12313,19 @@ var init_games = __esm({
           rounds: 4,
           seconds: 25,
           noOver: true,
-          unit: "RM"
+          unit: "RM",
+          ask: "Tell everyone one thing you bought\n\u544A\u8BC9\u5927\u5BB6\u4F60\u4E70\u4E86\u4EC0\u4E48"
         },
         content: [],
         taglineZh: "\u5723\u8BDE\u8001\u4EBA\uFF0C\u8FD9\u4E2A\u591A\u5C11\u94B1\uFF1F",
         rulesZh: [
-          "\u8F6E\u6D41\u62FF\u51FA\u4E00\u6837\u81EA\u5DF1\u4E70\u7684\u4E1C\u897F",
+          "\u8F6E\u6D41\u8BF4\u4E00\u6837\u81EA\u5DF1\u4E70\u7684\u4E1C\u897F",
           "\u4E3B\u4EBA\u5077\u5077\u8F93\u5165\u4EF7\u94B1",
           "\u6700\u63A5\u8FD1\u53C8\u6CA1\u8D85\u8FC7\u7684\u8D62"
         ],
         minutes: 4,
         ready: true,
         cat: "quiz"
-      },
-      {
-        id: "guess-the-jar",
-        name: "Guess the Jar",
-        nameZh: "\u731C\u7CD6\u679C",
-        type: "known",
-        icon: "\u{1F36C}",
-        tagline: "How many White Rabbit sweets are in there?",
-        rules: [
-          "The host fills a jar and counts first",
-          "Type how many sweets you think it holds",
-          "Closest guess wins"
-        ],
-        minPlayers: 1,
-        tags: [
-          "easy",
-          "seated"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          by: "host",
-          ask: "Show everyone the jar\n\u628A\u7F50\u5B50\u7ED9\u5927\u5BB6\u770B",
-          secret: "How many are really inside?\n\u91CC\u9762\u5230\u5E95\u6709\u51E0\u7C92\uFF1F",
-          guess: "How many sweets are in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u7C92\u7CD6\uFF1F",
-          unit: "\u7C92"
-        },
-        content: [],
-        taglineZh: "\u91CC\u9762\u6709\u51E0\u7C92\u5927\u767D\u5154\uFF1F",
-        rulesZh: [
-          "\u4E3B\u6301\u4EBA\u5148\u6570\u597D\u7CD6\u679C\u653E\u8FDB\u7F50\u5B50",
-          "\u731C\u91CC\u9762\u6709\u51E0\u7C92\u7CD6",
-          "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "skill"
       },
       {
         id: "read-the-room",
@@ -13409,7 +12420,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "skill"
+        cat: "memory"
       },
       {
         id: "one-line-wonder",
@@ -13748,7 +12759,7 @@ var init_games = __esm({
         ],
         minutes: 4,
         ready: true,
-        cat: "quiz"
+        cat: "memory"
       },
       {
         id: "who-wrote-that",
@@ -14279,285 +13290,6 @@ var init_games = __esm({
         cat: "words"
       },
       {
-        id: "whisper-challenge",
-        name: "Loud Music Whisper",
-        nameZh: "\u6234\u8033\u673A\u731C\u8BDD",
-        type: "room",
-        icon: "\u{1F3A7}",
-        tagline: "Loud carols in your ears, read my lips",
-        rules: [
-          "One player wears headphones, music loud",
-          "A friend says the sentence, no actions",
-          "Guess it right to score"
-        ],
-        minPlayers: 2,
-        tags: [
-          "crazy",
-          "funny",
-          "talking",
-          "seated",
-          "shows"
-        ],
-        options: {
-          rounds: 5,
-          seconds: 45,
-          judge: "host",
-          needs: [
-            "Headphones\n\u8033\u673A"
-          ],
-          performer: true
-        },
-        content: [
-          "Santa Claus ate my chicken rice\n\u5723\u8BDE\u8001\u4EBA\u5403\u4E86\u6211\u7684\u9E21\u996D",
-          "Rudolph wants bubble tea, less sugar\n\u9C81\u9053\u592B\u8981\u559D\u73CD\u73E0\u5976\u8336\u5C11\u7CD6",
-          "My auntie danced on the Christmas tree\n\u6211\u7684\u5B89\u5A23\u5728\u5723\u8BDE\u6811\u4E0A\u8DF3\u821E",
-          "Who took my left slipper?\n\u8C01\u62FF\u4E86\u6211\u7684\u5DE6\u811A\u62D6\u978B\uFF1F",
-          "The turkey is still frozen\n\u706B\u9E21\u8FD8\u6CA1\u89E3\u51BB",
-          "Santa is stuck in the condo lift\n\u5723\u8BDE\u8001\u4EBA\u56F0\u5728\u516C\u5BD3\u7535\u68AF\u91CC",
-          "Seven snowmen went to Genting\n\u4E03\u4E2A\u96EA\u4EBA\u53BB\u4E86\u4E91\u9876",
-          "Uncle won at mahjong again\n\u5B89\u54E5\u6253\u9EBB\u5C06\u53C8\u8D62\u4E86",
-          "Please return my Tupperware\n\u8BF7\u8FD8\u6211\u4FDD\u9C9C\u76D2",
-          "I put durian in the stocking\n\u6211\u628A\u69B4\u83B2\u653E\u8FDB\u5723\u8BDE\u889C"
-        ],
-        taglineZh: "\u8033\u6735\u5F88\u5435\uFF0C\u53EA\u80FD\u770B\u5634\u578B",
-        rulesZh: [
-          "\u4E00\u4E2A\u4EBA\u6234\u8033\u673A\uFF0C\u97F3\u4E50\u5F00\u5927\u58F0",
-          "\u670B\u53CB\u8BF4\u53E5\u5B50\uFF0C\u4E0D\u80FD\u505A\u52A8\u4F5C",
-          "\u731C\u5BF9\u5C31\u5F97\u5206"
-        ],
-        minutes: 6,
-        ready: true,
-        cat: "talk"
-      },
-      {
-        id: "try-not-to-laugh",
-        name: "Try Not to Laugh",
-        nameZh: "\u5FCD\u7B11\u5927\u8D5B",
-        type: "room",
-        icon: "\u{1F610}",
-        tagline: "Christmas Eve is a serious matter",
-        rules: [
-          "Two players stare at each other",
-          "Both do silly Christmas faces, no touching",
-          "First to laugh is out"
-        ],
-        minPlayers: 2,
-        tags: [
-          "crazy",
-          "funny"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u5E73\u5B89\u591C\u662F\u5F88\u4E25\u8083\u7684",
-        rulesZh: [
-          "\u4E24\u4E2A\u4EBA\u4E92\u76F8\u770B",
-          "\u505A\u641E\u7B11\u5723\u8BDE\u8868\u60C5\uFF0C\u4E0D\u80FD\u78B0\u5BF9\u65B9",
-          "\u5148\u7B11\u7684\u4EBA\u51FA\u5C40"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "act"
-      },
-      {
-        id: "human-christmas-tree",
-        name: "Human Christmas Tree",
-        nameZh: "\u4EBA\u8089\u5723\u8BDE\u6811",
-        type: "room",
-        icon: "\u{1F384}",
-        tagline: "Your friend is now furniture",
-        rules: [
-          "Make teams and pick one tree",
-          "Decorate them with anything in the house",
-          "Everyone votes for the best tree"
-        ],
-        minPlayers: 6,
-        tags: [
-          "crazy",
-          "funny",
-          "teams",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 180,
-          judge: "vote",
-          needs: [
-            "Tinsel, ribbon, anything harmless\n\u5F69\u5E26\u3001\u4E1D\u5E26\uFF0C\u5B89\u5168\u7684\u4E1C\u897F\u90FD\u884C"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u4F60\u7684\u670B\u53CB\u73B0\u5728\u662F\u5BB6\u5177",
-        rulesZh: [
-          "\u5206\u961F\uFF0C\u9009\u4E00\u4E2A\u4EBA\u5F53\u6811",
-          "\u7528\u5BB6\u91CC\u7684\u4E1C\u897F\u88C5\u9970\u4ED6",
-          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u7F8E\u7684\u6811"
-        ],
-        minutes: 4,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "santa-belly",
-        name: "Santa's Big Belly",
-        nameZh: "\u5723\u8BDE\u5927\u809A\u5B50",
-        type: "room",
-        icon: "\u{1F388}",
-        tagline: "Stuff the shirt, become the boss",
-        rules: [
-          "Wear a very big shirt",
-          "Your team stuffs balloons inside",
-          "Most balloons in the time wins"
-        ],
-        minPlayers: 4,
-        tags: [
-          "crazy",
-          "teams",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [
-            "Balloons\n\u6C14\u7403",
-            "1 very big shirt per team\n\u6BCF\u961F 1 \u4EF6\u8D85\u5927\u8863\u670D"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u585E\u6EE1\u8863\u670D\uFF0C\u53D8\u6210\u8001\u677F",
-        rulesZh: [
-          "\u7A7F\u4E00\u4EF6\u5F88\u5927\u7684\u8863\u670D",
-          "\u961F\u53CB\u628A\u6C14\u7403\u585E\u8FDB\u53BB",
-          "\u65F6\u95F4\u5185\u585E\u6700\u591A\u7684\u8D62"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "jingle-shake",
-        name: "Jingle Shake It Off",
-        nameZh: "\u7529\u94C3\u94DB",
-        type: "room",
-        icon: "\u{1F57A}",
-        tagline: "Shake it until the box is empty",
-        rules: [
-          "Tie a tissue box with balls to your waist",
-          "Shake until everything falls out",
-          "No hands; first empty box wins"
-        ],
-        minPlayers: 2,
-        tags: [
-          "crazy",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Empty tissue boxes\n\u7A7A\u7EB8\u5DFE\u76D2",
-            "Ping-pong balls or bells\n\u4E52\u4E53\u7403\u6216\u94C3\u94DB",
-            "String\n\u7EF3\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u6447\u5230\u76D2\u5B50\u7A7A\u4E3A\u6B62",
-        rulesZh: [
-          "\u628A\u88C5\u7403\u7684\u7EB8\u5DFE\u76D2\u7ED1\u5728\u8170\u4E0A",
-          "\u6447\u5230\u5168\u90E8\u6389\u51FA\u6765",
-          "\u4E0D\u80FD\u7528\u624B\uFF0C\u6700\u5148\u7A7A\u7684\u8D62"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "cotton-beard",
-        name: "Santa Beard Race",
-        nameZh: "\u5723\u8BDE\u80E1\u5B50\u5927\u8D5B",
-        type: "room",
-        icon: "\u{1F9D4}",
-        tagline: "Face first into the cotton",
-        rules: [
-          "Put a little lotion on your chin",
-          "Dip into cotton balls, no hands",
-          "Biggest beard in the time wins"
-        ],
-        minPlayers: 2,
-        tags: [
-          "crazy",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "vote",
-          needs: [
-            "Cotton balls\n\u68C9\u82B1\u7403",
-            "Lotion or petroleum jelly\n\u6DA6\u80A4\u971C\u6216\u51E1\u58EB\u6797"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Skip it for anyone with sensitive skin.",
-        taglineZh: "\u8138\u5148\u8FDB\u68C9\u82B1\u5806",
-        rulesZh: [
-          "\u4E0B\u5DF4\u6D82\u4E00\u70B9\u6DA6\u80A4\u971C",
-          "\u8138\u6CBE\u68C9\u82B1\u7403\uFF0C\u4E0D\u80FD\u7528\u624B",
-          "\u65F6\u95F4\u5185\u80E1\u5B50\u6700\u5927\u7684\u8D62"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "bottle-flip",
-        name: "Christmas Bottle Flip",
-        nameZh: "\u5723\u8BDE\u7FFB\u74F6\u5B50",
-        type: "room",
-        icon: "\u{1F37E}",
-        tagline: "Teenagers have trained for years",
-        rules: [
-          "Flip a bottle one third full of water",
-          "It must land standing",
-          "Most landings in the time wins"
-        ],
-        minPlayers: 2,
-        tags: [
-          "competitive",
-          "shows"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Plastic water bottles\n\u5851\u6599\u6C34\u74F6"
-          ],
-          performer: false
-        },
-        content: [],
-        taglineZh: "\u5E74\u8F7B\u4EBA\u7EC3\u4E86\u597D\u591A\u5E74",
-        rulesZh: [
-          "\u74F6\u5B50\u88C5\u4E09\u5206\u4E4B\u4E00\u7684\u6C34\u518D\u7FFB",
-          "\u843D\u5730\u8981\u7AD9\u7740",
-          "\u65F6\u95F4\u5185\u6210\u529F\u6700\u591A\u7684\u8D62"
-        ],
-        minutes: 2,
-        ready: true,
-        cat: "skill"
-      },
-      {
         id: "dance-off",
         name: "Santa Dance-Off",
         nameZh: "\u5723\u8BDE\u5C2C\u821E",
@@ -14574,15 +13306,14 @@ var init_games = __esm({
           "competitive",
           "crazy",
           "music",
-          "active",
           "shows"
         ],
         options: {
           rounds: 1,
           seconds: 60,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         taglineZh: "\u6BCF\u4EBA\u4E22\u8138\u5341\u4E94\u79D2",
@@ -14592,87 +13323,6 @@ var init_games = __esm({
           "\u5927\u5BB6\u6295\u7968\u9009\u8D62\u5BB6"
         ],
         minutes: 2,
-        ready: true,
-        cat: "music"
-      },
-      {
-        id: "dice-gift-exchange",
-        name: "Dice Gift Exchange",
-        nameZh: "\u63B7\u9AB0\u5B50\u6362\u793C\u7269",
-        type: "room",
-        icon: "\u{1F3B2}",
-        tagline: "Your present is only yours until someone rolls",
-        rules: [
-          "Everyone holds a present and rolls in turn",
-          "Do what the TV says for your number",
-          "Keep what you hold when time is up"
-        ],
-        minPlayers: 5,
-        tags: [
-          "easy",
-          "calm",
-          "luck",
-          "seated",
-          "gifts",
-          "money"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 240,
-          judge: "host",
-          needs: [
-            "1 wrapped present each\n\u6BCF\u4EBA 1 \u4EFD\u5305\u597D\u7684\u793C\u7269",
-            "1 dice\n1 \u7C92\u9AB0\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "1: swap with the left. 2: swap with the right. 3: swap with anyone. 4: everyone passes left. 5: everyone passes right. 6: shout Ho Ho Huat and keep yours. Everyone holding a gift at the end gets the same points.",
-        taglineZh: "\u522B\u4EBA\u8FD8\u6CA1\u63B7\u9AB0\u5B50\uFF0C\u793C\u7269\u624D\u662F\u4F60\u7684",
-        rulesZh: [
-          "\u6BCF\u4EBA\u62FF\u4E00\u4EFD\u793C\u7269\uFF0C\u8F6E\u6D41\u63B7\u9AB0\u5B50",
-          "\u6309\u70B9\u6570\u7167\u7535\u89C6\u8BF4\u7684\u505A",
-          "\u65F6\u95F4\u5230\uFF0C\u624B\u4E0A\u7684\u5C31\u662F\u4F60\u7684"
-        ],
-        minutes: 5,
-        ready: true,
-        cat: "luck"
-      },
-      {
-        id: "lyric-relay",
-        name: "Lyric Relay",
-        nameZh: "\u6B4C\u8BCD\u63A5\u9F99",
-        type: "room",
-        icon: "\u{1F3B6}",
-        tagline: "The last word starts the next song",
-        rules: [
-          "A team sings one line of any song",
-          "Next team starts with its last word",
-          "Ten seconds late and you are out"
-        ],
-        minPlayers: 4,
-        tags: [
-          "easy",
-          "teams",
-          "music",
-          "shows"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 150,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Same sound is fine, any tone or language. At least one Christmas song each.",
-        taglineZh: "\u6700\u540E\u4E00\u4E2A\u5B57\u63A5\u4E0B\u4E00\u9996\u6B4C",
-        rulesZh: [
-          "\u4E00\u961F\u5531\u4EFB\u4F55\u6B4C\u7684\u4E00\u53E5",
-          "\u4E0B\u4E00\u961F\u7528\u6700\u540E\u4E00\u4E2A\u5B57\u5F00\u5934",
-          "\u8D85\u8FC7\u5341\u79D2\u5C31\u51FA\u5C40"
-        ],
-        minutes: 3,
         ready: true,
         cat: "music"
       },
@@ -14835,7 +13485,6 @@ var init_games = __esm({
           runner: "\u{1F4AA}"
         },
         content: [],
-        note: "Best drawn as one rope in the middle of the TV that moves by the difference in taps. The normal race view also works.",
         minutes: 2,
         ready: true,
         cat: "race"
@@ -15072,7 +13721,7 @@ var init_games = __esm({
         content: [],
         minutes: 2,
         ready: true,
-        cat: "race"
+        cat: "memory"
       },
       {
         id: "duel-abacus-king",
@@ -15652,7 +14301,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "quiz"
+        cat: "memory"
       },
       {
         id: "duel-opposite-santa",
@@ -16993,7 +15642,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "quiz"
+        cat: "memory"
       },
       {
         id: "duel-typing-race",
@@ -17481,7 +16130,7 @@ var init_games = __esm({
         ],
         minutes: 2,
         ready: true,
-        cat: "quiz"
+        cat: "memory"
       },
       {
         id: "duel-three-doors",
@@ -17708,441 +16357,6 @@ var init_games = __esm({
         cat: "laugh"
       },
       {
-        id: "duel-fifteen-twenty",
-        name: "Santa's Fifteen Twenty",
-        nameZh: "\u5723\u8BDE\u5341\u4E94\u4E8C\u5341",
-        type: "room",
-        icon: "\u270A",
-        tagline: "The supper classic, Santa hats on",
-        taglineZh: "\u5BB5\u591C\u7ECF\u5178\uFF0C\u6234\u5723\u8BDE\u5E3D\u6765\u73A9",
-        rules: [
-          "Show 0, 5 or 10 with each hand",
-          "Call the total of all four hands",
-          "Take turns; first right call wins"
-        ],
-        rulesZh: [
-          "\u6BCF\u53EA\u624B\u51FA\u96F6\u3001\u4E94\u6216\u5341",
-          "\u558A\u51FA\u56DB\u53EA\u624B\u7684\u603B\u6570",
-          "\u8F6E\u6D41\u558A\uFF0C\u5148\u558A\u5BF9\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "competitive",
-          "talking",
-          "seated",
-          "food",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Totals run from 0 to 20: 0, 5, 10, 15, 20. Take turns to call.",
-        minutes: 2,
-        ready: true,
-        cat: "talk"
-      },
-      {
-        id: "duel-thumb-war",
-        name: "Santa Thumb War",
-        nameZh: "\u5723\u8BDE\u62C7\u6307\u5927\u6218",
-        type: "room",
-        icon: "\u{1F44D}",
-        tagline: "Small finger, big ego",
-        taglineZh: "\u5C0F\u5C0F\u62C7\u6307\uFF0C\u5927\u5927\u9762\u5B50",
-        rules: [
-          "Lock fingers, thumbs up",
-          "Pin the other thumb for three seconds",
-          "No using your whole arm"
-        ],
-        rulesZh: [
-          "\u56DB\u6307\u6263\u7D27\uFF0C\u62C7\u6307\u7AD6\u8D77",
-          "\u538B\u4F4F\u5BF9\u65B9\u62C7\u6307\u4E09\u79D2",
-          "\u4E0D\u80FD\u7528\u6574\u53EA\u624B\u81C2"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "easy",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "duel-arm-wrestling",
-        name: "North Pole Arm Wrestling",
-        nameZh: "\u5317\u6781\u63B0\u624B\u8155",
-        type: "room",
-        icon: "\u{1F4AA}",
-        tagline: "Winner carries the presents this year",
-        taglineZh: "\u8D62\u7684\u4EBA\u4ECA\u5E74\u8D1F\u8D23\u625B\u793C\u7269",
-        rules: [
-          "Elbows on the table",
-          "Push the other hand down",
-          "First hand to touch the table loses"
-        ],
-        rulesZh: [
-          "\u624B\u8098\u653E\u5728\u684C\u4E0A",
-          "\u628A\u5BF9\u65B9\u7684\u624B\u538B\u4E0B\u53BB",
-          "\u624B\u80CC\u5148\u78B0\u684C\u7684\u8F93"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "competitive",
-          "active",
-          "gifts"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Not for anyone with a sore wrist, elbow or shoulder.",
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "duel-stare-down",
-        name: "Reindeer Stare-Down",
-        nameZh: "\u9A6F\u9E7F\u77AA\u773C",
-        type: "room",
-        icon: "\u{1F440}",
-        tagline: "Do not blink. Do not laugh.",
-        taglineZh: "\u4E0D\u80FD\u7728\u773C\uFF0C\u4E0D\u80FD\u7B11",
-        rules: [
-          "Face each other, eyes open",
-          "No blinking, no laughing",
-          "Last one still staring wins"
-        ],
-        rulesZh: [
-          "\u9762\u5BF9\u9762\uFF0C\u7741\u5927\u773C\u775B",
-          "\u4E0D\u80FD\u7728\u773C\uFF0C\u4E0D\u80FD\u7B11",
-          "\u6491\u5230\u6700\u540E\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "easy",
-          "funny",
-          "animals"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true,
-        cat: "act"
-      },
-      {
-        id: "duel-golden-rooster",
-        name: "Christmas Tree Balance",
-        nameZh: "\u5723\u8BDE\u6811\u91D1\u9E21\u72EC\u7ACB",
-        type: "room",
-        icon: "\u{1F413}",
-        tagline: "Stand like a tree, wobble like jelly",
-        taglineZh: "\u7AD9\u5F97\u50CF\u5723\u8BDE\u6811\uFF0C\u6643\u5F97\u50CF\u679C\u51BB",
-        rules: [
-          "Stand on one leg, arms out",
-          "Halfway, close your eyes",
-          "Last one standing wins"
-        ],
-        rulesZh: [
-          "\u5355\u811A\u7AD9\uFF0C\u624B\u5F20\u5F00",
-          "\u4E00\u534A\u65F6\u95F4\u540E\u95ED\u4E0A\u773C\u775B",
-          "\u6700\u540E\u8FD8\u7AD9\u7740\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "easy",
-          "active",
-          "animals"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Stand near a wall or sofa. Older players can skip closing their eyes.",
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "duel-slipper-toss",
-        name: "Santa's Slipper Toss",
-        nameZh: "\u5723\u8BDE\u8001\u4EBA\u4E22\u62D6\u978B",
-        type: "room",
-        icon: "\u{1F461}",
-        tagline: "Santa came in slippers, it is 33 degrees",
-        taglineZh: "\u4E09\u5341\u4E09\u5EA6\uFF0C\u5723\u8BDE\u8001\u4EBA\u7A7F\u62D6\u978B\u6765",
-        rules: [
-          "Stand behind the line",
-          "Kick or toss your slipper at the mat",
-          "Closest to the middle wins"
-        ],
-        rulesZh: [
-          "\u7AD9\u5728\u7EBF\u540E\u9762",
-          "\u628A\u62D6\u978B\u8E22\u6216\u4E22\u5230\u57AB\u5B50\u4E0A",
-          "\u6700\u9760\u8FD1\u4E2D\u95F4\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "crazy",
-          "shows",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Slippers\n\u62D6\u978B",
-            "A mat or tape on the floor\n\u5730\u57AB\u6216\u5730\u4E0A\u8D34\u80F6\u7EB8"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "duel-bean-duel",
-        name: "Reindeer Bean Duel",
-        nameZh: "\u9A6F\u9E7F\u5939\u8C46\u5927\u8D5B",
-        type: "room",
-        icon: "\u{1F95C}",
-        tagline: "Feed the reindeer, Grandma is judging",
-        taglineZh: "\u5582\u9A6F\u9E7F\u5403\u8C46\uFF0C\u963F\u5B37\u5F53\u8BC4\u5BA1",
-        rules: [
-          "One bowl of beans each",
-          "Move them with chopsticks",
-          "Most beans in the time wins"
-        ],
-        rulesZh: [
-          "\u6BCF\u4EBA\u4E00\u7897\u8C46",
-          "\u7528\u7B77\u5B50\u5939\u5230\u53E6\u4E00\u7897",
-          "\u65F6\u95F4\u5185\u5939\u6700\u591A\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "competitive",
-          "easy",
-          "food",
-          "family",
-          "animals"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "host",
-          needs: [
-            "2 pairs of chopsticks\n2 \u53CC\u7B77\u5B50",
-            "4 bowls\n4 \u4E2A\u7897",
-            "Peanuts or beans\n\u82B1\u751F\u6216\u8C46\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "duel-paper-sleigh",
-        name: "Paper Sleigh Flight",
-        nameZh: "\u7EB8\u96EA\u6A47\u98DE\u884C",
-        type: "room",
-        icon: "\u2708\uFE0F",
-        tagline: "From Penang to Johor, hopefully",
-        taglineZh: "\u5E0C\u671B\u80FD\u4ECE\u69DF\u57CE\u98DE\u5230\u67D4\u4F5B",
-        rules: [
-          "Fold a paper plane in one minute",
-          "Throw from the same line",
-          "Farthest of three throws wins"
-        ],
-        rulesZh: [
-          "\u4E00\u5206\u949F\u5185\u6298\u7EB8\u98DE\u673A",
-          "\u7AD9\u5728\u540C\u4E00\u6761\u7EBF\u4E22",
-          "\u4E22\u4E09\u6B21\uFF0C\u6700\u8FDC\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "easy",
-          "childhood"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [
-            "Paper\n\u7EB8"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "duel-balloon-keep-up",
-        name: "Snowball Keep-Up",
-        nameZh: "\u96EA\u7403\u4E0D\u843D\u5730",
-        type: "room",
-        icon: "\u{1F388}",
-        tagline: "Do not let it touch the floor",
-        taglineZh: "\u5343\u4E07\u522B\u8BA9\u5B83\u78B0\u5730",
-        rules: [
-          "One balloon each",
-          "Keep it in the air, one hand only",
-          "First balloon on the floor loses"
-        ],
-        rulesZh: [
-          "\u6BCF\u4EBA\u4E00\u4E2A\u6C14\u7403",
-          "\u53EA\u80FD\u7528\u4E00\u53EA\u624B\u62CD",
-          "\u5148\u843D\u5730\u7684\u8F93"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "easy",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "2 balloons\n2 \u4E2A\u6C14\u7403"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "duel-cup-flip",
-        name: "Snowman Cup Flip",
-        nameZh: "\u96EA\u4EBA\u7FFB\u676F\u5B50",
-        type: "room",
-        icon: "\u{1F964}",
-        tagline: "Every cup is a snowman's hat",
-        taglineZh: "\u6BCF\u4E2A\u676F\u5B50\u90FD\u662F\u96EA\u4EBA\u7684\u5E3D\u5B50",
-        rules: [
-          "Line up five cups each",
-          "Flip each one upside down from the edge",
-          "First to land all five wins"
-        ],
-        rulesZh: [
-          "\u6BCF\u4EBA\u6392\u4E94\u4E2A\u676F\u5B50",
-          "\u4ECE\u684C\u8FB9\u628A\u676F\u5B50\u7FFB\u8FC7\u6765",
-          "\u5148\u7FFB\u597D\u4E94\u4E2A\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "competitive",
-          "shows"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "10 paper or plastic cups\n10 \u4E2A\u7EB8\u676F\u6216\u5851\u6599\u676F"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "duel-hot-hands",
-        name: "Mitten Hot Hands",
-        nameZh: "\u5723\u8BDE\u6253\u624B\u80CC",
-        type: "room",
-        icon: "\u{1F590}\uFE0F",
-        tagline: "The school recess reflex test",
-        taglineZh: "\u4E0B\u8BFE\u65F6\u95F4\u7684\u53CD\u5E94\u6D4B\u8BD5",
-        rules: [
-          "Hands on hands, palms together",
-          "Bottom player taps, top player dodges",
-          "Three gentle taps wins"
-        ],
-        rulesZh: [
-          "\u624B\u653E\u5728\u5BF9\u65B9\u624B\u4E0A",
-          "\u4E0B\u9762\u7684\u62CD\uFF0C\u4E0A\u9762\u7684\u8EB2",
-          "\u8F7B\u8F7B\u62CD\u4E2D\u4E09\u6B21\u5C31\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "competitive",
-          "active",
-          "childhood"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Gentle taps only. Swap after each miss.",
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
         id: "duel-mic-battle",
         name: "Christmas Mic Battle",
         nameZh: "\u5723\u8BDE\u62A2\u9EA6\u5927\u6218",
@@ -18172,135 +16386,13 @@ var init_games = __esm({
           rounds: 1,
           seconds: 75,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
         ready: true,
         cat: "music"
-      },
-      {
-        id: "duel-lime-face",
-        name: "Rudolph's Lime Face",
-        nameZh: "\u9C81\u9053\u592B\u5403\u9178\u67D1",
-        type: "room",
-        icon: "\u{1F34B}",
-        tagline: "Smile like it is Christmas pudding",
-        taglineZh: "\u7B11\u5F97\u50CF\u5728\u5403\u5723\u8BDE\u5E03\u4E01",
-        rules: [
-          "Each takes a slice of lime",
-          "Eat it with no change of face",
-          "Everyone votes for the best poker face"
-        ],
-        rulesZh: [
-          "\u6BCF\u4EBA\u4E00\u7247\u9178\u67D1",
-          "\u5403\u4E0B\u53BB\uFF0C\u4E0D\u80FD\u53D8\u8138",
-          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u6DE1\u5B9A\u7684"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "crazy",
-          "funny",
-          "food",
-          "animals"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "vote",
-          needs: [
-            "Lime or calamansi slices\n\u9752\u67E0\u6216\u9178\u67D1\u7247"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Skip it for anyone with a sore stomach or an allergy.",
-        minutes: 2,
-        ready: true,
-        cat: "act"
-      },
-      {
-        id: "duel-sock-grab",
-        name: "Christmas Sock Grab",
-        nameZh: "\u62A2\u5723\u8BDE\u889C",
-        type: "room",
-        icon: "\u{1F9E6}",
-        tagline: "Protect your sock with your life",
-        taglineZh: "\u7528\u751F\u547D\u4FDD\u62A4\u4F60\u7684\u889C\u5B50",
-        rules: [
-          "Sit on the floor, facing each other",
-          "Pull off the other person's sock",
-          "No kicking; first sock off wins"
-        ],
-        rulesZh: [
-          "\u9762\u5BF9\u9762\u5750\u5728\u5730\u4E0A",
-          "\u62C9\u6389\u5BF9\u65B9\u7684\u889C\u5B50",
-          "\u4E0D\u80FD\u8E22\u4EBA\uFF0C\u5148\u62C9\u6389\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "crazy",
-          "active",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "host",
-          needs: [
-            "Socks on both players\n\u4E24\u4EBA\u90FD\u7A7F\u889C\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Clear the floor first.",
-        minutes: 2,
-        ready: true,
-        cat: "move"
-      },
-      {
-        id: "duel-never-say-yes",
-        name: "Never Say Yes to Santa",
-        nameZh: "\u5723\u8BDE\u8001\u4EBA\u5957\u4F60\u8BDD",
-        type: "room",
-        icon: "\u{1F910}",
-        tagline: "Santa's questions are a trap",
-        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u7684\u95EE\u9898\u90FD\u662F\u9677\u9631",
-        rules: [
-          "Ask each other questions, non-stop",
-          "Never say yes, no, or \u662F / \u4E0D\u662F",
-          "First slip loses"
-        ],
-        rulesZh: [
-          "\u4E0D\u505C\u4E92\u76F8\u95EE\u95EE\u9898",
-          "\u4E0D\u80FD\u8BF4 yes\u3001no\u3001\u662F\u3001\u4E0D\u662F",
-          "\u5148\u8BF4\u6F0F\u5634\u7684\u8F93"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "easy",
-          "funny",
-          "talking",
-          "seated"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true,
-        cat: "talk"
       },
       {
         id: "duel-flattery-battle",
@@ -18327,142 +16419,19 @@ var init_games = __esm({
           "easy",
           "funny",
           "talking",
-          "seated"
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 60,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
         ready: true,
-        cat: "talk"
-      },
-      {
-        id: "duel-straw-snow",
-        name: "Straw Snow Race",
-        nameZh: "\u5438\u7BA1\u8FD0\u96EA",
-        type: "room",
-        icon: "\u{1F964}",
-        tagline: "No hands, only bubble tea skills",
-        taglineZh: "\u4E0D\u80FD\u7528\u624B\uFF0C\u53EA\u9760\u559D\u73CD\u5976\u7684\u529F\u529B",
-        rules: [
-          "Pick up paper snow with a straw",
-          "Carry it to your bowl, no hands",
-          "Most snow in the time wins"
-        ],
-        rulesZh: [
-          "\u7528\u5438\u7BA1\u5438\u8D77\u7EB8\u96EA\u82B1",
-          "\u8FD0\u5230\u7897\u91CC\uFF0C\u4E0D\u80FD\u7528\u624B",
-          "\u65F6\u95F4\u5185\u8FD0\u6700\u591A\u7684\u8D62"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "competitive",
-          "food"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "host",
-          needs: [
-            "2 bubble tea straws\n2 \u652F\u73CD\u5976\u5438\u7BA1",
-            "Small paper pieces\n\u5C0F\u7EB8\u7247",
-            "2 bowls\n2 \u4E2A\u7897"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Pieces should be wider than the straw, about 3 cm.",
-        minutes: 2,
-        ready: true,
-        cat: "skill"
-      },
-      {
-        id: "duel-blind-santa",
-        name: "Blindfold Santa",
-        nameZh: "\u95ED\u773C\u753B\u5723\u8BDE\u8001\u4EBA",
-        type: "room",
-        icon: "\u{1F648}",
-        tagline: "Is that a beard or a bowl of mee?",
-        taglineZh: "\u90A3\u662F\u80E1\u5B50\u8FD8\u662F\u4E00\u7897\u9762\uFF1F",
-        rules: [
-          "Close your eyes, pen on paper",
-          "Draw Santa in thirty seconds",
-          "Everyone votes for the best one"
-        ],
-        rulesZh: [
-          "\u95ED\u4E0A\u773C\u775B\uFF0C\u62FF\u597D\u7B14",
-          "\u4E09\u5341\u79D2\u5185\u753B\u51FA\u5723\u8BDE\u8001\u4EBA",
-          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u50CF\u7684"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "easy",
-          "crazy",
-          "funny",
-          "seated"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 30,
-          judge: "vote",
-          needs: [
-            "Paper\n\u7EB8",
-            "2 pens\n2 \u652F\u7B14"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 1,
-        ready: true,
-        cat: "draw"
-      },
-      {
-        id: "duel-one-two-jus",
-        name: "Mitten One Two Jus",
-        nameZh: "\u624B\u5957\u526A\u5200\u77F3\u5934\u5E03",
-        type: "duelpick",
-        icon: "\u270C\uFE0F",
-        tagline: "No slow hands, the TV is watching",
-        taglineZh: "\u7535\u89C6\u5728\u770B\uFF0C\u4E0D\u80FD\u6162\u51FA",
-        rules: [
-          "Pick rock, paper or scissors",
-          "Both reveal together on the TV",
-          "First to three wins"
-        ],
-        rulesZh: [
-          "\u9009\u77F3\u5934\u3001\u526A\u5200\u6216\u5E03",
-          "\u7535\u89C6\u540C\u65F6\u63ED\u6653",
-          "\u5148\u8D62\u4E09\u5C40"
-        ],
-        duel: true,
-        minPlayers: 2,
-        maxPlayers: 2,
-        tags: [
-          "easy",
-          "calm",
-          "luck",
-          "seated",
-          "local",
-          "childhood"
-        ],
-        options: {
-          target: 3,
-          seconds: 6,
-          mode: "jus"
-        },
-        content: [],
-        minutes: 3,
-        ready: true,
-        cat: "luck"
+        cat: "act"
       },
       {
         id: "duel-snowball-penalty",
@@ -18735,7 +16704,7 @@ var init_games = __esm({
         content: [],
         minutes: 3,
         ready: true,
-        cat: "luck"
+        cat: "memory"
       },
       {
         id: "duel-liars-dice",
@@ -19144,7 +17113,7 @@ var init_games = __esm({
       },
       {
         id: "half-boiled-egg",
-        cat: "race",
+        cat: "memory",
         name: "Santa's Half-Boiled Egg",
         nameZh: "\u5723\u8BDE\u534A\u751F\u719F\u86CB",
         type: "timing",
@@ -19210,7 +17179,7 @@ var init_games = __esm({
       },
       {
         id: "new-year-countdown",
-        cat: "race",
+        cat: "memory",
         name: "Practice the Countdown",
         nameZh: "\u5012\u6570\u7EC3\u4E60",
         type: "timing",
@@ -19969,7 +17938,7 @@ var init_games = __esm({
       },
       {
         id: "light-pattern",
-        cat: "quiz",
+        cat: "memory",
         name: "Fix the Christmas Lights",
         nameZh: "\u5723\u8BDE\u706F\u89C4\u5F8B",
         type: "choice",
@@ -20144,7 +18113,7 @@ var init_games = __esm({
       },
       {
         id: "wrong-character",
-        cat: "quiz",
+        cat: "memory",
         name: "Santa Wrote It Wrong",
         nameZh: "\u5723\u8BDE\u8001\u4EBA\u5199\u9519\u5B57",
         type: "choice",
@@ -23286,732 +21255,33 @@ var init_games = __esm({
         ready: true
       },
       {
-        id: "newspaper-island",
-        cat: "move",
-        name: "Snowflake Island",
-        nameZh: "\u96EA\u82B1\u5B64\u5C9B",
-        type: "room",
-        icon: "\u{1F4F0}",
-        tagline: "The North Pole is melting",
-        taglineZh: "\u5317\u6781\u5728\u878D\u5316",
-        rules: [
-          "Each team stands on one newspaper",
-          "Fold it in half after every round",
-          "Last team with no foot outside wins"
-        ],
-        rulesZh: [
-          "\u6BCF\u961F\u7AD9\u5728\u4E00\u5F20\u62A5\u7EB8\u4E0A",
-          "\u6BCF\u8F6E\u628A\u62A5\u7EB8\u5BF9\u6298",
-          "\u6700\u540E\u6CA1\u8E29\u51FA\u53BB\u7684\u961F\u8D62"
-        ],
-        minPlayers: 6,
-        tags: [
-          "competitive",
-          "crazy",
-          "teams",
-          "active"
-        ],
-        options: {
-          rounds: 3,
-          seconds: 40,
-          judge: "host",
-          needs: [
-            "Newspapers\n\u62A5\u7EB8"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 4,
-        ready: true
-      },
-      {
-        id: "human-knot",
-        cat: "move",
-        name: "Tangled Christmas Lights",
-        nameZh: "\u89E3\u5F00\u5723\u8BDE\u706F",
-        type: "room",
-        icon: "\u{1F517}",
-        tagline: "Like the lights in your storeroom",
-        taglineZh: "\u5C31\u50CF\u50A8\u85CF\u5BA4\u91CC\u90A3\u56E2\u706F",
-        rules: [
-          "Stand in a circle, grab two hands",
-          "Untangle without letting go",
-          "First team to make a circle wins"
-        ],
-        rulesZh: [
-          "\u56F4\u6210\u5708\uFF0C\u6293\u4E24\u53EA\u4E0D\u540C\u7684\u624B",
-          "\u4E0D\u653E\u624B\u89E3\u5F00",
-          "\u5148\u53D8\u56DE\u5706\u5708\u7684\u961F\u8D62"
-        ],
-        minPlayers: 8,
-        tags: [
-          "crazy",
-          "teams",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "musical-cushions",
-        cat: "move",
-        name: "Musical Snow Cushions",
-        nameZh: "\u62A2\u96EA\u82B1\u5750\u57AB",
-        type: "room",
-        icon: "\u{1FA91}",
-        tagline: "Fifteen bottoms, fourteen cushions",
-        taglineZh: "\u5341\u4E94\u4E2A\u5C41\u80A1\uFF0C\u5341\u56DB\u4E2A\u5750\u57AB",
-        rules: [
-          "Walk around while music plays",
-          "Music stops: sit on a cushion",
-          "No cushion, you are out"
-        ],
-        rulesZh: [
-          "\u97F3\u4E50\u54CD\u65F6\u7ED5\u7740\u8D70",
-          "\u97F3\u4E50\u505C\u5C31\u62A2\u5750\u57AB",
-          "\u6CA1\u62A2\u5230\u5C31\u51FA\u5C40"
-        ],
-        minPlayers: 5,
-        tags: [
-          "competitive",
-          "easy",
-          "active",
-          "childhood",
-          "shows"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Cushions, one fewer than players\n\u5750\u57AB\uFF0C\u6BD4\u4EBA\u6570\u5C11\u4E00\u4E2A",
-            "Music\n\u97F3\u4E50"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "wooden-man",
-        cat: "move",
-        name: "Santa's 123 Wooden Man",
-        nameZh: "\u5723\u8BDE\u8001\u4EBA123\u6728\u5934\u4EBA",
-        type: "room",
-        icon: "\u{1F5FF}",
-        tagline: "Move and you go back to the North Pole",
-        taglineZh: "\u52A8\u4E86\u5C31\u56DE\u5317\u6781",
-        rules: [
-          "Santa faces the wall and calls 123",
-          "Run while he calls, freeze when he turns",
-          "First to touch Santa wins"
-        ],
-        rulesZh: [
-          "\u5723\u8BDE\u8001\u4EBA\u9762\u5411\u5899\u558A123",
-          "\u4ED6\u558A\u65F6\u8DD1\uFF0C\u8F6C\u5934\u5C31\u505C",
-          "\u5148\u78B0\u5230\u5723\u8BDE\u8001\u4EBA\u7684\u8D62"
-        ],
-        minPlayers: 4,
-        tags: [
-          "easy",
-          "active",
-          "childhood",
-          "local"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 90,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 4,
-        ready: true
-      },
-      {
-        id: "eagle-and-chicks",
-        cat: "move",
-        name: "Hungry Eagle and Reindeer",
-        nameZh: "\u8001\u9E70\u6293\u5C0F\u9E7F",
-        type: "room",
-        icon: "\u{1F985}",
-        tagline: "Primary school recess, but older knees",
-        taglineZh: "\u5C0F\u5B66\u4E0B\u8BFE\u65F6\u95F4\uFF0C\u4F46\u819D\u76D6\u8001\u4E86",
-        rules: [
-          "One eagle, one mother deer, a line behind",
-          "Eagle tries to tag the last deer",
-          "Survive the timer and the deer win"
-        ],
-        rulesZh: [
-          "\u4E00\u53EA\u8001\u9E70\uFF0C\u4E00\u53EA\u9E7F\u5988\u5988\uFF0C\u540E\u9762\u6392\u4E00\u6761",
-          "\u8001\u9E70\u8981\u6293\u6700\u540E\u4E00\u53EA",
-          "\u6491\u5230\u65F6\u95F4\u5230\u5C31\u662F\u5C0F\u9E7F\u8D62"
-        ],
-        minPlayers: 6,
-        tags: [
-          "crazy",
-          "teams",
-          "active",
-          "childhood",
-          "animals"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 45,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Play it in an open space, and keep it gentle.",
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "back-balloon",
-        cat: "move",
-        name: "Snowball Between Us",
-        nameZh: "\u80CC\u9760\u80CC\u8FD0\u96EA\u7403",
-        type: "room",
-        icon: "\u{1F388}",
-        tagline: "Closer. Closer. Not that close.",
-        taglineZh: "\u8FD1\u4E00\u70B9\uFF0C\u518D\u8FD1\u4E00\u70B9",
-        rules: [
-          "In pairs, balloon between your backs",
-          "Walk to the line and back, no hands",
-          "First pair home wins"
-        ],
-        rulesZh: [
-          "\u4E24\u4EBA\u4E00\u7EC4\uFF0C\u80CC\u5939\u6C14\u7403",
-          "\u8D70\u5230\u7EBF\u518D\u56DE\u6765\uFF0C\u4E0D\u80FD\u7528\u624B",
-          "\u5148\u56DE\u6765\u7684\u4E00\u7EC4\u8D62"
-        ],
-        minPlayers: 4,
-        tags: [
-          "funny",
-          "teams",
-          "active"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Balloons\n\u6C14\u7403"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "balloon-stomp",
-        cat: "move",
-        name: "Pop the Bauble",
-        nameZh: "\u8E29\u7206\u5723\u8BDE\u7403",
-        type: "room",
-        icon: "\u{1F4A5}",
-        tagline: "Protect your ankle balloon",
-        taglineZh: "\u4FDD\u62A4\u811A\u4E0A\u7684\u6C14\u7403",
-        rules: [
-          "Tie a balloon to your ankle",
-          "Pop others, protect yours",
-          "Last balloon alive wins"
-        ],
-        rulesZh: [
-          "\u628A\u6C14\u7403\u7ED1\u5728\u811A\u8E1D",
-          "\u8E29\u7206\u522B\u4EBA\u7684\uFF0C\u4FDD\u62A4\u81EA\u5DF1\u7684",
-          "\u6700\u540E\u8FD8\u6709\u6C14\u7403\u7684\u8D62"
-        ],
-        minPlayers: 4,
-        tags: [
-          "competitive",
-          "crazy",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Balloons\n\u6C14\u7403",
-            "String\n\u7EF3\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Shoes off, and older players can be judges.",
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "tinsel-limbo",
-        cat: "move",
-        name: "Tinsel Limbo",
-        nameZh: "\u5F69\u5E26\u6797\u6CE2\u821E",
-        type: "room",
-        icon: "\u{1F38A}",
-        tagline: "Your back will complain tomorrow",
-        taglineZh: "\u660E\u5929\u8170\u4F1A\u75DB",
-        rules: [
-          "Two people hold a string of tinsel",
-          "Lean back and walk under it",
-          "It gets lower; last one through wins"
-        ],
-        rulesZh: [
-          "\u4E24\u4EBA\u62C9\u7740\u4E00\u6761\u5F69\u5E26",
-          "\u5F80\u540E\u4EF0\u8D70\u8FC7\u53BB",
-          "\u8D8A\u6765\u8D8A\u4F4E\uFF0C\u6700\u540E\u8FC7\u5F97\u4E86\u7684\u8D62"
-        ],
-        minPlayers: 4,
-        tags: [
-          "crazy",
-          "funny",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "Tinsel or string\n\u5F69\u5E26\u6216\u7EF3\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "santa-dress-relay",
-        cat: "move",
-        name: "Dress the Santa Relay",
-        nameZh: "\u5723\u8BDE\u8001\u4EBA\u6362\u88C5\u63A5\u529B",
-        type: "room",
-        icon: "\u{1F9E5}",
-        tagline: "One suit, whole team, very sweaty",
-        taglineZh: "\u4E00\u5957\u8863\u670D\uFF0C\u5168\u961F\u8F6E\u6D41\u7A7F",
-        rules: [
-          "Run, put on the hat and big shirt",
-          "Run back and pass them on",
-          "First team finished wins"
-        ],
-        rulesZh: [
-          "\u8DD1\u8FC7\u53BB\u7A7F\u4E0A\u5E3D\u5B50\u548C\u5927\u8863",
-          "\u8DD1\u56DE\u6765\u8131\u7ED9\u4E0B\u4E00\u4E2A",
-          "\u5148\u5B8C\u6210\u7684\u961F\u8D62"
-        ],
-        minPlayers: 6,
-        tags: [
-          "competitive",
-          "crazy",
-          "teams",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "2 hats\n2 \u9876\u5E3D\u5B50",
-            "2 big shirts\n2 \u4EF6\u5927\u8863\u670D"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "silent-birthday-line",
-        cat: "move",
-        name: "Silent Snow Line",
-        nameZh: "\u9759\u9759\u6392\u751F\u65E5",
-        type: "room",
-        icon: "\u{1F92B}",
-        tagline: "Silent night, really silent",
-        taglineZh: "\u5E73\u5B89\u591C\uFF0C\u771F\u7684\u8981\u5B89\u9759",
-        rules: [
-          "Line up by birthday, January to December",
-          "No talking, only hand signs",
-          "First team in the right order wins"
-        ],
-        rulesZh: [
-          "\u6309\u751F\u65E5\u6708\u4EFD\u6392\u961F",
-          "\u4E0D\u80FD\u8BF4\u8BDD\uFF0C\u53EA\u80FD\u6BD4\u624B\u52BF",
-          "\u5148\u6392\u5BF9\u7684\u961F\u8D62"
-        ],
-        minPlayers: 6,
-        tags: [
-          "easy",
-          "teams",
-          "active"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "capteh",
-        cat: "skill",
-        name: "Santa Kicks Capteh",
-        nameZh: "\u5723\u8BDE\u8E22\u6BFD\u5B50",
-        type: "room",
-        icon: "\u{1F9B6}",
-        tagline: "Uncle was the school champion",
-        taglineZh: "\u5B89\u54E5\u4EE5\u524D\u662F\u6821\u961F",
-        rules: [
-          "Kick the capteh and count",
-          "Hands are not allowed",
-          "Most kicks in a row wins"
-        ],
-        rulesZh: [
-          "\u8E22\u6BFD\u5B50\u5E76\u6570\u6570",
-          "\u4E0D\u80FD\u7528\u624B",
-          "\u8FDE\u7EED\u8E22\u6700\u591A\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "competitive",
-          "active",
-          "family",
-          "childhood",
-          "local"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 45,
-          judge: "host",
-          needs: [
-            "A capteh, or a small bean bag\n\u6BFD\u5B50\u6216\u5C0F\u6C99\u5305"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "taste-test",
-        cat: "skill",
-        name: "Blindfold Kopitiam Taste Test",
-        nameZh: "\u8499\u773C\u8BD5\u5473",
-        type: "room",
-        icon: "\u{1F60B}",
-        tagline: "Is this cola or kicap? Trust nobody.",
-        taglineZh: "\u8FD9\u662F\u53EF\u4E50\u8FD8\u662F\u9171\u6CB9\uFF1F",
-        rules: [
-          "Close your eyes and taste a little",
-          "Say what it is",
-          "Most right answers wins"
-        ],
-        rulesZh: [
-          "\u95ED\u4E0A\u773C\u8BD5\u4E00\u5C0F\u53E3",
-          "\u8BF4\u51FA\u662F\u4EC0\u4E48",
-          "\u731C\u5BF9\u6700\u591A\u7684\u8D62"
-        ],
-        minPlayers: 3,
-        tags: [
-          "funny",
-          "seated",
-          "food",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [
-            "5 snacks or drinks\n5 \u79CD\u96F6\u98DF\u6216\u996E\u6599",
-            "Spoons\n\u6C64\u5319"
-          ],
-          performer: false
-        },
-        content: [],
-        note: "Ask about allergies first.",
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "whats-missing",
-        cat: "skill",
-        name: "What Did Santa Take?",
-        nameZh: "\u5723\u8BDE\u8001\u4EBA\u62FF\u8D70\u4E86\u4EC0\u4E48",
-        type: "room",
-        icon: "\u{1F9FA}",
-        tagline: "He gives, he also takes",
-        taglineZh: "\u4ED6\u4F1A\u9001\uFF0C\u4E5F\u4F1A\u62FF",
-        rules: [
-          "Look at 12 things for 30 seconds",
-          "Close eyes; the host takes one away",
-          "First to shout what is missing wins"
-        ],
-        rulesZh: [
-          "\u770B\u5341\u4E8C\u6837\u4E1C\u897F\u4E09\u5341\u79D2",
-          "\u95ED\u773C\uFF0C\u4E3B\u6301\u4EBA\u62FF\u8D70\u4E00\u6837",
-          "\u5148\u558A\u51FA\u5C11\u4E86\u4EC0\u4E48\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "seated"
-        ],
-        options: {
-          rounds: 3,
-          seconds: 45,
-          judge: "host",
-          needs: [
-            "12 small things on a tray\n\u6258\u76D8\u4E0A 12 \u6837\u5C0F\u4E1C\u897F"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 4,
-        ready: true
-      },
-      {
-        id: "coin-in-cup",
-        cat: "skill",
-        name: "Coin in the Sinking Bauble",
-        nameZh: "\u6C34\u4E2D\u6295\u5E01",
-        type: "room",
-        icon: "\u{1F4B0}",
-        tagline: "Fairground skills, kitchen budget",
-        taglineZh: "\u6E38\u4E50\u573A\u7684\u6280\u672F\uFF0C\u53A8\u623F\u7684\u9884\u7B97",
-        rules: [
-          "A small cup sits inside a bowl of water",
-          "Drop coins from above",
-          "Most coins inside the cup wins"
-        ],
-        rulesZh: [
-          "\u5C0F\u676F\u5B50\u653E\u5728\u4E00\u7897\u6C34\u91CC",
-          "\u4ECE\u4E0A\u9762\u653E\u786C\u5E01",
-          "\u6295\u8FDB\u6700\u591A\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "money"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Bowl of water\n\u4E00\u7897\u6C34",
-            "Small cup\n\u5C0F\u676F\u5B50",
-            "Coins\n\u786C\u5E01"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "orange-peel",
-        cat: "skill",
-        name: "Longest Orange Peel",
-        nameZh: "\u6700\u957F\u7684\u67D1\u76AE",
-        type: "room",
-        icon: "\u{1F34A}",
-        tagline: "Do not breathe",
-        taglineZh: "\u4E0D\u8981\u547C\u5438",
-        rules: [
-          "Everyone gets one mandarin orange",
-          "Peel it in one long piece",
-          "Longest peel wins, then eat it"
-        ],
-        rulesZh: [
-          "\u6BCF\u4EBA\u4E00\u7C92\u67D1",
-          "\u5265\u6210\u4E00\u6761\u4E0D\u65AD\u7684\u76AE",
-          "\u6700\u957F\u7684\u8D62\uFF0C\u7136\u540E\u5403\u6389"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "calm",
-          "seated",
-          "food"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [
-            "Mandarin oranges\n\u67D1"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "orange-tower",
-        cat: "skill",
-        name: "Mandarin Snowman",
-        nameZh: "\u53E0\u67D1\u96EA\u4EBA",
-        type: "room",
-        icon: "\u26C4",
-        tagline: "Three oranges, zero balance",
-        taglineZh: "\u4E09\u7C92\u67D1\uFF0C\u96F6\u5E73\u8861\u611F",
-        rules: [
-          "Stack oranges into a snowman",
-          "It must stand for three seconds",
-          "Tallest tower wins"
-        ],
-        rulesZh: [
-          "\u628A\u67D1\u53E0\u6210\u96EA\u4EBA",
-          "\u8981\u7AD9\u4E09\u79D2",
-          "\u53E0\u6700\u9AD8\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "competitive",
-          "easy",
-          "seated",
-          "food"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Mandarin oranges\n\u67D1"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "spoon-egg-race",
-        cat: "move",
-        name: "Rudolph's Nose on a Spoon",
-        nameZh: "\u6C64\u5319\u8FD0\u7EA2\u9F3B\u5B50",
-        type: "room",
-        icon: "\u{1F944}",
-        tagline: "Do not drop his nose",
-        taglineZh: "\u522B\u6389\u4E86\u4ED6\u7684\u9F3B\u5B50",
-        rules: [
-          "Balance a ping pong ball on a spoon",
-          "Walk to the line and back",
-          "Drop it and start again; fastest wins"
-        ],
-        rulesZh: [
-          "\u6C64\u5319\u4E0A\u653E\u4E52\u4E53\u7403",
-          "\u8D70\u5230\u7EBF\u518D\u56DE\u6765",
-          "\u6389\u4E86\u91CD\u6765\uFF0C\u6700\u5FEB\u7684\u8D62"
-        ],
-        minPlayers: 3,
-        tags: [
-          "easy",
-          "active",
-          "food",
-          "animals"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "Spoons\n\u6C64\u5319",
-            "Ping pong balls\n\u4E52\u4E53\u7403"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "tissue-bowling",
-        cat: "skill",
-        name: "Toilet Roll Snowman Bowling",
-        nameZh: "\u5395\u7EB8\u96EA\u4EBA\u4FDD\u9F84",
-        type: "room",
-        icon: "\u{1F3B3}",
-        tagline: "Panic-buying was useful after all",
-        taglineZh: "\u539F\u6765\u56E4\u5395\u7EB8\u6709\u7528",
-        rules: [
-          "Stack six toilet rolls",
-          "Roll an orange to knock them down",
-          "Most rolls down in two tries wins"
-        ],
-        rulesZh: [
-          "\u53E0\u516D\u5377\u5395\u7EB8",
-          "\u6EDA\u4E00\u7C92\u67D1\u53BB\u649E",
-          "\u4E24\u6B21\u649E\u5012\u6700\u591A\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "funny"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [
-            "6 toilet rolls\n6 \u5377\u5395\u7EB8",
-            "An orange or ball\n\u67D1\u6216\u7403"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true
-      },
-      {
         id: "say-it-with-feeling",
         cat: "act",
         name: "Say 'Merry Christmas' Like\u2026",
         nameZh: "\u7528\u8FD9\u79CD\u8BED\u6C14\u8BF4\u5723\u8BDE\u5FEB\u4E50",
-        type: "room",
+        type: "act",
         icon: "\u{1F3AC}",
         tagline: "Two words, a hundred feelings",
         taglineZh: "\u4E00\u53E5\u8BDD\uFF0C\u4E00\u767E\u79CD\u611F\u60C5",
         rules: [
           "The performer gets a secret mood",
           "Say only 'Merry Christmas, \u5723\u8BDE\u5FEB\u4E50'",
-          "First to shout the mood scores"
+          "Everyone taps the answer on their phone"
         ],
         rulesZh: [
           "\u8868\u6F14\u8005\u62FF\u5230\u79D8\u5BC6\u60C5\u7EEA",
           "\u53EA\u80FD\u8BF4\u5723\u8BDE\u5FEB\u4E50",
-          "\u5148\u558A\u5BF9\u60C5\u7EEA\u7684\u5F97\u5206"
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
         ],
         minPlayers: 4,
         tags: [
           "easy",
-          "funny"
+          "funny",
+          "posing"
         ],
         options: {
           rounds: 5,
-          seconds: 40,
-          judge: "host",
-          needs: [],
-          performer: true
+          seconds: 30
         },
         content: [
           "You need the toilet\n\u4F60\u6025\u7740\u4E0A\u5395\u6240",
@@ -24028,43 +21298,6 @@ var init_games = __esm({
           "You are telling a secret\n\u4F60\u5728\u8BB2\u79D8\u5BC6"
         ],
         minutes: 6,
-        ready: true
-      },
-      {
-        id: "reverse-charades",
-        cat: "act",
-        name: "Whole Village Charades",
-        nameZh: "\u5168\u6751\u6BD4\u624B\u753B\u811A",
-        type: "room",
-        icon: "\u{1F64C}",
-        tagline: "Fifteen actors, one confused guesser",
-        taglineZh: "\u5341\u4E94\u4E2A\u6F14\u5458\uFF0C\u4E00\u4E2A\u731C\u7684\u4EBA",
-        rules: [
-          "One person turns away from the TV",
-          "Everyone else acts it out together",
-          "Guess as many as you can"
-        ],
-        rulesZh: [
-          "\u4E00\u4E2A\u4EBA\u80CC\u5BF9\u7535\u89C6",
-          "\u5176\u4ED6\u4EBA\u4E00\u8D77\u6F14\u51FA\u6765",
-          "\u731C\u8D8A\u591A\u8D8A\u597D"
-        ],
-        minPlayers: 5,
-        tags: [
-          "crazy",
-          "funny",
-          "teams"
-        ],
-        options: {
-          rounds: 3,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "The host picks the words, for example Santa stuck in a chimney, lion dance, traffic jam, making roti canai, washing a dog.",
-        minutes: 4,
         ready: true
       },
       {
@@ -24089,14 +21322,15 @@ var init_games = __esm({
         minPlayers: 4,
         tags: [
           "easy",
-          "funny"
+          "funny",
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 45,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
@@ -24113,29 +21347,28 @@ var init_games = __esm({
         taglineZh: "\u53C8\u6709\u4EBA\u7728\u773C",
         rules: [
           "The host shouts a theme",
-          "Teams freeze in a pose by three",
-          "Funniest photo wins"
+          "Everyone freezes in a pose by three",
+          "Vote on your phone for the best pose"
         ],
         rulesZh: [
           "\u4E3B\u6301\u4EBA\u558A\u4E00\u4E2A\u4E3B\u9898",
-          "\u6570\u5230\u4E09\u6446\u597D\u59FF\u52BF",
-          "\u6700\u597D\u7B11\u7684\u7167\u7247\u8D62"
+          "\u6570\u5230\u4E09\uFF0C\u5927\u5BB6\u6446\u597D\u59FF\u52BF",
+          "\u7528\u624B\u673A\u6295\u7968\u9009\u6700\u597D\u7684\u59FF\u52BF"
         ],
         minPlayers: 6,
         tags: [
           "funny",
-          "teams",
-          "family"
+          "family",
+          "posing"
         ],
         options: {
           rounds: 4,
           seconds: 40,
-          judge: "host",
-          needs: [],
-          performer: false
+          judge: "vote",
+          performer: false,
+          needs: []
         },
         content: [],
-        note: "Themes to shout: someone farted, lift stuck, bride ran away, Santa broke the roof, last piece of chicken, ghost behind us.",
         minutes: 4,
         ready: true
       },
@@ -24146,15 +21379,15 @@ var init_games = __esm({
         nameZh: "\u4E09\u5341\u79D2\u5E7F\u544A",
         type: "room",
         icon: "\u{1F4E2}",
-        tagline: "Buy one, free one reindeer",
-        taglineZh: "\u4E70\u4E00\u9001\u4E00\u53EA\u9A6F\u9E7F",
+        tagline: "Slightly used, 3% battery, best price",
+        taglineZh: "\u7528\u8FC7\u4E00\u70B9\u70B9\uFF0C\u7535\u91CF 3%\uFF0C\u6700\u4F4E\u4EF7",
         rules: [
-          "Grab any object in the room",
+          "Your own phone is the product",
           "Sell it as the perfect Christmas gift",
           "Everyone votes for the best seller"
         ],
         rulesZh: [
-          "\u62FF\u623F\u95F4\u91CC\u4EFB\u4F55\u4E1C\u897F",
+          "\u4F60\u81EA\u5DF1\u7684\u624B\u673A\u5C31\u662F\u4EA7\u54C1",
           "\u628A\u5B83\u5F53\u6700\u68D2\u7684\u5723\u8BDE\u793C\u7269\u63A8\u9500",
           "\u5927\u5BB6\u6295\u7968\u9009\u6700\u4F1A\u5356\u7684"
         ],
@@ -24163,14 +21396,15 @@ var init_games = __esm({
           "crazy",
           "funny",
           "shows",
-          "animals"
+          "animals",
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 90,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
@@ -24202,14 +21436,15 @@ var init_games = __esm({
           "food",
           "childhood",
           "shows",
-          "animals"
+          "animals",
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 45,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
@@ -24237,14 +21472,15 @@ var init_games = __esm({
         minPlayers: 4,
         tags: [
           "crazy",
-          "funny"
+          "funny",
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 60,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
@@ -24260,12 +21496,12 @@ var init_games = __esm({
         tagline: "No voice needed, only drama",
         taglineZh: "\u4E0D\u7528\u58F0\u97F3\uFF0C\u53EA\u8981\u620F",
         rules: [
-          "Pick a song and play it loud",
+          "Play a song on your phone, loud",
           "Perform it with no real singing",
           "Everyone votes for the best star"
         ],
         rulesZh: [
-          "\u9009\u4E00\u9996\u6B4C\u5927\u58F0\u64AD",
+          "\u7528\u624B\u673A\u5927\u58F0\u64AD\u4E00\u9996\u6B4C",
           "\u53EA\u5BF9\u5634\u8868\u6F14",
           "\u5927\u5BB6\u6295\u7968\u9009\u5DE8\u661F"
         ],
@@ -24280,90 +21516,11 @@ var init_games = __esm({
           rounds: 1,
           seconds: 75,
           judge: "vote",
-          needs: [
-            "Music\n\u97F3\u4E50"
-          ],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
-        ready: true
-      },
-      {
-        id: "kitchen-band",
-        cat: "music",
-        name: "Kitchen Jingle Band",
-        nameZh: "\u53A8\u623F\u4E50\u961F",
-        type: "room",
-        icon: "\u{1F941}",
-        tagline: "Sorry, neighbours",
-        taglineZh: "\u90BB\u5C45\u5BF9\u4E0D\u8D77",
-        rules: [
-          "Teams grab things from the kitchen",
-          "Play one song on them",
-          "Everyone votes for the best band"
-        ],
-        rulesZh: [
-          "\u6BCF\u961F\u62FF\u53A8\u623F\u7528\u5177",
-          "\u5408\u594F\u4E00\u9996\u6B4C",
-          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u4F73\u4E50\u961F"
-        ],
-        minPlayers: 6,
-        tags: [
-          "crazy",
-          "teams",
-          "music"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "vote",
-          needs: [
-            "Pots, spoons, bottles\n\u9505\u3001\u6C64\u5319\u3001\u74F6\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "sing-one-word",
-        cat: "music",
-        name: "Sing a Song With This Word",
-        nameZh: "\u5531\u51FA\u6709\u8FD9\u4E2A\u5B57\u7684\u6B4C",
-        type: "room",
-        icon: "\u{1F3B6}",
-        tagline: "Everyone knows one line only",
-        taglineZh: "\u5927\u5BB6\u90FD\u53EA\u4F1A\u4E00\u53E5",
-        rules: [
-          "The host says a word, like \u7231 or snow",
-          "Sing any line that has it",
-          "Last person with a song wins"
-        ],
-        rulesZh: [
-          "\u4E3B\u6301\u4EBA\u8BF4\u4E00\u4E2A\u5B57\uFF0C\u5982\u7231\u6216\u96EA",
-          "\u5531\u51FA\u6709\u8FD9\u4E2A\u5B57\u7684\u6B4C\u8BCD",
-          "\u6700\u540E\u8FD8\u5531\u5F97\u51FA\u7684\u8D62"
-        ],
-        minPlayers: 3,
-        tags: [
-          "competitive",
-          "easy",
-          "music",
-          "seated",
-          "shows"
-        ],
-        options: {
-          rounds: 3,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Words to use: \u7231, \u5FC3, \u4F60, \u96EA, \u591C, \u670B\u53CB, love, snow, baby, night.",
-        minutes: 4,
         ready: true
       },
       {
@@ -24396,169 +21553,16 @@ var init_games = __esm({
           rounds: 1,
           seconds: 60,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
-        ready: true
-      },
-      {
-        id: "pasar-malam-chain",
-        cat: "talk",
-        name: "Santa Went to Pasar Malam",
-        nameZh: "\u5723\u8BDE\u8001\u4EBA\u901B\u591C\u5E02",
-        type: "room",
-        icon: "\u{1F6D2}",
-        tagline: "He bought satay, socks, and a fish",
-        taglineZh: "\u4ED6\u4E70\u4E86\u6C99\u7239\u3001\u889C\u5B50\u548C\u4E00\u6761\u9C7C",
-        rules: [
-          "'Santa went to pasar malam and bought\u2026'",
-          "Repeat the whole list, add one thing",
-          "Forget something and you are out"
-        ],
-        rulesZh: [
-          "\u300C\u5723\u8BDE\u8001\u4EBA\u53BB\u591C\u5E02\u4E70\u4E86\u2026\u2026\u300D",
-          "\u91CD\u590D\u5168\u90E8\uFF0C\u518D\u52A0\u4E00\u6837",
-          "\u5FD8\u8BB0\u5C31\u51FA\u5C40"
-        ],
-        minPlayers: 3,
-        tags: [
-          "easy",
-          "talking",
-          "seated",
-          "food",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "one-word-story",
-        cat: "talk",
-        name: "One Word Christmas Story",
-        nameZh: "\u4E00\u4EBA\u4E00\u8BCD\u8BB2\u6545\u4E8B",
-        type: "room",
-        icon: "\u{1F4D6}",
-        tagline: "Once upon a time Santa ate Grandma's",
-        taglineZh: "\u4ECE\u524D\u5723\u8BDE\u8001\u4EBA\u5403\u4E86\u963F\u5B37\u7684",
-        rules: [
-          "Tell a story, one word each",
-          "Speak within three seconds",
-          "Stop too long and you are out"
-        ],
-        rulesZh: [
-          "\u6BCF\u4EBA\u4E00\u4E2A\u8BCD\u8BB2\u6545\u4E8B",
-          "\u4E09\u79D2\u5185\u8981\u8BF4",
-          "\u505C\u592A\u4E45\u5C31\u51FA\u5C40"
-        ],
-        minPlayers: 4,
-        tags: [
-          "easy",
-          "funny",
-          "talking",
-          "seated",
-          "family"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "count-together",
-        cat: "talk",
-        name: "Count to 20 Together",
-        nameZh: "\u4E00\u8D77\u6570\u5230\u4E8C\u5341",
-        type: "room",
-        icon: "\u{1F522}",
-        tagline: "No plan. No leader. No hope.",
-        taglineZh: "\u6CA1\u8BA1\u5212\uFF0C\u6CA1\u961F\u957F\uFF0C\u6CA1\u5E0C\u671B",
-        rules: [
-          "Count from 1 to 20 as a group",
-          "Anyone says the next number",
-          "Two speak at once? Start again"
-        ],
-        rulesZh: [
-          "\u5168\u4F53\u4ECE\u4E00\u6570\u5230\u4E8C\u5341",
-          "\u8C01\u90FD\u53EF\u4EE5\u8BF4\u4E0B\u4E00\u4E2A",
-          "\u4E24\u4EBA\u540C\u65F6\u8BF4\u5C31\u91CD\u6765"
-        ],
-        minPlayers: 5,
-        tags: [
-          "easy",
-          "teams",
-          "calm",
-          "talking",
-          "seated"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 120,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Everyone wins together if the group reaches 20, so pick everybody.",
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "finger-thumbs",
-        cat: "talk",
-        name: "Thumbs Up, Santa!",
-        nameZh: "\u731C\u62C7\u6307",
-        type: "room",
-        icon: "\u{1F44D}",
-        tagline: "Two, four, thumbs, go!",
-        taglineZh: "\u4E8C\u3001\u56DB\u3001\u8D77\uFF01",
-        rules: [
-          "Fists together; one person calls a number",
-          "Everyone lifts 0, 1 or 2 thumbs",
-          "Call the exact total to win"
-        ],
-        rulesZh: [
-          "\u62F3\u5934\u9760\u4E00\u8D77\uFF0C\u4E00\u4EBA\u558A\u6570\u5B57",
-          "\u6BCF\u4EBA\u62AC\u96F6\u3001\u4E00\u6216\u4E8C\u4E2A\u62C7\u6307",
-          "\u558A\u4E2D\u603B\u6570\u5C31\u8D62"
-        ],
-        minPlayers: 3,
-        tags: [
-          "competitive",
-          "easy",
-          "talking",
-          "seated",
-          "local"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
         ready: true
       },
       {
         id: "rap-battle",
-        cat: "talk",
+        cat: "act",
         name: "Santa Rap Battle",
         nameZh: "\u5723\u8BDE\u9976\u820C\u5927\u6218",
         type: "room",
@@ -24580,128 +21584,17 @@ var init_games = __esm({
           "crazy",
           "funny",
           "talking",
-          "seated"
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 75,
           judge: "vote",
-          needs: [],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         minutes: 2,
-        ready: true
-      },
-      {
-        id: "sleepy-village",
-        cat: "bluff",
-        name: "Silent Night, Someone Is Naughty",
-        nameZh: "\u5E73\u5B89\u591C\u8BF7\u95ED\u773C",
-        type: "room",
-        icon: "\u{1F319}",
-        tagline: "Everyone close your eyes",
-        taglineZh: "\u5929\u9ED1\u8BF7\u95ED\u773C",
-        rules: [
-          "The host secretly taps one naughty elf",
-          "Elf winks at people to make them sleep",
-          "Catch the winker to win"
-        ],
-        rulesZh: [
-          "\u4E3B\u6301\u4EBA\u5077\u5077\u70B9\u4E00\u4E2A\u574F\u7CBE\u7075",
-          "\u574F\u7CBE\u7075\u7728\u773C\u8BA9\u4EBA\u7761\u7740",
-          "\u6293\u5230\u7728\u773C\u7684\u4EBA\u5C31\u8D62"
-        ],
-        minPlayers: 6,
-        tags: [
-          "competitive",
-          "seated"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 180,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        note: "Accuse wrongly and you fall asleep too. If nobody catches the elf, pick the elf as the winner.",
-        minutes: 7,
-        ready: true
-      },
-      {
-        id: "three-changes",
-        cat: "bluff",
-        name: "Elf Detective",
-        nameZh: "\u7CBE\u7075\u4FA6\u63A2",
-        type: "room",
-        icon: "\u{1F50D}",
-        tagline: "You took off a sock. Suspicious.",
-        taglineZh: "\u4F60\u8131\u4E86\u4E00\u53EA\u889C\u5B50\uFF0C\u53EF\u7591",
-        rules: [
-          "Two people face each other and look",
-          "Turn around and change three things",
-          "Spot all three first to win"
-        ],
-        rulesZh: [
-          "\u4E24\u4EBA\u9762\u5BF9\u9762\u4ED4\u7EC6\u770B",
-          "\u8F6C\u8EAB\u6539\u53D8\u4E09\u4E2A\u5730\u65B9",
-          "\u5148\u627E\u51FA\u4E09\u5904\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "competitive",
-          "easy",
-          "money"
-        ],
-        options: {
-          rounds: 2,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        minutes: 3,
-        ready: true
-      },
-      {
-        id: "which-hand",
-        cat: "bluff",
-        name: "Which Hand, Santa?",
-        nameZh: "\u731C\u731C\u5728\u54EA\u53EA\u624B",
-        type: "room",
-        icon: "\u270A",
-        tagline: "The oldest poker face in the family",
-        taglineZh: "\u5168\u5BB6\u6700\u4F1A\u88C5\u7684\u8138",
-        rules: [
-          "Team A passes a coin under the table",
-          "Hands up, fists closed on the table",
-          "Team B finds the coin to win"
-        ],
-        rulesZh: [
-          "\u7532\u961F\u5728\u684C\u4E0B\u4F20\u786C\u5E01",
-          "\u5168\u90E8\u63E1\u62F3\u653E\u684C\u4E0A",
-          "\u4E59\u961F\u627E\u5230\u786C\u5E01\u5C31\u8D62"
-        ],
-        minPlayers: 6,
-        tags: [
-          "easy",
-          "teams",
-          "seated",
-          "family"
-        ],
-        options: {
-          rounds: 4,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "A coin\n\u4E00\u679A\u786C\u5E01"
-          ],
-          performer: false
-        },
-        content: [],
-        minutes: 6,
         ready: true
       },
       {
@@ -25466,246 +22359,6 @@ var init_games = __esm({
         ready: true
       },
       {
-        id: "duel-split-jus",
-        cat: "move",
-        name: "One Two Jus Splits",
-        nameZh: "\u526A\u5200\u77F3\u5934\u5E03\u5288\u817F",
-        type: "room",
-        icon: "\u{1F938}",
-        tagline: "Wear loose pants",
-        taglineZh: "\u8BF7\u7A7F\u5BBD\u677E\u88E4\u5B50",
-        rules: [
-          "Play rock-paper-scissors",
-          "Loser slides one foot further out",
-          "First to fall or give up loses"
-        ],
-        rulesZh: [
-          "\u73A9\u526A\u5200\u77F3\u5934\u5E03",
-          "\u8F93\u7684\u4EBA\u811A\u5F20\u5F00\u4E00\u6B65",
-          "\u5148\u8DCC\u5012\u6216\u6295\u964D\u7684\u8F93"
-        ],
-        minPlayers: 2,
-        tags: [
-          "crazy",
-          "funny",
-          "active",
-          "local"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [],
-          performer: false
-        },
-        content: [],
-        duel: true,
-        maxPlayers: 2,
-        note: "Stop when it hurts. Younger players only.",
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "duel-coin-football",
-        cat: "skill",
-        name: "Christmas Coin Football",
-        nameZh: "\u5723\u8BDE\u786C\u5E01\u8DB3\u7403",
-        type: "room",
-        icon: "\u{1F4B0}",
-        tagline: "World Cup, on the dining table",
-        taglineZh: "\u996D\u684C\u4E0A\u7684\u4E16\u754C\u676F",
-        rules: [
-          "Slide three coins across the table",
-          "Flick one between the other two",
-          "First goal wins"
-        ],
-        rulesZh: [
-          "\u684C\u4E0A\u6ED1\u4E09\u4E2A\u786C\u5E01",
-          "\u5F39\u4E00\u4E2A\u7A7F\u8FC7\u53E6\u5916\u4E24\u4E2A",
-          "\u5148\u8FDB\u7403\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "competitive",
-          "seated"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 90,
-          judge: "host",
-          needs: [
-            "3 coins\n3 \u4E2A\u786C\u5E01",
-            "A table\n\u684C\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        duel: true,
-        maxPlayers: 2,
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "duel-water-pour",
-        cat: "skill",
-        name: "Pour It to the Line",
-        nameZh: "\u5012\u6C34\u5230\u521A\u521A\u597D",
-        type: "room",
-        icon: "\u{1F4A7}",
-        tagline: "Barista Santa, no spilling",
-        taglineZh: "\u5723\u8BDE\u5496\u5561\u5E08\uFF0C\u4E0D\u80FD\u6EF4",
-        rules: [
-          "Mark a line on both cups",
-          "Pour in one go, no stopping",
-          "Closest to the line wins"
-        ],
-        rulesZh: [
-          "\u4E24\u4E2A\u676F\u5B50\u753B\u4E00\u6761\u7EBF",
-          "\u4E00\u6B21\u5012\u5B8C\uFF0C\u4E0D\u80FD\u505C",
-          "\u6700\u63A5\u8FD1\u7EBF\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "calm",
-          "seated"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "host",
-          needs: [
-            "2 same cups\n2 \u4E2A\u4E00\u6837\u7684\u676F\u5B50",
-            "Water\n\u6C34"
-          ],
-          performer: false
-        },
-        content: [],
-        duel: true,
-        maxPlayers: 2,
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "duel-head-book-walk",
-        cat: "move",
-        name: "Present on Your Head",
-        nameZh: "\u5934\u9876\u793C\u7269\u8D70\u8DEF",
-        type: "room",
-        icon: "\u{1F381}",
-        tagline: "Miss Universe, North Pole round",
-        taglineZh: "\u73AF\u7403\u5C0F\u59D0\u5317\u6781\u7AD9",
-        rules: [
-          "Put a present or book on your head",
-          "Walk to the line and back, no hands",
-          "First back without dropping wins"
-        ],
-        rulesZh: [
-          "\u5934\u4E0A\u653E\u793C\u7269\u6216\u4E66",
-          "\u8D70\u5230\u7EBF\u518D\u56DE\u6765\uFF0C\u4E0D\u80FD\u6276",
-          "\u6CA1\u6389\u5148\u56DE\u6765\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "funny",
-          "active",
-          "gifts"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "2 books or boxes\n2 \u672C\u4E66\u6216\u76D2\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        duel: true,
-        maxPlayers: 2,
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "duel-sock-pairing",
-        cat: "skill",
-        name: "Blind Sock Matching",
-        nameZh: "\u8499\u773C\u914D\u889C\u5B50",
-        type: "room",
-        icon: "\u{1F9E6}",
-        tagline: "The missing sock is always missing",
-        taglineZh: "\u5C11\u4E00\u53EA\u7684\u6C38\u8FDC\u5C11\u4E00\u53EA",
-        rules: [
-          "Mix ten pairs of socks in a pile",
-          "Eyes closed, find matching pairs",
-          "Most pairs wins"
-        ],
-        rulesZh: [
-          "\u628A\u5341\u53CC\u889C\u5B50\u6DF7\u5728\u4E00\u8D77",
-          "\u95ED\u773C\u627E\u51FA\u6210\u53CC\u7684",
-          "\u914D\u5BF9\u6700\u591A\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "easy",
-          "funny"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 60,
-          judge: "host",
-          needs: [
-            "10 pairs of socks\n10 \u53CC\u889C\u5B50"
-          ],
-          performer: false
-        },
-        content: [],
-        duel: true,
-        maxPlayers: 2,
-        minutes: 2,
-        ready: true
-      },
-      {
-        id: "duel-tissue-blow",
-        cat: "skill",
-        name: "Snowflake Keep-Up",
-        nameZh: "\u5439\u96EA\u82B1\u4E0D\u843D\u5730",
-        type: "room",
-        icon: "\u{1F32C}\uFE0F",
-        tagline: "Blow like it is birthday cake",
-        taglineZh: "\u50CF\u5439\u751F\u65E5\u86CB\u7CD5\u90A3\u6837\u5439",
-        rules: [
-          "One small piece of tissue each",
-          "Keep it in the air by blowing",
-          "Last one floating wins"
-        ],
-        rulesZh: [
-          "\u6BCF\u4EBA\u4E00\u5C0F\u7247\u7EB8\u5DFE",
-          "\u7528\u5634\u5439\uFF0C\u4E0D\u8BA9\u5B83\u6389",
-          "\u6700\u540E\u8FD8\u5728\u7A7A\u4E2D\u7684\u8D62"
-        ],
-        minPlayers: 2,
-        tags: [
-          "crazy",
-          "funny"
-        ],
-        options: {
-          rounds: 1,
-          seconds: 45,
-          judge: "host",
-          needs: [
-            "Tissue paper\n\u7EB8\u5DFE"
-          ],
-          performer: false
-        },
-        content: [],
-        duel: true,
-        maxPlayers: 2,
-        minutes: 2,
-        ready: true
-      },
-      {
         id: "duel-air-guitar",
         cat: "music",
         name: "Air Guitar Showdown",
@@ -25715,12 +22368,12 @@ var init_games = __esm({
         tagline: "The guitar is not real. The hair is.",
         taglineZh: "\u5409\u4ED6\u662F\u5047\u7684\uFF0C\u5934\u53D1\u662F\u771F\u7684",
         rules: [
-          "Play one loud song for both",
+          "Play one loud song on a phone",
           "Play air guitar like a rock star",
           "Everyone votes for the winner"
         ],
         rulesZh: [
-          "\u64AD\u4E00\u9996\u5927\u58F0\u7684\u6B4C",
+          "\u7528\u624B\u673A\u64AD\u4E00\u9996\u5927\u58F0\u7684\u6B4C",
           "\u50CF\u6447\u6EDA\u5DE8\u661F\u5F39\u7A7A\u6C14\u5409\u4ED6",
           "\u5927\u5BB6\u6295\u7968\u9009\u8D62\u5BB6"
         ],
@@ -25734,10 +22387,8 @@ var init_games = __esm({
           rounds: 1,
           seconds: 45,
           judge: "vote",
-          needs: [
-            "Music\n\u97F3\u4E50"
-          ],
-          performer: false
+          performer: false,
+          needs: []
         },
         content: [],
         duel: true,
@@ -25747,7 +22398,7 @@ var init_games = __esm({
       },
       {
         id: "duel-compliment-insult",
-        cat: "talk",
+        cat: "act",
         name: "Sweetest Pick-Up Line",
         nameZh: "\u571F\u5473\u60C5\u8BDD\u5BF9\u51B3",
         type: "room",
@@ -25769,16 +22420,7381 @@ var init_games = __esm({
           "crazy",
           "funny",
           "talking",
-          "seated"
+          "posing"
         ],
         options: {
           rounds: 1,
           seconds: 60,
           judge: "vote",
+          performer: false,
+          needs: []
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "photo-hoarder",
+        cat: "together",
+        name: "Photo Hoarder",
+        nameZh: "\u76F8\u7247\u738B",
+        type: "known",
+        icon: "\u{1F5BC}\uFE0F",
+        tagline: "4,000 of them are food",
+        taglineZh: "\u5176\u4E2D\u56DB\u5343\u5F20\u662F\u98DF\u7269",
+        rules: [
+          "One person checks their own phone",
+          "They type the number in secret",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u770B\u81EA\u5DF1\u7684\u624B\u673A",
+          "\u5077\u5077\u8F93\u5165\u6570\u5B57",
+          "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated",
+          "food"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 20,
+          ask: "How many photos are in this phone?\n\u8FD9\u53F0\u624B\u673A\u6709\u51E0\u5F20\u76F8\u7247\uFF1F",
+          secret: "Check your gallery. How many photos?\n\u770B\u770B\u76F8\u518C\uFF0C\u6709\u51E0\u5F20\u76F8\u7247\uFF1F",
+          guess: "How many photos?\n\u6709\u51E0\u5F20\u76F8\u7247\uFF1F",
+          unit: ""
+        },
+        content: [],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "battery-check",
+        cat: "together",
+        name: "Santa Battery Check",
+        nameZh: "\u5723\u8BDE\u7535\u91CF\u68C0\u67E5",
+        type: "known",
+        icon: "\u{1F50B}",
+        tagline: "Somebody here is on 4%",
+        taglineZh: "\u8FD9\u91CC\u4E00\u5B9A\u6709\u4EBA\u5269 4%",
+        rules: [
+          "One person checks their own phone",
+          "They type the number in secret",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u770B\u81EA\u5DF1\u7684\u624B\u673A",
+          "\u5077\u5077\u8F93\u5165\u6570\u5B57",
+          "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 20,
+          ask: "How much battery is left?\n\u7535\u91CF\u5269\u591A\u5C11\uFF1F",
+          secret: "Type your battery percent\n\u8F93\u5165\u4F60\u7684\u7535\u91CF\u767E\u5206\u6BD4",
+          guess: "What percent is left?\n\u5269\u767E\u5206\u4E4B\u51E0\uFF1F",
+          unit: "%"
+        },
+        content: [],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "unread-messages",
+        cat: "together",
+        name: "Unread Messages",
+        nameZh: "\u672A\u8BFB\u8BAF\u606F",
+        type: "known",
+        icon: "\u{1F4E9}",
+        tagline: "The family group has 300 alone",
+        taglineZh: "\u5149\u662F\u5BB6\u5EAD\u7FA4\u5C31\u6709\u4E09\u767E\u6761",
+        rules: [
+          "One person checks their own phone",
+          "They type the number in secret",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u770B\u81EA\u5DF1\u7684\u624B\u673A",
+          "\u5077\u5077\u8F93\u5165\u6570\u5B57",
+          "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 20,
+          ask: "How many unread messages do they have?\n\u672A\u8BFB\u8BAF\u606F\u6709\u51E0\u6761\uFF1F",
+          secret: "Count or guess your unread messages\n\u4F60\u6709\u51E0\u6761\u672A\u8BFB\u8BAF\u606F\uFF1F",
+          guess: "How many unread?\n\u51E0\u6761\u672A\u8BFB\uFF1F",
+          unit: ""
+        },
+        content: [],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "steps-today",
+        cat: "together",
+        name: "Did You Even Walk Today?",
+        nameZh: "\u4ECA\u5929\u8D70\u4E86\u51E0\u6B65",
+        type: "known",
+        icon: "\u{1F45F}",
+        tagline: "Bed to fridge counts",
+        taglineZh: "\u4ECE\u5E8A\u8D70\u5230\u51B0\u7BB1\u4E5F\u7B97",
+        rules: [
+          "One person checks their own phone",
+          "They type the number in secret",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u770B\u81EA\u5DF1\u7684\u624B\u673A",
+          "\u5077\u5077\u8F93\u5165\u6570\u5B57",
+          "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 20,
+          ask: "How many steps did they walk today?\n\u4ECA\u5929\u8D70\u4E86\u51E0\u6B65\uFF1F",
+          secret: "Check your steps, or make a fair guess\n\u770B\u770B\u4ECA\u5929\u7684\u6B65\u6570\uFF0C\u6CA1\u6709\u5C31\u4F30\u8BA1",
+          guess: "How many steps?\n\u51E0\u6B65\uFF1F",
+          unit: ""
+        },
+        content: [],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "score-out-of-100",
+        cat: "together",
+        name: "Santa Gives a Score",
+        nameZh: "\u5723\u8BDE\u6253\u5206",
+        type: "known",
+        icon: "\u{1F4AF}",
+        tagline: "Durian gets 100. Exercise gets 3.",
+        taglineZh: "\u69B4\u83B2\u4E00\u767E\u5206\uFF0C\u8FD0\u52A8\u4E09\u5206",
+        rules: [
+          "One person checks their own phone",
+          "They type the number in secret",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u770B\u81EA\u5DF1\u7684\u624B\u673A",
+          "\u5077\u5077\u8F93\u5165\u6570\u5B57",
+          "\u731C\u5F97\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "calm",
+          "seated",
+          "food",
+          "local"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 20,
+          ask: "They pick any food or hobby and say it out loud\n\u8BF4\u51FA\u4E00\u6837\u98DF\u7269\u6216\u7231\u597D",
+          secret: "How much do you love it, 1 to 100?\n\u4F60\u6709\u591A\u7231\u5B83\uFF1F\u4E00\u5230\u4E00\u767E\u5206",
+          guess: "What score did they give?\n\u4ED6\u6253\u4E86\u51E0\u5206\uFF1F",
+          unit: ""
+        },
+        content: [],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "food-crimes",
+        cat: "together",
+        name: "Food Crimes",
+        nameZh: "\u7F8E\u98DF\u72AF\u7F6A",
+        type: "headcount",
+        icon: "\u{1F37D}\uFE0F",
+        tagline: "Santa has a list, and a receipt",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u6709\u540D\u5355\uFF0C\u4E5F\u6709\u6536\u636E",
+        rules: [
+          "Answer yes or no in secret",
+          "Guess how many people said yes",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u5077\u5077\u56DE\u7B54\u6709\u6216\u6CA1\u6709",
+          "\u731C\u6709\u51E0\u4E2A\u4EBA\u8BF4\u6709",
+          "\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated",
+          "food"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15
+        },
+        content: [
+          {
+            q: "Have you eaten food that fell on the floor?\n\u4F60\u6709\u6CA1\u6709\u5403\u8FC7\u6389\u5728\u5730\u4E0A\u7684\u98DF\u7269\uFF1F"
+          },
+          {
+            q: "Have you hidden snacks from your family?\n\u4F60\u6709\u6CA1\u6709\u85CF\u96F6\u98DF\u4E0D\u8BA9\u5BB6\u4EBA\u77E5\u9053\uFF1F"
+          },
+          {
+            q: "Have you eaten someone else's food in the fridge?\n\u4F60\u6709\u6CA1\u6709\u5077\u5403\u51B0\u7BB1\u91CC\u522B\u4EBA\u7684\u98DF\u7269\uFF1F"
+          },
+          {
+            q: "Have you eaten Maggi more than twice in one week?\n\u4F60\u6709\u6CA1\u6709\u4E00\u661F\u671F\u5403\u8FC7\u8D85\u8FC7\u4E24\u6B21\u5FEB\u719F\u9762\uFF1F"
+          },
+          {
+            q: "Have you said you were on a diet and then ordered supper?\n\u4F60\u6709\u6CA1\u6709\u8BF4\u51CF\u80A5\u53C8\u53EB\u5BB5\u591C\uFF1F"
+          },
+          {
+            q: "Have you pretended to like someone's cooking?\n\u4F60\u6709\u6CA1\u6709\u5047\u88C5\u522B\u4EBA\u716E\u7684\u5F88\u597D\u5403\uFF1F"
+          },
+          {
+            q: "Have you eaten a whole durian by yourself?\n\u4F60\u6709\u6CA1\u6709\u4E00\u4E2A\u4EBA\u5403\u5B8C\u4E00\u7C92\u69B4\u83B2\uFF1F"
+          },
+          {
+            q: "Have you burned instant noodles?\n\u4F60\u6709\u6CA1\u6709\u716E\u7126\u8FC7\u5FEB\u719F\u9762\uFF1F"
+          },
+          {
+            q: "Have you gone back for a third plate at a buffet?\n\u4F60\u6709\u6CA1\u6709\u5728\u81EA\u52A9\u9910\u62FF\u8FC7\u7B2C\u4E09\u76D8\uFF1F"
+          },
+          {
+            q: "Have you finished the kids' snacks?\n\u4F60\u6709\u6CA1\u6709\u5403\u5149\u5C0F\u5B69\u7684\u96F6\u98DF\uFF1F"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "phone-confessions",
+        cat: "together",
+        name: "Phone Confessions",
+        nameZh: "\u624B\u673A\u544A\u767D",
+        type: "headcount",
+        icon: "\u{1F4F5}",
+        tagline: "Santa can see your screen time",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u770B\u5F97\u5230\u4F60\u7684\u5C4F\u5E55\u65F6\u95F4",
+        rules: [
+          "Answer yes or no in secret",
+          "Guess how many people said yes",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u5077\u5077\u56DE\u7B54\u6709\u6216\u6CA1\u6709",
+          "\u731C\u6709\u51E0\u4E2A\u4EBA\u8BF4\u6709",
+          "\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15
+        },
+        content: [
+          {
+            q: "Have you sent a message to the wrong person?\n\u4F60\u6709\u6CA1\u6709\u53D1\u9519\u8BAF\u606F\u7ED9\u522B\u4EBA\uFF1F"
+          },
+          {
+            q: "Have you taken your phone into the shower?\n\u4F60\u6709\u6CA1\u6709\u5E26\u624B\u673A\u53BB\u51B2\u51C9\uFF1F"
+          },
+          {
+            q: "Have you dropped your phone on your face?\n\u4F60\u6709\u6CA1\u6709\u88AB\u624B\u673A\u7838\u5230\u8138\uFF1F"
+          },
+          {
+            q: "Have you muted the family group?\n\u4F60\u6709\u6CA1\u6709\u9759\u97F3\u5BB6\u5EAD\u7FA4\uFF1F"
+          },
+          {
+            q: "Have you searched your own name online?\n\u4F60\u6709\u6CA1\u6709\u4E0A\u7F51\u641C\u81EA\u5DF1\u7684\u540D\u5B57\uFF1F"
+          },
+          {
+            q: "Have you pretended your phone had no battery?\n\u4F60\u6709\u6CA1\u6709\u5047\u88C5\u624B\u673A\u6CA1\u7535\uFF1F"
+          },
+          {
+            q: "Have you liked a very old photo by accident?\n\u4F60\u6709\u6CA1\u6709\u4E0D\u5C0F\u5FC3\u70B9\u8D5E\u5F88\u4E45\u4EE5\u524D\u7684\u7167\u7247\uFF1F"
+          },
+          {
+            q: "Have you slept past five alarms?\n\u4F60\u6709\u6CA1\u6709\u7761\u8FC7\u4E94\u4E2A\u95F9\u949F\uFF1F"
+          },
+          {
+            q: "Have you bought something online by mistake?\n\u4F60\u6709\u6CA1\u6709\u7F51\u8D2D\u4E70\u9519\u4E1C\u897F\uFF1F"
+          },
+          {
+            q: "Have you used your phone torch to look for your phone?\n\u4F60\u6709\u6CA1\u6709\u7528\u624B\u673A\u7684\u624B\u7535\u7B52\u627E\u624B\u673A\uFF1F"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "christmas-confessions",
+        cat: "together",
+        name: "Christmas Confessions",
+        nameZh: "\u5723\u8BDE\u544A\u767D",
+        type: "headcount",
+        icon: "\u{1F910}",
+        tagline: "Nobody will know. Only the number.",
+        taglineZh: "\u6CA1\u4EBA\u77E5\u9053\u662F\u8C01\uFF0C\u53EA\u77E5\u9053\u51E0\u4E2A",
+        rules: [
+          "Answer yes or no in secret",
+          "Guess how many people said yes",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u5077\u5077\u56DE\u7B54\u6709\u6216\u6CA1\u6709",
+          "\u731C\u6709\u51E0\u4E2A\u4EBA\u8BF4\u6709",
+          "\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15
+        },
+        content: [
+          {
+            q: "Have you bought a gift on the way to the party?\n\u4F60\u6709\u6CA1\u6709\u53BB\u6D3E\u5BF9\u8DEF\u4E0A\u624D\u4E70\u793C\u7269\uFF1F"
+          },
+          {
+            q: "Have you forgotten someone's present?\n\u4F60\u6709\u6CA1\u6709\u5FD8\u8BB0\u67D0\u4EBA\u7684\u793C\u7269\uFF1F"
+          },
+          {
+            q: "Have you wrapped a gift in newspaper?\n\u4F60\u6709\u6CA1\u6709\u7528\u62A5\u7EB8\u5305\u793C\u7269\uFF1F"
+          },
+          {
+            q: "Have you peeked at a present before Christmas?\n\u4F60\u6709\u6CA1\u6709\u5723\u8BDE\u524D\u5077\u770B\u793C\u7269\uFF1F"
+          },
+          {
+            q: "Have you worn red today on purpose?\n\u4F60\u4ECA\u5929\u662F\u4E0D\u662F\u7279\u5730\u7A7F\u7EA2\u8272\uFF1F"
+          },
+          {
+            q: "Have you kept a gift bag to use again?\n\u4F60\u6709\u6CA1\u6709\u7559\u7740\u793C\u7269\u888B\u518D\u7528\uFF1F"
+          },
+          {
+            q: "Have you cried at a Christmas film?\n\u4F60\u6709\u6CA1\u6709\u770B\u5723\u8BDE\u7535\u5F71\u54ED\u8FC7\uFF1F"
+          },
+          {
+            q: "Have you believed in Santa after age ten?\n\u4F60\u5341\u5C81\u540E\u8FD8\u76F8\u4FE1\u5723\u8BDE\u8001\u4EBA\u5417\uFF1F"
+          },
+          {
+            q: "Have you faked a smile at a gift?\n\u4F60\u6709\u6CA1\u6709\u6536\u793C\u7269\u65F6\u5047\u7B11\uFF1F"
+          },
+          {
+            q: "Have you sung a carol without knowing the words?\n\u4F60\u6709\u6CA1\u6709\u4E0D\u4F1A\u6B4C\u8BCD\u4E5F\u5531\u5723\u8BDE\u6B4C\uFF1F"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "money-secrets",
+        cat: "together",
+        name: "Money Secrets",
+        nameZh: "\u94B1\u7684\u79D8\u5BC6",
+        type: "headcount",
+        icon: "\u{1F4B8}",
+        tagline: "Santa is also waiting for payday",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u4E5F\u5728\u7B49\u53D1\u85AA\u6C34",
+        rules: [
+          "Answer yes or no in secret",
+          "Guess how many people said yes",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u5077\u5077\u56DE\u7B54\u6709\u6216\u6CA1\u6709",
+          "\u731C\u6709\u51E0\u4E2A\u4EBA\u8BF4\u6709",
+          "\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated",
+          "money"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15
+        },
+        content: [
+          {
+            q: "Have you found old money in your pocket?\n\u4F60\u6709\u6CA1\u6709\u5728\u53E3\u888B\u627E\u5230\u4EE5\u524D\u7684\u94B1\uFF1F"
+          },
+          {
+            q: "Have you told your family a cheaper price than you paid?\n\u4F60\u6709\u6CA1\u6709\u628A\u4EF7\u94B1\u8BF4\u4FBF\u5B9C\u4E00\u70B9\u7ED9\u5BB6\u4EBA\u542C\uFF1F"
+          },
+          {
+            q: "Have you bought something only because it was on sale?\n\u4F60\u6709\u6CA1\u6709\u56E0\u4E3A\u6253\u6298\u624D\u4E70\u4E1C\u897F\uFF1F"
+          },
+          {
+            q: "Have you spent your ang pow money in one day?\n\u4F60\u6709\u6CA1\u6709\u4E00\u5929\u82B1\u5B8C\u7EA2\u5305\u94B1\uFF1F"
+          },
+          {
+            q: "Have you added items just to get free delivery?\n\u4F60\u6709\u6CA1\u6709\u4E3A\u4E86\u514D\u8FD0\u8D39\u591A\u4E70\u4E1C\u897F\uFF1F"
+          },
+          {
+            q: "Have you waited more than a month to be paid back?\n\u4F60\u6709\u6CA1\u6709\u7B49\u522B\u4EBA\u8FD8\u94B1\u8D85\u8FC7\u4E00\u4E2A\u6708\uFF1F"
+          },
+          {
+            q: "Have you bought something and never used it?\n\u4F60\u6709\u6CA1\u6709\u4E70\u4E86\u4E1C\u897F\u4ECE\u6765\u6CA1\u7528\uFF1F"
+          },
+          {
+            q: "Have you paid for a gym and not gone?\n\u4F60\u6709\u6CA1\u6709\u4ED8\u4E86\u5065\u8EAB\u623F\u5374\u6CA1\u53BB\uFF1F"
+          },
+          {
+            q: "Have you checked the price before the menu?\n\u4F60\u6709\u6CA1\u6709\u5148\u770B\u4EF7\u94B1\u518D\u770B\u83DC\u5355\uFF1F"
+          },
+          {
+            q: "Have you kept coins in a jar for years?\n\u4F60\u6709\u6CA1\u6709\u5B58\u4E00\u7F50\u786C\u5E01\u5B58\u597D\u591A\u5E74\uFF1F"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "worst-buy",
+        cat: "together",
+        name: "My Worst Online Buy",
+        nameZh: "\u6211\u6700\u70C2\u7684\u7F51\u8D2D",
+        type: "letters",
+        icon: "\u{1F4E6}",
+        tagline: "It looked bigger in the photo",
+        taglineZh: "\u7167\u7247\u91CC\u770B\u8D77\u6765\u6BD4\u8F83\u5927",
+        rules: [
+          "Everyone answers on their phone",
+          "Answers go up with no names",
+          "Guess who wrote each one"
+        ],
+        rulesZh: [
+          "\u5927\u5BB6\u7528\u624B\u673A\u56DE\u7B54",
+          "\u7B54\u6848\u51FA\u73B0\uFF0C\u6CA1\u6709\u540D\u5B57",
+          "\u731C\u662F\u8C01\u5199\u7684"
+        ],
+        minPlayers: 4,
+        tags: [
+          "funny",
+          "seated"
+        ],
+        options: {
+          rounds: 1,
+          seconds: 45
+        },
+        content: [
+          {
+            q: "What is the worst thing you bought online?\n\u4F60\u7F51\u8D2D\u8FC7\u6700\u70C2\u7684\u4E1C\u897F\u662F\u4EC0\u4E48\uFF1F"
+          },
+          {
+            q: "What did you buy and use only once?\n\u4F60\u4E70\u8FC7\u4EC0\u4E48\u53EA\u7528\u4E86\u4E00\u6B21\uFF1F"
+          },
+          {
+            q: "What would you never lend to anyone?\n\u4EC0\u4E48\u4E1C\u897F\u4F60\u7EDD\u5BF9\u4E0D\u501F\u4EBA\uFF1F"
+          },
+          {
+            q: "What is the oldest thing you still use?\n\u4F60\u8FD8\u5728\u7528\u7684\u6700\u65E7\u7684\u4E1C\u897F\u662F\u4EC0\u4E48\uFF1F"
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "secret-talent",
+        cat: "together",
+        name: "Secret Talent Show",
+        nameZh: "\u9690\u85CF\u6280\u80FD",
+        type: "letters",
+        icon: "\u2728",
+        tagline: "Santa can burp Jingle Bells",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u4F1A\u6253\u55DD\u5531\u94C3\u513F\u54CD\u53EE\u5F53",
+        rules: [
+          "Everyone answers on their phone",
+          "Answers go up with no names",
+          "Guess who wrote each one"
+        ],
+        rulesZh: [
+          "\u5927\u5BB6\u7528\u624B\u673A\u56DE\u7B54",
+          "\u7B54\u6848\u51FA\u73B0\uFF0C\u6CA1\u6709\u540D\u5B57",
+          "\u731C\u662F\u8C01\u5199\u7684"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 1,
+          seconds: 45
+        },
+        content: [
+          {
+            q: "What strange thing are you good at?\n\u4F60\u6709\u4EC0\u4E48\u5947\u602A\u7684\u6280\u80FD\uFF1F"
+          },
+          {
+            q: "What are you surprisingly bad at?\n\u4F60\u6709\u4EC0\u4E48\u610F\u5916\u5F88\u4E0D\u4F1A\u7684\u4E8B\uFF1F"
+          },
+          {
+            q: "What job would you try for one day?\n\u4F60\u60F3\u8BD5\u505A\u4E00\u5929\u4EC0\u4E48\u5DE5\u4F5C\uFF1F"
+          },
+          {
+            q: "What could you talk about for an hour?\n\u4F60\u80FD\u8BB2\u4E00\u5C0F\u65F6\u7684\u8BDD\u9898\u662F\u4EC0\u4E48\uFF1F"
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "wishes-next-year",
+        cat: "together",
+        name: "My Wish for Next Year",
+        nameZh: "\u6211\u7684\u660E\u5E74\u613F\u671B",
+        type: "letters",
+        icon: "\u{1F320}",
+        tagline: "Santa reads them all, slowly",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u4F1A\u6162\u6162\u770B\u5B8C",
+        rules: [
+          "Everyone answers on their phone",
+          "Answers go up with no names",
+          "Guess who wrote each one"
+        ],
+        rulesZh: [
+          "\u5927\u5BB6\u7528\u624B\u673A\u56DE\u7B54",
+          "\u7B54\u6848\u51FA\u73B0\uFF0C\u6CA1\u6709\u540D\u5B57",
+          "\u731C\u662F\u8C01\u5199\u7684"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 1,
+          seconds: 45
+        },
+        content: [
+          {
+            q: "What is your wish for next year?\n\u4F60\u660E\u5E74\u7684\u613F\u671B\u662F\u4EC0\u4E48\uFF1F"
+          },
+          {
+            q: "What will you stop doing next year?\n\u660E\u5E74\u4F60\u8981\u6212\u6389\u4EC0\u4E48\uFF1F"
+          },
+          {
+            q: "Where do you want to go next year?\n\u660E\u5E74\u4F60\u60F3\u53BB\u54EA\u91CC\uFF1F"
+          },
+          {
+            q: "What was your best moment this year?\n\u4ECA\u5E74\u4F60\u6700\u5F00\u5FC3\u7684\u662F\u4EC0\u4E48\u65F6\u5019\uFF1F"
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "draw-the-host",
+        cat: "draw",
+        name: "Portrait of the Host",
+        nameZh: "\u753B\u4ECA\u665A\u7684\u4E3B\u4EBA",
+        type: "doodle",
+        icon: "\u{1F9D1}\u200D\u{1F3A8}",
+        tagline: "Be kind. Or be honest.",
+        taglineZh: "\u8BF7\u5584\u826F\uFF0C\u6216\u8BDA\u5B9E",
+        rules: [
+          "Everyone draws the same thing",
+          "Drawings meet on the TV",
+          "Vote for your favourite"
+        ],
+        rulesZh: [
+          "\u5927\u5BB6\u753B\u540C\u4E00\u6837\u4E1C\u897F",
+          "\u753B\u4F5C\u5728\u7535\u89C6\u4E0A\u5BF9\u51B3",
+          "\u6295\u7968\u9009\u6700\u559C\u6B22\u7684"
+        ],
+        minPlayers: 4,
+        tags: [
+          "crazy",
+          "funny",
+          "seated"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 45
+        },
+        content: [
+          "the host as Santa\n\u4E3B\u4EBA\u53D8\u6210\u5723\u8BDE\u8001\u4EBA",
+          "the host sleeping\n\u4E3B\u4EBA\u5728\u7761\u89C9",
+          "the host singing K\n\u4E3B\u4EBA\u5728\u5531K",
+          "the host as a snowman\n\u4E3B\u4EBA\u53D8\u6210\u96EA\u4EBA",
+          "the host driving in a jam\n\u4E3B\u4EBA\u585E\u8F66\u4E2D"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "draw-new-animal",
+        cat: "draw",
+        name: "Invent an Animal",
+        nameZh: "\u53D1\u660E\u65B0\u52A8\u7269",
+        type: "doodle",
+        icon: "\u{1F984}",
+        tagline: "The zoo is not ready",
+        taglineZh: "\u52A8\u7269\u56ED\u8FD8\u6CA1\u51C6\u5907\u597D",
+        rules: [
+          "Everyone draws the same thing",
+          "Drawings meet on the TV",
+          "Vote for your favourite"
+        ],
+        rulesZh: [
+          "\u5927\u5BB6\u753B\u540C\u4E00\u6837\u4E1C\u897F",
+          "\u753B\u4F5C\u5728\u7535\u89C6\u4E0A\u5BF9\u51B3",
+          "\u6295\u7968\u9009\u6700\u559C\u6B22\u7684"
+        ],
+        minPlayers: 4,
+        tags: [
+          "crazy",
+          "funny",
+          "seated",
+          "animals"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 45
+        },
+        content: [
+          "half reindeer, half chicken\n\u4E00\u534A\u9A6F\u9E7F\u4E00\u534A\u9E21",
+          "half cat, half durian\n\u4E00\u534A\u732B\u4E00\u534A\u69B4\u83B2",
+          "half fish, half Santa\n\u4E00\u534A\u9C7C\u4E00\u534A\u5723\u8BDE\u8001\u4EBA",
+          "half snowman, half lion\n\u4E00\u534A\u96EA\u4EBA\u4E00\u534A\u72EE\u5B50",
+          "half cow, half bubble tea\n\u4E00\u534A\u725B\u4E00\u534A\u73CD\u5976"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "draw-ang-pow",
+        cat: "draw",
+        name: "Design the Ang Pow",
+        nameZh: "\u8BBE\u8BA1\u7EA2\u5305\u5C01\u9762",
+        type: "doodle",
+        icon: "\u{1F9E7}",
+        tagline: "Winner gets printed. Maybe.",
+        taglineZh: "\u8D62\u7684\u4EBA\u4F1A\u5370\u51FA\u6765\uFF0C\u53EF\u80FD\u5427",
+        rules: [
+          "Everyone draws the same thing",
+          "Drawings meet on the TV",
+          "Vote for your favourite"
+        ],
+        rulesZh: [
+          "\u5927\u5BB6\u753B\u540C\u4E00\u6837\u4E1C\u897F",
+          "\u753B\u4F5C\u5728\u7535\u89C6\u4E0A\u5BF9\u51B3",
+          "\u6295\u7968\u9009\u6700\u559C\u6B22\u7684"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "calm",
+          "seated",
+          "money"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 45
+        },
+        content: [
+          "a Christmas ang pow\n\u5723\u8BDE\u7EA2\u5305",
+          "an ang pow for a cat\n\u7ED9\u732B\u7684\u7EA2\u5305",
+          "an ugly sweater with a lion dance\n\u821E\u72EE\u4E11\u6BDB\u8863",
+          "a flag for this party\n\u4ECA\u665A\u6D3E\u5BF9\u7684\u65D7\u5B50",
+          "a bauble with your face\n\u6709\u4F60\u7684\u8138\u7684\u5723\u8BDE\u7403"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "one-line-animals",
+        cat: "draw",
+        name: "One-Line Animals",
+        nameZh: "\u4E00\u7B14\u753B\u52A8\u7269",
+        type: "draw",
+        icon: "\u{1F418}",
+        tagline: "The elephant and the sock look the same",
+        taglineZh: "\u5927\u8C61\u8DDF\u889C\u5B50\u753B\u8D77\u6765\u4E00\u6837",
+        rules: [
+          "Draw it without lifting your finger",
+          "Everyone types the answer",
+          "Faster guesses score more"
+        ],
+        rulesZh: [
+          "\u4E00\u7B14\u753B\u5B8C\uFF0C\u624B\u6307\u4E0D\u80FD\u79BB\u5F00",
+          "\u5927\u5BB6\u6253\u51FA\u7B54\u6848",
+          "\u8D8A\u5FEB\u731C\u5230\u5206\u8D8A\u9AD8"
+        ],
+        minPlayers: 3,
+        tags: [
+          "competitive",
+          "seated",
+          "animals"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 50,
+          oneLine: true
+        },
+        content: [
+          "elephant\n\u5927\u8C61",
+          "rabbit\n\u5154\u5B50",
+          "fish\n\u9C7C",
+          "snake\n\u86C7",
+          "reindeer\n\u9A6F\u9E7F",
+          "cat\n\u732B",
+          "duck\n\u9E2D\u5B50",
+          "snail\n\u8717\u725B",
+          "giraffe\n\u957F\u9888\u9E7F",
+          "crab\n\u8783\u87F9"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "one-line-house",
+        cat: "draw",
+        name: "One-Line Household",
+        nameZh: "\u4E00\u7B14\u753B\u5BB6\u91CC",
+        type: "draw",
+        icon: "\u{1F3E0}",
+        tagline: "Is it a fan or a flower?",
+        taglineZh: "\u662F\u98CE\u6247\u8FD8\u662F\u82B1\uFF1F",
+        rules: [
+          "Draw it without lifting your finger",
+          "Everyone types the answer",
+          "Faster guesses score more"
+        ],
+        rulesZh: [
+          "\u4E00\u7B14\u753B\u5B8C\uFF0C\u624B\u6307\u4E0D\u80FD\u79BB\u5F00",
+          "\u5927\u5BB6\u6253\u51FA\u7B54\u6848",
+          "\u8D8A\u5FEB\u731C\u5230\u5206\u8D8A\u9AD8"
+        ],
+        minPlayers: 3,
+        tags: [
+          "competitive",
+          "easy",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 50,
+          oneLine: true
+        },
+        content: [
+          "fan\n\u98CE\u6247",
+          "slippers\n\u62D6\u978B",
+          "umbrella\n\u96E8\u4F1E",
+          "television\n\u7535\u89C6",
+          "teapot\n\u8336\u58F6",
+          "toilet\n\u9A6C\u6876",
+          "bicycle\n\u811A\u8E0F\u8F66",
+          "glasses\n\u773C\u955C",
+          "scissors\n\u526A\u5200",
+          "bed\n\u5E8A"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "draw-movies",
+        cat: "draw",
+        name: "Draw That Film",
+        nameZh: "\u753B\u7535\u5F71",
+        type: "draw",
+        icon: "\u{1F39E}\uFE0F",
+        tagline: "Two sticks and a ship. Obviously Titanic.",
+        taglineZh: "\u4E24\u6839\u68CD\u5B50\u548C\u4E00\u8258\u8239\uFF0C\u5F53\u7136\u662F\u6CF0\u5766\u5C3C\u514B\u53F7",
+        rules: [
+          "One person draws a famous film",
+          "No letters or numbers",
+          "Type the film name to score"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u753B\u4E00\u90E8\u540D\u7247",
+          "\u4E0D\u80FD\u5199\u5B57\u6216\u6570\u5B57",
+          "\u6253\u51FA\u7247\u540D\u5C31\u5F97\u5206"
+        ],
+        minPlayers: 3,
+        tags: [
+          "funny",
+          "seated",
+          "shows"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 75
+        },
+        content: [
+          "Titanic\n\u6CF0\u5766\u5C3C\u514B\u53F7",
+          "Frozen\n\u51B0\u96EA\u5947\u7F18",
+          "Spider-Man\n\u8718\u86DB\u4FA0",
+          "Kung Fu Panda\n\u529F\u592B\u718A\u732B",
+          "Lion King\n\u72EE\u5B50\u738B",
+          "Batman\n\u8759\u8760\u4FA0",
+          "Finding Nemo\n\u6D77\u5E95\u603B\u52A8\u5458",
+          "Harry Potter\n\u54C8\u5229\u6CE2\u7279",
+          "Jurassic Park\n\u4F8F\u7F57\u7EAA\u516C\u56ED",
+          "Toy Story\n\u73A9\u5177\u603B\u52A8\u5458"
+        ],
+        minutes: 6,
+        ready: true
+      },
+      {
+        id: "whats-gone-hawker",
+        cat: "memory",
+        name: "Who Ate My Supper?",
+        nameZh: "\u8C01\u5403\u4E86\u6211\u7684\u5BB5\u591C",
+        type: "memory",
+        icon: "\u{1F362}",
+        tagline: "It was here one second ago",
+        taglineZh: "\u4E00\u79D2\u524D\u8FD8\u5728",
+        rules: [
+          "Look hard at the TV",
+          "One thing disappears",
+          "Tap what is missing"
+        ],
+        rulesZh: [
+          "\u7528\u529B\u770B\u7535\u89C6",
+          "\u6709\u4E00\u6837\u4F1A\u6D88\u5931",
+          "\u70B9\u51FA\u5C11\u4E86\u4EC0\u4E48"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "seated",
+          "food"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 12
+        },
+        content: [
+          {
+            items: [
+              "\u{1F35C}",
+              "\u{1F362}",
+              "\u{1F357}",
+              "\u{1F95F}",
+              "\u{1F35A}",
+              "\u{1F95A}",
+              "\u{1F990}",
+              "\u{1F361}"
+            ],
+            more: [
+              "\u{1F372}",
+              "\u{1F336}\uFE0F",
+              "\u{1F95E}",
+              "\u{1F980}",
+              "\u{1F364}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F354}",
+              "\u{1F35F}",
+              "\u{1F32D}",
+              "\u{1F355}",
+              "\u{1F96A}",
+              "\u{1F32E}",
+              "\u{1F968}",
+              "\u{1F37F}"
+            ],
+            more: [
+              "\u{1F369}",
+              "\u{1F953}",
+              "\u{1F96F}",
+              "\u{1F9C7}",
+              "\u{1F356}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F366}",
+              "\u{1F369}",
+              "\u{1F36A}",
+              "\u{1F370}",
+              "\u{1F36B}",
+              "\u{1F36C}",
+              "\u{1F36E}",
+              "\u{1F382}"
+            ],
+            more: [
+              "\u{1F36D}",
+              "\u{1F36F}",
+              "\u{1F967}",
+              "\u{1F9C1}",
+              "\u{1F367}"
+            ]
+          },
+          {
+            items: [
+              "\u2615",
+              "\u{1F375}",
+              "\u{1F95B}",
+              "\u{1F9C3}",
+              "\u{1F964}",
+              "\u{1F376}",
+              "\u{1F9C9}",
+              "\u{1F9CA}"
+            ],
+            more: [
+              "\u{1F37A}",
+              "\u{1F965}",
+              "\u{1F379}",
+              "\u{1F37C}",
+              "\u{1F4A7}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F96C}",
+              "\u{1F955}",
+              "\u{1F33D}",
+              "\u{1F344}",
+              "\u{1F9C5}",
+              "\u{1F9C4}",
+              "\u{1F954}",
+              "\u{1F346}"
+            ],
+            more: [
+              "\u{1F966}",
+              "\u{1F345}",
+              "\u{1F952}",
+              "\u{1F336}\uFE0F",
+              "\u{1F383}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F34E}",
+              "\u{1F34C}",
+              "\u{1F349}",
+              "\u{1F347}",
+              "\u{1F353}",
+              "\u{1F351}",
+              "\u{1F34D}",
+              "\u{1F96D}"
+            ],
+            more: [
+              "\u{1F350}",
+              "\u{1F34B}",
+              "\u{1F352}",
+              "\u{1F95D}",
+              "\u{1F348}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F363}",
+              "\u{1F371}",
+              "\u{1F359}",
+              "\u{1F358}",
+              "\u{1F365}",
+              "\u{1F962}",
+              "\u{1F364}",
+              "\u{1F35B}"
+            ],
+            more: [
+              "\u{1F95F}",
+              "\u{1F35C}",
+              "\u{1F960}",
+              "\u{1F96E}",
+              "\u{1F362}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F950}",
+              "\u{1F956}",
+              "\u{1F95E}",
+              "\u{1F9C7}",
+              "\u{1F9C0}",
+              "\u{1F953}",
+              "\u{1F373}",
+              "\u{1F96F}"
+            ],
+            more: [
+              "\u{1F35E}",
+              "\u{1F968}",
+              "\u{1F96A}",
+              "\u{1F36A}",
+              "\u{1F95A}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F41F}",
+              "\u{1F990}",
+              "\u{1F980}",
+              "\u{1F991}",
+              "\u{1F419}",
+              "\u{1F99E}",
+              "\u{1F41A}",
+              "\u{1F364}"
+            ],
+            more: [
+              "\u{1F421}",
+              "\u{1F420}",
+              "\u{1F422}",
+              "\u{1F988}",
+              "\u{1F42C}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F34B}",
+              "\u{1F965}",
+              "\u{1F348}",
+              "\u{1F352}",
+              "\u{1F95D}",
+              "\u{1F350}",
+              "\u{1F34A}",
+              "\u{1F34F}"
+            ],
+            more: [
+              "\u{1F349}",
+              "\u{1F347}",
+              "\u{1F96D}",
+              "\u{1F34C}",
+              "\u{1F353}"
+            ]
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "runaway-reindeer",
+        cat: "memory",
+        name: "Runaway Reindeer Farm",
+        nameZh: "\u52A8\u7269\u9003\u8D70\u4E86",
+        type: "memory",
+        icon: "\u{1F43E}",
+        tagline: "Santa left the gate open",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u5FD8\u4E86\u5173\u95E8",
+        rules: [
+          "Look hard at the TV",
+          "One thing disappears",
+          "Tap what is missing"
+        ],
+        rulesZh: [
+          "\u7528\u529B\u770B\u7535\u89C6",
+          "\u6709\u4E00\u6837\u4F1A\u6D88\u5931",
+          "\u70B9\u51FA\u5C11\u4E86\u4EC0\u4E48"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "seated",
+          "animals"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 12
+        },
+        content: [
+          {
+            items: [
+              "\u{1F98C}",
+              "\u{1F404}",
+              "\u{1F416}",
+              "\u{1F411}",
+              "\u{1F413}",
+              "\u{1F40E}",
+              "\u{1F986}",
+              "\u{1F410}"
+            ],
+            more: [
+              "\u{1F407}",
+              "\u{1F415}",
+              "\u{1F408}",
+              "\u{1F983}",
+              "\u{1F402}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F400}",
+              "\u{1F402}",
+              "\u{1F405}",
+              "\u{1F407}",
+              "\u{1F409}",
+              "\u{1F40D}",
+              "\u{1F40E}",
+              "\u{1F410}"
+            ],
+            more: [
+              "\u{1F412}",
+              "\u{1F413}",
+              "\u{1F415}",
+              "\u{1F416}",
+              "\u{1F98C}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F981}",
+              "\u{1F42F}",
+              "\u{1F43B}",
+              "\u{1F43C}",
+              "\u{1F428}",
+              "\u{1F435}",
+              "\u{1F98A}",
+              "\u{1F43A}"
+            ],
+            more: [
+              "\u{1F42E}",
+              "\u{1F437}",
+              "\u{1F438}",
+              "\u{1F414}",
+              "\u{1F430}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F418}",
+              "\u{1F992}",
+              "\u{1F993}",
+              "\u{1F98F}",
+              "\u{1F40A}",
+              "\u{1F406}",
+              "\u{1F42B}",
+              "\u{1F98D}"
+            ],
+            more: [
+              "\u{1F422}",
+              "\u{1F998}",
+              "\u{1F99B}",
+              "\u{1F9A5}",
+              "\u{1F405}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F41D}",
+              "\u{1F98B}",
+              "\u{1F41E}",
+              "\u{1F41C}",
+              "\u{1F997}",
+              "\u{1F577}\uFE0F",
+              "\u{1F982}",
+              "\u{1F40C}"
+            ],
+            more: [
+              "\u{1F41B}",
+              "\u{1F99F}",
+              "\u{1F40D}",
+              "\u{1F98E}",
+              "\u{1F438}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F427}",
+              "\u{1F989}",
+              "\u{1F985}",
+              "\u{1F986}",
+              "\u{1F99C}",
+              "\u{1F99A}",
+              "\u{1F9A2}",
+              "\u{1F413}"
+            ],
+            more: [
+              "\u{1F54A}\uFE0F",
+              "\u{1F983}",
+              "\u{1F424}",
+              "\u{1F9A9}",
+              "\u{1F987}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F433}",
+              "\u{1F42C}",
+              "\u{1F41F}",
+              "\u{1F419}",
+              "\u{1F980}",
+              "\u{1F422}",
+              "\u{1F988}",
+              "\u{1F421}"
+            ],
+            more: [
+              "\u{1F420}",
+              "\u{1F990}",
+              "\u{1F991}",
+              "\u{1F41A}",
+              "\u{1F99E}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F436}",
+              "\u{1F431}",
+              "\u{1F42D}",
+              "\u{1F439}",
+              "\u{1F430}",
+              "\u{1F43B}",
+              "\u{1F438}",
+              "\u{1F414}"
+            ],
+            more: [
+              "\u{1F437}",
+              "\u{1F435}",
+              "\u{1F42E}",
+              "\u{1F98A}",
+              "\u{1F43C}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F385}",
+              "\u{1F936}",
+              "\u{1F9DD}",
+              "\u26C4",
+              "\u{1F98C}",
+              "\u{1F47C}",
+              "\u{1F9F8}",
+              "\u{1F427}"
+            ],
+            more: [
+              "\u{1F9D9}",
+              "\u{1F9DA}",
+              "\u{1F916}",
+              "\u{1F47B}",
+              "\u{1F47D}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F43F}\uFE0F",
+              "\u{1F994}",
+              "\u{1F9A1}",
+              "\u{1F9A6}",
+              "\u{1F401}",
+              "\u{1F99D}",
+              "\u{1F9A8}",
+              "\u{1F400}"
+            ],
+            more: [
+              "\u{1F987}",
+              "\u{1F407}",
+              "\u{1F408}",
+              "\u{1F412}",
+              "\u{1F415}"
+            ]
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "santas-bag-check",
+        cat: "memory",
+        name: "Santa's Bag Check",
+        nameZh: "\u5723\u8BDE\u8001\u4EBA\u5B89\u68C0",
+        type: "memory",
+        icon: "\u{1F9F3}",
+        tagline: "Airport security took one thing",
+        taglineZh: "\u673A\u573A\u5B89\u68C0\u62FF\u8D70\u4E86\u4E00\u6837",
+        rules: [
+          "Look hard at the TV",
+          "One thing disappears",
+          "Tap what is missing"
+        ],
+        rulesZh: [
+          "\u7528\u529B\u770B\u7535\u89C6",
+          "\u6709\u4E00\u6837\u4F1A\u6D88\u5931",
+          "\u70B9\u51FA\u5C11\u4E86\u4EC0\u4E48"
+        ],
+        minPlayers: 1,
+        tags: [
+          "competitive",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 12
+        },
+        content: [
+          {
+            items: [
+              "\u{1F4F1}",
+              "\u{1F511}",
+              "\u{1F45B}",
+              "\u{1F576}\uFE0F",
+              "\u{1F3A7}",
+              "\u{1F9E2}",
+              "\u{1F302}",
+              "\u{1F4F7}"
+            ],
+            more: [
+              "\u{1F4BB}",
+              "\u{1F50B}",
+              "\u231A",
+              "\u{1F9E6}",
+              "\u{1F4D6}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F3B8}",
+              "\u{1F941}",
+              "\u{1F3BA}",
+              "\u{1F3BB}",
+              "\u{1F3B9}",
+              "\u{1F3A4}",
+              "\u{1F3B7}",
+              "\u{1F514}"
+            ],
+            more: [
+              "\u{1F3A7}",
+              "\u{1F4EF}",
+              "\u{1F4FB}",
+              "\u{1F3B5}",
+              "\u{1F3BC}"
+            ]
+          },
+          {
+            items: [
+              "\u26BD",
+              "\u{1F3C0}",
+              "\u{1F3D0}",
+              "\u{1F3BE}",
+              "\u{1F3D3}",
+              "\u{1F3F8}",
+              "\u{1F3B3}",
+              "\u{1F94A}"
+            ],
+            more: [
+              "\u{1F3C8}",
+              "\u26BE",
+              "\u{1F3AF}",
+              "\u{1F3D2}",
+              "\u26F3"
+            ]
+          },
+          {
+            items: [
+              "\u{1F697}",
+              "\u{1F68C}",
+              "\u{1F695}",
+              "\u{1F691}",
+              "\u{1F692}",
+              "\u{1F6B2}",
+              "\u{1F6F5}",
+              "\u{1F69C}"
+            ],
+            more: [
+              "\u{1F682}",
+              "\u2708\uFE0F",
+              "\u{1F6A2}",
+              "\u{1F6F7}",
+              "\u{1F681}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F455}",
+              "\u{1F457}",
+              "\u{1F456}",
+              "\u{1F9E6}",
+              "\u{1F45F}",
+              "\u{1F452}",
+              "\u{1F9E3}",
+              "\u{1F9E4}"
+            ],
+            more: [
+              "\u{1F454}",
+              "\u{1F460}",
+              "\u{1F3BD}",
+              "\u{1F45C}",
+              "\u{1F9E5}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F528}",
+              "\u{1F527}",
+              "\u{1FA93}",
+              "\u{1F529}",
+              "\u2702\uFE0F",
+              "\u{1F4CF}",
+              "\u{1F9F2}",
+              "\u{1F526}"
+            ],
+            more: [
+              "\u{1F9F0}",
+              "\u{1F4A1}",
+              "\u{1F4CC}",
+              "\u{1F58A}\uFE0F",
+              "\u{1F512}"
+            ]
+          },
+          {
+            items: [
+              "\u23F0",
+              "\u{1F4FA}",
+              "\u{1F6CB}\uFE0F",
+              "\u{1F6BD}",
+              "\u{1F6C1}",
+              "\u{1F6AA}",
+              "\u{1F4A1}",
+              "\u{1F9F8}"
+            ],
+            more: [
+              "\u{1F9F9}",
+              "\u{1F5BC}\uFE0F",
+              "\u260E\uFE0F",
+              "\u{1F9FA}",
+              "\u{1F56F}\uFE0F"
+            ]
+          },
+          {
+            items: [
+              "\u{1F3D6}\uFE0F",
+              "\u{1F30B}",
+              "\u{1F3DD}\uFE0F",
+              "\u{1F3D5}\uFE0F",
+              "\u{1F3D4}\uFE0F",
+              "\u{1F5FC}",
+              "\u{1F3A1}",
+              "\u{1F3F0}"
+            ],
+            more: [
+              "\u{1F3EF}",
+              "\u26E9\uFE0F",
+              "\u{1F3A2}",
+              "\u{1F5FD}",
+              "\u{1F309}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F381}",
+              "\u{1F9E7}",
+              "\u{1F3EE}",
+              "\u{1F384}",
+              "\u{1F389}",
+              "\u{1F388}",
+              "\u{1F380}",
+              "\u{1F9E8}"
+            ],
+            more: [
+              "\u{1F386}",
+              "\u{1F38A}",
+              "\u{1F56F}\uFE0F",
+              "\u{1F514}",
+              "\u2B50"
+            ]
+          },
+          {
+            items: [
+              "\u{1F31E}",
+              "\u{1F327}\uFE0F",
+              "\u26C5",
+              "\u{1F308}",
+              "\u2744\uFE0F",
+              "\u26A1",
+              "\u{1F32A}\uFE0F",
+              "\u{1F30A}"
+            ],
+            more: [
+              "\u{1F525}",
+              "\u{1F319}",
+              "\u2B50",
+              "\u2614",
+              "\u{1F32B}\uFE0F"
+            ]
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "digital-jar",
+        cat: "memory",
+        name: "The Christmas Sweet Jar",
+        nameZh: "\u5723\u8BDE\u7CD6\u679C\u7F50",
+        type: "number",
+        icon: "\u{1F36C}",
+        tagline: "No washing up after",
+        taglineZh: "\u73A9\u5B8C\u4E0D\u7528\u6D17",
+        rules: [
+          "A messy jar appears on the TV",
+          "Count fast before it goes",
+          "Closest number wins"
+        ],
+        rulesZh: [
+          "\u7535\u89C6\u51FA\u73B0\u4E00\u4E2A\u4E71\u4E71\u7684\u7F50\u5B50",
+          "\u5FEB\u70B9\u6570",
+          "\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 1,
+        tags: [
+          "competitive",
+          "easy",
+          "seated",
+          "food"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 12
+        },
+        content: [
+          {
+            q: "How many sweets in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u4E2A\u7CD6\u679C\uFF1F\n\u{1F36C}\u{1F36C}\u{1F36C}\u{1F36C}\u{1F36C}\u{1F36C}\u{1F36C}\u{1F380}\u{1F36C}\u{1F36C}\n\u{1F36C}\u{1F36C}\u{1F343}\u{1F95B}\u{1F36C}\u{1F36C}\u{1F514}\u{1F36C}\u{1F36C}\u{1F36C}\n\u{1F380}\u{1F514}\u{1F380}\u{1F95B}\u{1F36C}\u{1F36C}\u{1F514}\u{1F36C}\u{1F514}\u{1F36C}\n\u{1F36C}\u{1F36C}\u{1F36C}\u{1F36C}\u{1F380}\u{1F36C}\u{1F95B}\u{1F36C}\u{1F36C}\u{1F514}",
+            answer: 27
+          },
+          {
+            q: "How many cookies in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u4E2A\u997C\u5E72\uFF1F\n\u{1F95B}\u{1F36A}\u{1F343}\u{1F95B}\u{1F380}\u{1F343}\u{1F36A}\u{1F343}\u{1F343}\u{1F36A}\n\u{1F95B}\u{1F36A}\u{1F380}\u{1F36A}\u{1F36A}\u{1F36A}\u{1F36A}\u{1F36A}\u{1F36A}\u{1F514}\n\u{1F36A}\u{1F343}\u{1F36A}\u{1F36A}\u{1F95B}\u{1F36A}\u{1F36A}\u{1F514}\u{1F36A}\u{1F36A}\n\u{1F95B}\u{1F36A}\u{1F36A}\u{1F36A}\u{1F514}\u{1F36A}\u{1F343}\u{1F95B}\u{1F95B}\u{1F36A}",
+            answer: 22
+          },
+          {
+            q: "How many peanuts in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u4E2A\u82B1\u751F\uFF1F\n\u{1F95C}\u{1F95C}\u{1F95C}\u{1F343}\u{1F95C}\u{1F95B}\u{1F95C}\u{1F95B}\u{1F95C}\u{1F95C}\n\u{1F95C}\u{1F95C}\u{1F95B}\u{1F95C}\u{1F95C}\u{1F95C}\u{1F95C}\u{1F95C}\u{1F95C}\u{1F95C}\n\u{1F95C}\u{1F95C}\u{1F95C}\u{1F380}\u{1F95C}\u{1F95C}\u{1F95C}\u{1F514}\u{1F95C}\u{1F95C}\n\u{1F343}\u{1F95C}\u{1F95C}\u{1F95C}\u{1F343}\u{1F95C}\u{1F514}\u{1F95C}\u{1F95C}\u{1F95C}",
+            answer: 31
+          },
+          {
+            q: "How many chocolates in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u4E2A\u5DE7\u514B\u529B\uFF1F\n\u{1F36B}\u{1F380}\u{1F95B}\u{1F380}\u{1F95B}\u{1F514}\u{1F95B}\u{1F95B}\u{1F36B}\u{1F514}\n\u{1F36B}\u{1F380}\u{1F36B}\u{1F343}\u{1F343}\u{1F380}\u{1F36B}\u{1F380}\u{1F95B}\u{1F36B}\n\u{1F36B}\u{1F36B}\u{1F380}\u{1F36B}\u{1F36B}\u{1F343}\u{1F95B}\u{1F514}\u{1F36B}\u{1F36B}\n\u{1F36B}\u{1F380}\u{1F36B}\u{1F343}\u{1F514}\u{1F36B}\u{1F380}\u{1F36B}\u{1F36B}\u{1F36B}",
+            answer: 18
+          },
+          {
+            q: "How many lollipops in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u4E2A\u68D2\u68D2\u7CD6\uFF1F\n\u{1F36D}\u{1F36D}\u{1F36D}\u{1F380}\u{1F36D}\u{1F95B}\u{1F36D}\u{1F380}\u{1F343}\u{1F36D}\n\u{1F36D}\u{1F36D}\u{1F514}\u{1F36D}\u{1F95B}\u{1F36D}\u{1F36D}\u{1F36D}\u{1F36D}\u{1F343}\n\u{1F36D}\u{1F514}\u{1F343}\u{1F36D}\u{1F36D}\u{1F343}\u{1F36D}\u{1F36D}\u{1F36D}\u{1F36D}\n\u{1F514}\u{1F36D}\u{1F343}\u{1F514}\u{1F36D}\u{1F514}\u{1F343}\u{1F36D}\u{1F36D}\u{1F514}",
+            answer: 24
+          },
+          {
+            q: "How many money bags in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u4E2A\u94B1\u888B\uFF1F\n\u{1F343}\u{1F343}\u{1F4B0}\u{1F343}\u{1F4B0}\u{1F380}\u{1F95B}\u{1F343}\u{1F4B0}\u{1F4B0}\n\u{1F343}\u{1F4B0}\u{1F4B0}\u{1F380}\u{1F4B0}\u{1F4B0}\u{1F4B0}\u{1F343}\u{1F4B0}\u{1F4B0}\n\u{1F4B0}\u{1F4B0}\u{1F343}\u{1F4B0}\u{1F343}\u{1F343}\u{1F4B0}\u{1F4B0}\u{1F380}\u{1F514}\n\u{1F4B0}\u{1F4B0}\u{1F4B0}\u{1F343}\u{1F343}\u{1F95B}\u{1F4B0}\u{1F343}\u{1F4B0}\u{1F380}",
+            answer: 21
+          },
+          {
+            q: "How many mandarins in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u4E2A\u67D1\uFF1F\n\u{1F34A}\u{1F34A}\u{1F34A}\u{1F34A}\u{1F380}\u{1F34A}\u{1F95B}\u{1F34A}\u{1F34A}\u{1F95B}\n\u{1F34A}\u{1F34A}\u{1F34A}\u{1F34A}\u{1F34A}\u{1F95B}\u{1F95B}\u{1F34A}\u{1F34A}\u{1F34A}\n\u{1F34A}\u{1F34A}\u{1F343}\u{1F34A}\u{1F34A}\u{1F95B}\u{1F34A}\u{1F34A}\u{1F343}\u{1F343}\n\u{1F34A}\u{1F34A}\u{1F34A}\u{1F34A}\u{1F343}\u{1F34A}\u{1F34A}\u{1F95B}\u{1F34A}\u{1F34A}",
+            answer: 29
+          },
+          {
+            q: "How many mooncakes in the jar?\n\u7F50\u5B50\u91CC\u6709\u51E0\u4E2A\u6708\u997C\uFF1F\n\u{1F96E}\u{1F96E}\u{1F95B}\u{1F96E}\u{1F343}\u{1F96E}\u{1F96E}\u{1F343}\u{1F380}\u{1F380}\n\u{1F380}\u{1F96E}\u{1F514}\u{1F95B}\u{1F380}\u{1F96E}\u{1F95B}\u{1F95B}\u{1F380}\u{1F96E}\n\u{1F96E}\u{1F380}\u{1F96E}\u{1F96E}\u{1F343}\u{1F96E}\u{1F96E}\u{1F514}\u{1F380}\u{1F95B}\n\u{1F95B}\u{1F514}\u{1F96E}\u{1F343}\u{1F343}\u{1F514}\u{1F96E}\u{1F95B}\u{1F514}\u{1F96E}",
+            answer: 16
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "emoji-maths",
+        cat: "quiz",
+        name: "Santa's Emoji Maths",
+        nameZh: "\u5723\u8BDE\u8868\u60C5\u6570\u5B66",
+        type: "number",
+        icon: "\u2795",
+        tagline: "Tuition fees finally pay off",
+        taglineZh: "\u8865\u4E60\u8D39\u7EC8\u4E8E\u503C\u5F97\u4E86",
+        rules: [
+          "Pictures stand for numbers",
+          "Work out the last one",
+          "Closest and right wins"
+        ],
+        rulesZh: [
+          "\u56FE\u6848\u4EE3\u8868\u6570\u5B57",
+          "\u7B97\u51FA\u6700\u540E\u4E00\u4E2A",
+          "\u7B97\u5F97\u6700\u51C6\u7684\u8D62"
+        ],
+        minPlayers: 1,
+        tags: [
+          "competitive",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 35
+        },
+        content: [
+          {
+            q: "\u{1F9E7} + \u{1F9E7} = 6\n\u{1F9E7} + \u26C4 = 6\n\u26C4 + \u{1F385} = 12\n\u{1F385} = ?",
+            answer: 9
+          },
+          {
+            q: "\u{1F381} + \u{1F381} = 6\n\u{1F381} + \u{1F34A} = 9\n\u{1F34A} + \u{1F98C} = 15\n\u{1F98C} = ?",
+            answer: 9
+          },
+          {
+            q: "\u{1F381} + \u{1F381} = 12\n\u{1F381} + \u{1F384} = 11\n\u{1F384} + \u{1F385} = 13\n\u{1F385} = ?",
+            answer: 8
+          },
+          {
+            q: "\u26C4 + \u26C4 = 14\n\u26C4 + \u{1F514} = 10\n\u{1F514} + \u{1F98C} = 4\n\u{1F98C} = ?",
+            answer: 1
+          },
+          {
+            q: "\u{1F514} + \u{1F514} = 8\n\u{1F514} + \u{1F34A} = 5\n\u{1F34A} + \u{1F9E7} = 2\n\u{1F9E7} = ?",
+            answer: 1
+          },
+          {
+            q: "\u{1F34A} + \u{1F34A} = 10\n\u{1F34A} + \u{1F9E7} = 12\n\u{1F9E7} + \u26C4 = 10\n\u26C4 = ?",
+            answer: 3
+          },
+          {
+            q: "\u{1F385} + \u{1F385} = 14\n\u{1F385} + \u{1F98C} = 12\n\u{1F98C} + \u{1F384} = 9\n\u{1F384} = ?",
+            answer: 4
+          },
+          {
+            q: "\u{1F514} + \u{1F514} = 12\n\u{1F514} + \u{1F385} = 13\n\u{1F385} + \u{1F381} = 9\n\u{1F381} = ?",
+            answer: 2
+          },
+          {
+            q: "\u{1F98C} + \u{1F98C} = 6\n\u{1F98C} + \u{1F9E7} = 12\n\u{1F9E7} + \u{1F384} = 10\n\u{1F384} = ?",
+            answer: 1
+          },
+          {
+            q: "\u{1F98C} + \u{1F98C} = 6\n\u{1F98C} + \u{1F514} = 11\n\u{1F514} + \u26C4 = 13\n\u26C4 = ?",
+            answer: 5
+          },
+          {
+            q: "\u{1F98C} + \u{1F98C} = 8\n\u{1F98C} + \u{1F385} = 12\n\u{1F385} + \u{1F9E7} = 10\n\u{1F9E7} = ?",
+            answer: 2
+          },
+          {
+            q: "\u{1F9E7} + \u{1F9E7} = 10\n\u{1F9E7} + \u{1F381} = 12\n\u{1F381} + \u{1F514} = 14\n\u{1F514} = ?",
+            answer: 7
+          },
+          {
+            q: "\u{1F34A} + \u{1F34A} = 4\n\u{1F34A} + \u{1F9E7} = 6\n\u{1F9E7} + \u26C4 = 8\n\u26C4 = ?",
+            answer: 4
+          },
+          {
+            q: "\u{1F384} + \u{1F384} = 16\n\u{1F384} + \u{1F381} = 15\n\u{1F381} + \u{1F385} = 9\n\u{1F385} = ?",
+            answer: 2
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "ho-ho-seven-phone",
+        cat: "quiz",
+        name: "Ho Ho Seven, Phone Edition",
+        nameZh: "\u9022\u4E03\u5475\u5475\u5475",
+        type: "choice",
+        icon: "7\uFE0F\u20E3",
+        tagline: "Seven makes Santa laugh",
+        taglineZh: "\u9047\u5230\u4E03\uFF0C\u5723\u8BDE\u8001\u4EBA\u5C31\u7B11",
+        rules: [
+          "The TV counts up",
+          "Has a 7, or divides by 7? Ho Ho Ho!",
+          "Otherwise tap the number"
+        ],
+        rulesZh: [
+          "\u7535\u89C6\u4E00\u76F4\u6570\u6570",
+          "\u6709\u4E03\u6216\u4E03\u7684\u500D\u6570\uFF0C\u70B9\u5475\u5475\u5475",
+          "\u4E0D\u662F\u5C31\u70B9\u6570\u5B57"
+        ],
+        minPlayers: 1,
+        tags: [
+          "competitive",
+          "easy",
+          "seated"
+        ],
+        options: {
+          rounds: 6,
+          seconds: 6
+        },
+        content: [
+          {
+            q: "After 8 comes...?\n8 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "9",
+              "Ho Ho Ho!"
+            ],
+            answer: 0
+          },
+          {
+            q: "After 16 comes...?\n16 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "17",
+              "Ho Ho Ho!"
+            ],
+            answer: 1
+          },
+          {
+            q: "After 35 comes...?\n35 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "36",
+              "Ho Ho Ho!"
+            ],
+            answer: 0
+          },
+          {
+            q: "After 46 comes...?\n46 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "47",
+              "Ho Ho Ho!"
+            ],
+            answer: 1
+          },
+          {
+            q: "After 53 comes...?\n53 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "54",
+              "Ho Ho Ho!"
+            ],
+            answer: 0
+          },
+          {
+            q: "After 34 comes...?\n34 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "35",
+              "Ho Ho Ho!"
+            ],
+            answer: 1
+          },
+          {
+            q: "After 41 comes...?\n41 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "42",
+              "Ho Ho Ho!"
+            ],
+            answer: 1
+          },
+          {
+            q: "After 49 comes...?\n49 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "50",
+              "Ho Ho Ho!"
+            ],
+            answer: 0
+          },
+          {
+            q: "After 21 comes...?\n21 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "22",
+              "Ho Ho Ho!"
+            ],
+            answer: 0
+          },
+          {
+            q: "After 55 comes...?\n55 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "56",
+              "Ho Ho Ho!"
+            ],
+            answer: 1
+          },
+          {
+            q: "After 10 comes...?\n10 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "11",
+              "Ho Ho Ho!"
+            ],
+            answer: 0
+          },
+          {
+            q: "After 13 comes...?\n13 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "14",
+              "Ho Ho Ho!"
+            ],
+            answer: 1
+          },
+          {
+            q: "After 36 comes...?\n36 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "37",
+              "Ho Ho Ho!"
+            ],
+            answer: 1
+          },
+          {
+            q: "After 6 comes...?\n6 \u7684\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "7",
+              "Ho Ho Ho!"
+            ],
+            answer: 1
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "zodiac-queue",
+        cat: "quiz",
+        name: "Zodiac Queue at Santa's Door",
+        nameZh: "\u751F\u8096\u6392\u961F",
+        type: "choice",
+        icon: "\u{1F432}",
+        tagline: "The Rat cut the queue, as usual",
+        taglineZh: "\u8001\u9F20\u53C8\u63D2\u961F",
+        rules: [
+          "The zodiac animals are queueing",
+          "Who stands right behind?",
+          "Fast and right scores more"
+        ],
+        rulesZh: [
+          "\u5341\u4E8C\u751F\u8096\u5728\u6392\u961F",
+          "\u540E\u9762\u662F\u8C01\uFF1F",
+          "\u53C8\u5FEB\u53C8\u5BF9\u5206\u6570\u9AD8"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "calm",
+          "seated",
+          "chinese",
+          "animals"
+        ],
+        options: {
+          rounds: 6,
+          seconds: 10
+        },
+        content: [
+          {
+            q: "Who is right after the Rat?\n\u9F20\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Pig\n\u732A",
+              "Ox\n\u725B",
+              "Tiger\n\u864E",
+              "Snake\n\u86C7"
+            ],
+            answer: 1
+          },
+          {
+            q: "Who is right after the Ox?\n\u725B\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Horse\n\u9A6C",
+              "Tiger\n\u864E",
+              "Rat\n\u9F20",
+              "Rabbit\n\u5154"
+            ],
+            answer: 1
+          },
+          {
+            q: "Who is right after the Tiger?\n\u864E\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Dragon\n\u9F99",
+              "Ox\n\u725B",
+              "Goat\n\u7F8A",
+              "Rabbit\n\u5154"
+            ],
+            answer: 3
+          },
+          {
+            q: "Who is right after the Rabbit?\n\u5154\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Monkey\n\u7334",
+              "Dragon\n\u9F99",
+              "Tiger\n\u864E",
+              "Snake\n\u86C7"
+            ],
+            answer: 1
+          },
+          {
+            q: "Who is right after the Dragon?\n\u9F99\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Rabbit\n\u5154",
+              "Snake\n\u86C7",
+              "Rooster\n\u9E21",
+              "Horse\n\u9A6C"
+            ],
+            answer: 1
+          },
+          {
+            q: "Who is right after the Snake?\n\u86C7\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Horse\n\u9A6C",
+              "Goat\n\u7F8A",
+              "Dog\n\u72D7",
+              "Dragon\n\u9F99"
+            ],
+            answer: 0
+          },
+          {
+            q: "Who is right after the Horse?\n\u9A6C\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Pig\n\u732A",
+              "Snake\n\u86C7",
+              "Monkey\n\u7334",
+              "Goat\n\u7F8A"
+            ],
+            answer: 3
+          },
+          {
+            q: "Who is right after the Goat?\n\u7F8A\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Rat\n\u9F20",
+              "Rooster\n\u9E21",
+              "Monkey\n\u7334",
+              "Horse\n\u9A6C"
+            ],
+            answer: 2
+          },
+          {
+            q: "Who is right after the Monkey?\n\u7334\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Rooster\n\u9E21",
+              "Goat\n\u7F8A",
+              "Ox\n\u725B",
+              "Dog\n\u72D7"
+            ],
+            answer: 0
+          },
+          {
+            q: "Who is right after the Rooster?\n\u9E21\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Dog\n\u72D7",
+              "Pig\n\u732A",
+              "Monkey\n\u7334",
+              "Tiger\n\u864E"
+            ],
+            answer: 0
+          },
+          {
+            q: "Who is right after the Dog?\n\u72D7\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Rabbit\n\u5154",
+              "Rooster\n\u9E21",
+              "Rat\n\u9F20",
+              "Pig\n\u732A"
+            ],
+            answer: 3
+          },
+          {
+            q: "Who is right after the Pig?\n\u732A\u7684\u540E\u9762\u662F\u8C01\uFF1F",
+            options: [
+              "Rat\n\u9F20",
+              "Ox\n\u725B",
+              "Dog\n\u72D7",
+              "Dragon\n\u9F99"
+            ],
+            answer: 0
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "emoji-recipe",
+        cat: "quiz",
+        name: "What Is Santa Cooking?",
+        nameZh: "\u5723\u8BDE\u8001\u4EBA\u5728\u716E\u4EC0\u4E48",
+        type: "choice",
+        icon: "\u{1F468}\u200D\u{1F373}",
+        tagline: "He followed the emoji, sort of",
+        taglineZh: "\u4ED6\u8DDF\u7740\u8868\u60C5\u716E",
+        rules: [
+          "Ingredients appear on the TV",
+          "Tap the dish they make",
+          "Fast and right scores more"
+        ],
+        rulesZh: [
+          "\u7535\u89C6\u51FA\u73B0\u6750\u6599",
+          "\u70B9\u51FA\u662F\u4EC0\u4E48\u83DC",
+          "\u53C8\u5FEB\u53C8\u5BF9\u5206\u6570\u9AD8"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "calm",
+          "seated",
+          "food",
+          "local"
+        ],
+        options: {
+          rounds: 6,
+          seconds: 12
+        },
+        content: [
+          {
+            q: "\u{1F35A}\u{1F965}\u{1F95A}\u{1F95C}\u{1F336}\uFE0F",
+            options: [
+              "Nasi lemak\n\u6930\u6D46\u996D",
+              "Fried rice\n\u7092\u996D",
+              "Sushi\n\u5BFF\u53F8",
+              "Congee\n\u7CA5"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u{1F362}\u{1F525}\u{1F95C}\u{1F952}",
+            options: [
+              "Rojak\n\u7F57\u60F9",
+              "Dim sum\n\u70B9\u5FC3",
+              "Curry puff\n\u5496\u55B1\u89D2",
+              "Satay\n\u6C99\u7239"
+            ],
+            answer: 3
+          },
+          {
+            q: "\u{1F9CA}\u{1F534}\u{1F33D}\u{1F95B}",
+            options: [
+              "Bubble tea\n\u73CD\u5976",
+              "Tau fu fah\n\u8C46\u8150\u82B1",
+              "Soup\n\u6C64",
+              "Ice kacang\n\u7EA2\u8C46\u51B0"
+            ],
+            answer: 3
+          },
+          {
+            q: "\u{1F357}\u{1F35A}\u{1F952}\u{1F9C4}",
+            options: [
+              "Pizza\n\u62AB\u8428",
+              "Chicken rice\n\u9E21\u996D",
+              "Laksa\n\u53FB\u6C99",
+              "Steamboat\n\u706B\u9505"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u{1F35C}\u{1F965}\u{1F990}\u{1F336}\uFE0F",
+            options: [
+              "Wan tan mee\n\u4E91\u541E\u9762",
+              "Curry laksa\n\u5496\u55B1\u53FB\u6C99",
+              "Hokkien mee\n\u798F\u5EFA\u9762",
+              "Maggi goreng\n\u7092\u5FEB\u719F\u9762"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u{1F41F}\u{1F955}\u{1F962}\u{1F389}\u{1F9E7}",
+            options: [
+              "Steamed fish\n\u84B8\u9C7C",
+              "Sardine bun\n\u6C99\u4E01\u9C7C\u5305",
+              "Yee sang\n\u635E\u751F",
+              "Fish and chips\n\u70B8\u9C7C\u85AF\u6761"
+            ],
+            answer: 2
+          },
+          {
+            q: "\u{1F375}\u26AB\u26AA\u{1F964}",
+            options: [
+              "Milo\n\u7F8E\u7984",
+              "Bubble tea\n\u73CD\u5976",
+              "Kopi-O",
+              "Barley\n\u858F\u7C73\u6C34"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u{1F372}\u{1F96C}\u{1F990}\u{1F344}\u{1F525}\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}",
+            options: [
+              "Salad\n\u6C99\u62C9",
+              "Porridge\n\u7CA5",
+              "Steamboat\n\u706B\u9505",
+              "Sandwich\n\u4E09\u660E\u6CBB"
+            ],
+            answer: 2
+          },
+          {
+            q: "\u{1F95A}\u{1F35E}\u{1F7E2}\u{1F965}",
+            options: [
+              "Kaya toast\n\u5496\u6930\u70E4\u9762\u5305",
+              "Egg tart\n\u86CB\u631E",
+              "Pancake\n\u714E\u997C",
+              "Burger\n\u6C49\u5821"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u{1F36B}\u{1F382}\u{1F332}\u{1F384}",
+            options: [
+              "Kuih\n\u7CD5\u70B9",
+              "Pineapple tart\n\u9EC4\u68A8\u9165",
+              "Log cake\n\u6811\u6850\u86CB\u7CD5",
+              "Mooncake\n\u6708\u997C"
+            ],
+            answer: 2
+          },
+          {
+            q: "\u{1F95F}\u{1F961}\u{1F375}\u{1F557}",
+            options: [
+              "Nasi lemak\n\u6930\u6D46\u996D",
+              "Satay\n\u6C99\u7239",
+              "Durian\n\u69B4\u83B2",
+              "Dim sum breakfast\n\u70B9\u5FC3\u65E9\u9910"
+            ],
+            answer: 3
+          },
+          {
+            q: "\u{1F34C}\u{1F525}\u{1F6E2}\uFE0F\u{1F60B}",
+            options: [
+              "Fruit salad\n\u6C34\u679C\u6C99\u62C9",
+              "Cendol\n\u714E\u854A",
+              "Goreng pisang\n\u70B8\u9999\u8549",
+              "Banana split\n\u9999\u8549\u8239"
+            ],
+            answer: 2
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "mum-translator",
+        cat: "quiz",
+        name: "Mum-to-English Translator",
+        nameZh: "\u5988\u5988\u7684\u8BDD\u7FFB\u8BD1\u673A",
+        type: "choice",
+        icon: "\u{1F469}",
+        tagline: "'Up to you' does not mean up to you",
+        taglineZh: "\u300C\u968F\u4FBF\u4F60\u300D\u4E0D\u662F\u968F\u4FBF\u4F60",
+        rules: [
+          "Mum says something on the TV",
+          "Tap what she really means",
+          "You already know. Be fast."
+        ],
+        rulesZh: [
+          "\u7535\u89C6\u51FA\u73B0\u5988\u5988\u8BF4\u7684\u8BDD",
+          "\u70B9\u51FA\u5979\u771F\u6B63\u7684\u610F\u601D",
+          "\u4F60\u5176\u5B9E\u77E5\u9053\uFF0C\u5FEB\u70B9"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 6,
+          seconds: 14
+        },
+        content: [
+          {
+            q: "'Up to you.'\n\u300C\u968F\u4FBF\u4F60\u3002\u300D",
+            options: [
+              "Do it and you will see\n\u4F60\u8BD5\u8BD5\u770B",
+              "Free choice\n\u81EA\u7531\u9009\u62E9",
+              "She is sleeping\n\u5979\u7761\u7740\u4E86",
+              "She is happy\n\u5979\u5F88\u5F00\u5FC3"
+            ],
+            answer: 0
+          },
+          {
+            q: "'I'm not angry.'\n\u300C\u6211\u6CA1\u6709\u751F\u6C14\u3002\u300D",
+            options: [
+              "Hungry\n\u809A\u5B50\u997F",
+              "Tired\n\u7D2F\u4E86",
+              "Not angry\n\u6CA1\u751F\u6C14",
+              "Very angry\n\u975E\u5E38\u751F\u6C14"
+            ],
+            answer: 3
+          },
+          {
+            q: "'Wah, so early!' (11 AM)\n\u300C\u54C7\uFF0C\u8FD9\u4E48\u65E9\uFF01\u300D(\u65E9\u4E0A\u5341\u4E00\u70B9)",
+            options: [
+              "Good morning\n\u65E9\u5B89",
+              "You are early\n\u4F60\u5F88\u65E9",
+              "Go back to sleep\n\u518D\u53BB\u7761",
+              "You woke up too late\n\u4F60\u8D77\u5F97\u592A\u665A"
+            ],
+            answer: 3
+          },
+          {
+            q: "'Have you eaten?'\n\u300C\u5403\u9971\u4E86\u5417\uFF1F\u300D",
+            options: [
+              "Cook for me\n\u716E\u7ED9\u6211\u5403",
+              "I love you\n\u6211\u7231\u4F60",
+              "You are fat\n\u4F60\u80D6\u4E86",
+              "I am hungry\n\u6211\u997F\u4E86"
+            ],
+            answer: 1
+          },
+          {
+            q: "'Wear a jacket, it's cold.'\n\u300C\u7A7F\u5916\u5957\uFF0C\u5F88\u51B7\u3002\u300D",
+            options: [
+              "It is snowing\n\u4E0B\u96EA\u4E86",
+              "Mum feels cold\n\u5988\u5988\u89C9\u5F97\u51B7",
+              "Buy a jacket\n\u4E70\u5916\u5957",
+              "Nice jacket\n\u5916\u5957\u597D\u770B"
+            ],
+            answer: 1
+          },
+          {
+            q: "'Your phone again!'\n\u300C\u53C8\u5728\u73A9\u624B\u673A\uFF01\u300D",
+            options: [
+              "Call me\n\u6253\u7ED9\u6211",
+              "Buy me one\n\u4E70\u4E00\u53F0\u7ED9\u6211",
+              "Everything is the phone's fault\n\u5168\u90E8\u90FD\u662F\u624B\u673A\u5BB3\u7684",
+              "Nice phone\n\u624B\u673A\u6F02\u4EAE"
+            ],
+            answer: 2
+          },
+          {
+            q: "'The neighbour's son bought a house.'\n\u300C\u9694\u58C1\u7684\u513F\u5B50\u4E70\u623F\u5B50\u4E86\u3002\u300D",
+            options: [
+              "Let's visit\n\u53BB\u62DC\u8BBF",
+              "And you?\n\u90A3\u4F60\u5462\uFF1F",
+              "Good news\n\u597D\u6D88\u606F",
+              "We are moving\n\u6211\u4EEC\u8981\u642C\u5BB6"
+            ],
+            answer: 1
+          },
+          {
+            q: "'No need to buy present lah.'\n\u300C\u4E0D\u7528\u4E70\u793C\u7269\u5566\u3002\u300D",
+            options: [
+              "Really no need\n\u771F\u7684\u4E0D\u7528",
+              "She hates gifts\n\u5979\u8BA8\u538C\u793C\u7269",
+              "Buy a present\n\u8981\u4E70\u793C\u7269",
+              "Give cash back\n\u9000\u94B1\u7ED9\u5979"
+            ],
+            answer: 2
+          },
+          {
+            q: "'I just cooked something simple.'\n\u300C\u6211\u968F\u4FBF\u716E\u4E00\u4E0B\u3002\u300D",
+            options: [
+              "Ten dishes\n\u5341\u9053\u83DC",
+              "Nothing\n\u6CA1\u716E",
+              "Takeaway\n\u6253\u5305",
+              "One egg\n\u4E00\u7C92\u86CB"
+            ],
+            answer: 0
+          },
+          {
+            q: "'Five more minutes.' (she meets a friend)\n\u300C\u518D\u4E94\u5206\u949F\u3002\u300D(\u9047\u5230\u670B\u53CB)",
+            options: [
+              "Leaving now\n\u73B0\u5728\u8D70",
+              "One minute\n\u4E00\u5206\u949F",
+              "One more hour\n\u518D\u4E00\u5C0F\u65F6",
+              "Five minutes\n\u4E94\u5206\u949F"
+            ],
+            answer: 2
+          },
+          {
+            q: "'It's very cheap!'\n\u300C\u5F88\u4FBF\u5B9C\uFF01\u300D",
+            options: [
+              "It is free\n\u514D\u8D39\u7684",
+              "It is expensive\n\u5F88\u8D35",
+              "She bought none\n\u6CA1\u4E70",
+              "She bought ten\n\u5979\u4E70\u4E86\u5341\u4E2A"
+            ],
+            answer: 3
+          },
+          {
+            q: "'Nobody is eating this? Waste.'\n\u300C\u6CA1\u4EBA\u5403\u5417\uFF1F\u6D6A\u8D39\u3002\u300D",
+            options: [
+              "Keep it\n\u7559\u7740",
+              "She will eat it\n\u5979\u4F1A\u5403",
+              "You must finish it\n\u4F60\u8981\u5403\u5B8C",
+              "Throw it\n\u4E22\u6389"
+            ],
+            answer: 2
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "most-on-the-tree",
+        cat: "memory",
+        name: "What's Most on the Tree?",
+        nameZh: "\u5723\u8BDE\u6811\u4E0A\u4EC0\u4E48\u6700\u591A",
+        type: "choice",
+        icon: "\u{1F384}",
+        tagline: "Mum bought everything on sale",
+        taglineZh: "\u5988\u5988\u628A\u6253\u6298\u7684\u5168\u4E70\u4E86",
+        rules: [
+          "A pile of decorations appears",
+          "Do not count, just feel",
+          "Tap the one with the most"
+        ],
+        rulesZh: [
+          "\u51FA\u73B0\u4E00\u5806\u88C5\u9970\u54C1",
+          "\u4E0D\u8981\u6570\uFF0C\u9760\u611F\u89C9",
+          "\u70B9\u6700\u591A\u7684\u90A3\u79CD"
+        ],
+        minPlayers: 1,
+        tags: [
+          "competitive",
+          "easy",
+          "seated",
+          "family",
+          "money"
+        ],
+        options: {
+          rounds: 6,
+          seconds: 9
+        },
+        content: [
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F381}\u{1F381}\u{1F36C}\u{1F514}\u{1F381}\u2B50\u2B50\u2B50\u2B50\u{1F36C}\n\u{1F514}\u2B50\u{1F36C}\u{1F36C}\u{1F514}\u{1F381}\u{1F381}\u{1F514}\u{1F381}\u{1F514}\n\u{1F36C}\u{1F36C}\u{1F514}\u{1F381}\u{1F514}\u{1F36C}\u{1F381}\u2B50\u{1F381}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 0
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F381}\u{1F36C}\u{1F36C}\u{1F36C}\u{1F381}\u{1F514}\u{1F514}\u{1F381}\u{1F514}\u2B50\n\u{1F514}\u2B50\u{1F381}\u2B50\u{1F381}\u2B50\u2B50\u2B50\u{1F36C}\u{1F381}\n\u{1F381}\u{1F514}\u{1F381}\u2B50\u{1F36C}\u{1F36C}\u{1F381}\u{1F514}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 0
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F36C}\u{1F36C}\u{1F36C}\u{1F514}\u{1F381}\u{1F36C}\u{1F514}\u{1F514}\u{1F381}\u2B50\n\u{1F381}\u{1F381}\u{1F381}\u{1F36C}\u{1F514}\u{1F36C}\u2B50\u{1F514}\u{1F381}\u2B50\n\u{1F381}\u{1F381}\u{1F381}\u{1F514}\u{1F36C}\u2B50\u{1F514}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 0
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F381}\u{1F381}\u2B50\u{1F36C}\u2B50\u{1F36C}\u{1F36C}\u{1F36C}\u{1F36C}\u{1F381}\n\u{1F514}\u{1F514}\u{1F381}\u{1F381}\u{1F514}\u2B50\u{1F514}\u2B50\u{1F36C}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 3
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F514}\u{1F514}\u{1F514}\u{1F514}\u{1F514}\u2B50\u{1F514}\u{1F36C}\u{1F36C}\u{1F381}\n\u{1F514}\u{1F381}\u{1F514}\u{1F36C}\u2B50\u2B50\u{1F36C}\u{1F36C}\u2B50\u{1F381}\n\u{1F381}\u{1F514}\u{1F36C}\u2B50\u{1F381}\u2B50\u2B50\u{1F36C}\u{1F381}\u{1F381}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 1
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u2B50\u2B50\u{1F381}\u{1F514}\u{1F514}\u{1F514}\u{1F514}\u{1F381}\u2B50\u2B50\n\u{1F36C}\u{1F36C}\u{1F381}\u2B50\u{1F36C}\u{1F36C}\u{1F514}\u{1F36C}\u{1F36C}\u{1F36C}\n\u{1F36C}\u{1F381}\u{1F381}\u{1F381}\u{1F514}\u2B50\u{1F381}\u{1F514}\u2B50",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 3
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u2B50\u{1F514}\u2B50\u{1F381}\u{1F514}\u2B50\u2B50\u{1F514}\u{1F514}\u2B50\n\u{1F514}\u{1F514}\u{1F381}\u{1F36C}\u{1F381}\u2B50\u{1F514}\u{1F381}\u{1F381}\u{1F36C}\n\u2B50\u{1F36C}\u2B50\u{1F36C}\u{1F36C}\u2B50\u{1F381}\u{1F36C}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 2
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F514}\u{1F36C}\u2B50\u{1F514}\u{1F36C}\u2B50\u{1F381}\u{1F36C}\u2B50\u2B50\n\u{1F381}\u{1F36C}\u{1F381}\u{1F381}\u{1F514}\u{1F514}\u{1F36C}\u{1F36C}\u{1F36C}\u{1F381}\n\u{1F381}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 3
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F36C}\u{1F514}\u{1F36C}\u2B50\u2B50\u{1F381}\u{1F514}\u{1F36C}\u{1F514}\u{1F514}\n\u{1F36C}\u2B50\u{1F381}\u2B50\u{1F514}\u{1F36C}\u{1F381}\u{1F36C}\u{1F514}\u{1F381}\n\u{1F514}\u{1F514}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 1
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F381}\u2B50\u{1F514}\u{1F514}\u{1F514}\u{1F514}\u{1F36C}\u{1F514}\u{1F514}\u{1F381}\n\u{1F36C}\u2B50\u{1F514}\u{1F36C}\u2B50\u{1F381}\u2B50\u{1F514}\u2B50\u{1F381}\n\u{1F514}\u2B50\u{1F36C}\u2B50",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 1
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F514}\u{1F36C}\u{1F381}\u{1F381}\u{1F36C}\u{1F514}\u{1F514}\u{1F381}\u{1F36C}\u{1F381}\n\u{1F381}\u2B50\u2B50\u{1F36C}\u{1F36C}\u{1F36C}\u{1F381}\u2B50\u{1F514}\u{1F514}\n\u{1F514}\u2B50\u2B50\u{1F381}\u{1F36C}\u{1F36C}\u{1F514}\u{1F36C}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 3
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u2B50\u{1F381}\u{1F381}\u{1F36C}\u{1F381}\u{1F381}\u{1F514}\u{1F514}\u{1F36C}\u{1F36C}\n\u{1F36C}\u{1F36C}\u2B50\u{1F381}\u{1F514}\u2B50\u2B50\u{1F36C}\u{1F514}\u2B50",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 3
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u2B50\u{1F381}\u{1F36C}\u2B50\u2B50\u{1F514}\u{1F381}\u{1F514}\u{1F514}\u{1F514}\n\u{1F36C}\u2B50\u{1F36C}\u2B50\u2B50\u2B50\u{1F381}\u{1F514}\u{1F36C}\u{1F36C}\n\u2B50\u{1F381}\u{1F36C}\u2B50\u{1F514}\u{1F381}\u{1F381}\u{1F36C}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 2
+          },
+          {
+            q: "Which one is there most of?\n\u54EA\u4E00\u79CD\u6700\u591A\uFF1F\n\u{1F381}\u2B50\u{1F381}\u{1F514}\u2B50\u{1F36C}\u{1F381}\u2B50\u{1F381}\u{1F381}\n\u{1F36C}\u{1F514}\u{1F514}\u{1F381}\u{1F36C}\u{1F514}\u2B50\u{1F36C}\u{1F381}\u{1F381}\n\u2B50\u2B50\u2B50\u{1F514}\u{1F381}\u{1F514}\u{1F36C}",
+            options: [
+              "Presents\n\u793C\u7269",
+              "Bells\n\u94C3\u94DB",
+              "Stars\n\u661F\u661F",
+              "Sweets\n\u7CD6\u679C"
+            ],
+            answer: 0
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "santas-password",
+        cat: "quiz",
+        name: "Guess Santa's Password",
+        nameZh: "\u5723\u8BDE\u8001\u4EBA\u7684\u5BC6\u7801",
+        type: "choice",
+        icon: "\u{1F510}",
+        tagline: "It is not 1234. It was.",
+        taglineZh: "\u4E0D\u662F1234,\u4EE5\u524D\u662F",
+        rules: [
+          "Santa gives three clues",
+          "Work out his PIN",
+          "Fast and right scores more"
+        ],
+        rulesZh: [
+          "\u5723\u8BDE\u8001\u4EBA\u7ED9\u4E09\u4E2A\u63D0\u793A",
+          "\u63A8\u51FA\u4ED6\u7684\u5BC6\u7801",
+          "\u53C8\u5FEB\u53C8\u5BF9\u5206\u6570\u9AD8"
+        ],
+        minPlayers: 1,
+        tags: [
+          "competitive",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 25
+        },
+        content: [
+          {
+            q: "Four same lucky numbers\n\u56DB\u4E2A\u4E00\u6837\u7684\u5E78\u8FD0\u6570\u5B57",
+            options: [
+              "8888",
+              "4444",
+              "8848",
+              "1288"
+            ],
+            answer: 0
+          },
+          {
+            q: "The digits go up by one, starting from 2\n\u4ECE2\u5F00\u59CB\uFF0C\u6BCF\u4E2A\u6570\u5B57\u52A0\u4E00",
+            options: [
+              "5432",
+              "2354",
+              "2468",
+              "2345"
+            ],
+            answer: 3
+          },
+          {
+            q: "Christmas Day, date then month\n\u5723\u8BDE\u8282\uFF0C\u5148\u65E5\u540E\u6708",
+            options: [
+              "1225",
+              "3112",
+              "2412",
+              "2512"
+            ],
+            answer: 3
+          },
+          {
+            q: "All even, going up\n\u5168\u662F\u53CC\u6570\uFF0C\u8D8A\u6765\u8D8A\u5927",
+            options: [
+              "2648",
+              "2468",
+              "1357",
+              "8642"
+            ],
+            answer: 1
+          },
+          {
+            q: "Merdeka Day, date then month\n\u56FD\u5E86\u65E5\uFF0C\u5148\u65E5\u540E\u6708",
+            options: [
+              "3107",
+              "3108",
+              "0831",
+              "1308"
+            ],
+            answer: 1
+          },
+          {
+            q: "Same forwards and backwards, starts with 1\n\u6B63\u7740\u5012\u7740\u4E00\u6837\uFF0C1\u5F00\u5934",
+            options: [
+              "1882",
+              "1188",
+              "1881",
+              "1818"
+            ],
+            answer: 2
+          },
+          {
+            q: "Adds up to 10 and starts with 7\n\u52A0\u8D77\u6765\u662F10,7\u5F00\u5934",
+            options: [
+              "7001",
+              "7111",
+              "7222",
+              "7310"
+            ],
+            answer: 1
+          },
+          {
+            q: "New Year's Eve, date then month\n\u9664\u5915\u591C(\u516C\u5386),\u5148\u65E5\u540E\u6708",
+            options: [
+              "0101",
+              "1231",
+              "3112",
+              "3011"
+            ],
+            answer: 2
+          },
+          {
+            q: "Four digits that are 6, only one 9\n\u4E09\u4E2A6,\u4E00\u4E2A9",
+            options: [
+              "6696",
+              "9966",
+              "6699",
+              "6999"
+            ],
+            answer: 0
+          },
+          {
+            q: "Double each time, starts with 1\n\u6BCF\u6B21\u52A0\u500D\uFF0C1\u5F00\u5934",
+            options: [
+              "1428",
+              "1357",
+              "1248",
+              "1234"
+            ],
+            answer: 2
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "higher-lower-mall",
+        cat: "quiz",
+        name: "Which Costs More, Santa?",
+        nameZh: "\u54EA\u4E2A\u6BD4\u8F83\u8D35",
+        type: "choice",
+        icon: "\u{1F3F7}\uFE0F",
+        tagline: "He never looks at the price tag",
+        taglineZh: "\u4ED6\u4ECE\u6765\u4E0D\u770B\u4EF7\u94B1",
+        rules: [
+          "Two sets of shopping appear",
+          "Do the sums in your head",
+          "Tap the bigger bill"
+        ],
+        rulesZh: [
+          "\u51FA\u73B0\u4E24\u7EC4\u4E1C\u897F",
+          "\u7528\u5FC3\u7B97\u52A0\u4E00\u52A0",
+          "\u70B9\u6BD4\u8F83\u8D35\u7684\u90A3\u7EC4"
+        ],
+        minPlayers: 1,
+        tags: [
+          "competitive",
+          "seated",
+          "money"
+        ],
+        options: {
+          rounds: 6,
+          seconds: 14
+        },
+        content: [
+          {
+            q: "A: 3 \xD7 RM12  or \u8FD8\u662F  B: 5 \xD7 RM8?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F9E6}\u{1F9E6}\u{1F9E6}",
+              "B: \u2615\u2615\u2615\u2615\u2615"
+            ],
+            answer: 1
+          },
+          {
+            q: "A: 2 \xD7 RM45  or \u8FD8\u662F  B: 6 \xD7 RM14?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F381}\u{1F381}",
+              "B: \u{1F370}\u{1F370}\u{1F370}\u{1F370}\u{1F370}\u{1F370}"
+            ],
+            answer: 0
+          },
+          {
+            q: "A: 7 \xD7 RM9  or \u8FD8\u662F  B: 4 \xD7 RM17?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F35C} \xD77",
+              "B: \u{1F357} \xD74"
+            ],
+            answer: 1
+          },
+          {
+            q: "A: 5 \xD7 RM19  or \u8FD8\u662F  B: 3 \xD7 RM33?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F9E2} \xD75",
+              "B: \u{1F45F} \xD73"
+            ],
+            answer: 1
+          },
+          {
+            q: "A: 8 \xD7 RM6  or \u8FD8\u662F  B: 3 \xD7 RM15?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F9CB} \xD78",
+              "B: \u{1F355} \xD73"
+            ],
+            answer: 0
+          },
+          {
+            q: "A: 10 \xD7 RM7  or \u8FD8\u662F  B: 4 \xD7 RM16?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F362} \xD710",
+              "B: \u{1F372} \xD74"
+            ],
+            answer: 0
+          },
+          {
+            q: "A: 6 \xD7 RM13  or \u8FD8\u662F  B: 9 \xD7 RM9?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F9F8} \xD76",
+              "B: \u{1F96E} \xD79"
+            ],
+            answer: 1
+          },
+          {
+            q: "A: 4 \xD7 RM24  or \u8FD8\u662F  B: 7 \xD7 RM13?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F3A7} \xD74",
+              "B: \u{1F380} \xD77"
+            ],
+            answer: 0
+          },
+          {
+            q: "A: 12 \xD7 RM5  or \u8FD8\u662F  B: 3 \xD7 RM21?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F361} \xD712",
+              "B: \u{1F990} \xD73"
+            ],
+            answer: 1
+          },
+          {
+            q: "A: 2 \xD7 RM99  or \u8FD8\u662F  B: 15 \xD7 RM13?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F457} \xD72",
+              "B: \u{1F354} \xD715"
+            ],
+            answer: 0
+          },
+          {
+            q: "A: 9 \xD7 RM11  or \u8FD8\u662F  B: 2 \xD7 RM48?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F4DA} \xD79",
+              "B: \u{1FA91} \xD72"
+            ],
+            answer: 0
+          },
+          {
+            q: "A: 6 \xD7 RM18  or \u8FD8\u662F  B: 5 \xD7 RM21?\n\u54EA\u4E2A\u6BD4\u8F83\u8D35\uFF1F",
+            options: [
+              "A: \u{1F302} \xD76",
+              "B: \u{1F514} \xD75"
+            ],
+            answer: 0
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "emoji-ktv",
+        cat: "music",
+        name: "Emoji KTV",
+        nameZh: "\u8868\u60C5\u731C\u534E\u8BED\u6B4C",
+        type: "guess",
+        icon: "\u{1F399}\uFE0F",
+        tagline: "Uncle will sing the rest",
+        taglineZh: "\u5269\u4E0B\u7684\u5B89\u54E5\u4F1A\u5531\u5B8C",
+        rules: [
+          "Emoji hide a famous Chinese song",
+          "Type the song title",
+          "Then everyone sings one line"
+        ],
+        rulesZh: [
+          "\u8868\u60C5\u85CF\u7740\u4E00\u9996\u534E\u8BED\u6B4C",
+          "\u6253\u51FA\u6B4C\u540D",
+          "\u7136\u540E\u5927\u5BB6\u5531\u4E00\u53E5"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "music",
+          "seated",
+          "chinese",
+          "family",
+          "shows"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 30
+        },
+        content: [
+          {
+            prompt: "\u{1F319}\u2764\uFE0F\u{1F449}",
+            hints: [
+              "Teresa Teng\n\u9093\u4E3D\u541B"
+            ],
+            answers: [
+              "\u6708\u4EAE\u4EE3\u8868\u6211\u7684\u5FC3"
+            ]
+          },
+          {
+            prompt: "\u{1F42D}\u2764\uFE0F\u{1F35A}",
+            hints: [
+              "A small animal and its food\n\u5C0F\u52A8\u7269\u548C\u98DF\u7269"
+            ],
+            answers: [
+              "\u8001\u9F20\u7231\u5927\u7C73"
+            ]
+          },
+          {
+            prompt: "\u{1F34E}\u{1F90F}",
+            hints: [
+              "Aunties dance to this\n\u5E7F\u573A\u821E\u795E\u66F2"
+            ],
+            answers: [
+              "\u5C0F\u82F9\u679C"
+            ]
+          },
+          {
+            prompt: "\u{1F36F}\u{1F36F}\u{1F36F}",
+            hints: [
+              "Very, very sweet\n\u5F88\u751C\u5F88\u751C"
+            ],
+            answers: [
+              "\u751C\u871C\u871C"
+            ]
+          },
+          {
+            prompt: "\u{1F467}\u{1F440}\u{1F449}",
+            hints: [
+              "Look over here\n\u770B\u8FC7\u6765"
+            ],
+            answers: [
+              "\u5BF9\u9762\u7684\u5973\u5B69\u770B\u8FC7\u6765"
+            ]
+          },
+          {
+            prompt: "\u{1F46C}\u{1F37B}\u{1F3B6}",
+            hints: [
+              "For good friends\n\u5531\u7ED9\u597D\u670B\u53CB"
+            ],
+            answers: [
+              "\u670B\u53CB"
+            ]
+          },
+          {
+            prompt: "\u{1F382}\u{1F3B5}",
+            hints: [
+              "Once a year\n\u4E00\u5E74\u4E00\u6B21"
+            ],
+            answers: [
+              "\u751F\u65E5\u5FEB\u4E50",
+              "\u751F\u65E5\u6B4C"
+            ]
+          },
+          {
+            prompt: "\u{1F389}\u{1F389}\u{1F9E7}\u{1F9E7}",
+            hints: [
+              "Every shopping mall, January\n\u4E00\u6708\u7684\u6BCF\u4E2A\u5546\u573A"
+            ],
+            answers: [
+              "\u606D\u559C\u606D\u559C"
+            ]
+          },
+          {
+            prompt: "\u{1F476}\u{1F3EB}\u{1F98B}\u{1F333}",
+            hints: [
+              "When you were small\n\u5C0F\u65F6\u5019"
+            ],
+            answers: [
+              "\u7AE5\u5E74"
+            ]
+          },
+          {
+            prompt: "\u{1F327}\uFE0F\u{1F308}",
+            hints: [
+              "After the rain\n\u96E8\u8FC7\u4E4B\u540E"
+            ],
+            answers: [
+              "\u5F69\u8679",
+              "\u96E8\u540E\u5F69\u8679"
+            ]
+          },
+          {
+            prompt: "2\uFE0F\u20E3\u{1F42F}",
+            hints: [
+              "One has no ears\n\u4E00\u53EA\u6CA1\u6709\u8033\u6735"
+            ],
+            answers: [
+              "\u4E24\u53EA\u8001\u864E"
+            ]
+          },
+          {
+            prompt: "\u2744\uFE0F\u{1F474}\u{1F381}\u{1F514}",
+            hints: [
+              "Santa's theme song\n\u5723\u8BDE\u4E3B\u9898\u66F2"
+            ],
+            answers: [
+              "\u94C3\u513F\u54CD\u53EE\u5F53",
+              "\u53EE\u53EE\u5F53",
+              "\u5723\u8BDE\u94C3\u58F0"
+            ]
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "emoji-sentence",
+        cat: "words",
+        name: "Uncle Only Sends Emoji",
+        nameZh: "\u5B89\u54E5\u53EA\u53D1\u8868\u60C5",
+        type: "guess",
+        icon: "\u{1F474}",
+        tagline: "Six emoji, no explanation",
+        taglineZh: "\u516D\u4E2A\u8868\u60C5\uFF0C\u6CA1\u6709\u89E3\u91CA",
+        rules: [
+          "Uncle sends a row of emoji",
+          "Work out the festival or thing",
+          "Type your answer"
+        ],
+        rulesZh: [
+          "\u5B89\u54E5\u53D1\u6765\u4E00\u6392\u8868\u60C5",
+          "\u731C\u662F\u4EC0\u4E48\u8282\u65E5\u6216\u4E8B\u60C5",
+          "\u6253\u51FA\u7B54\u6848"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 30
+        },
+        content: [
+          {
+            prompt: "\u{1F96E}\u{1F315}\u{1F3EE}",
+            hints: [
+              "Eat something round\n\u5403\u5706\u5706\u7684"
+            ],
+            answers: [
+              "Mid-Autumn Festival",
+              "mooncake festival",
+              "mid autumn",
+              "\u4E2D\u79CB\u8282",
+              "\u4E2D\u79CB"
+            ]
+          },
+          {
+            prompt: "\u{1F409}\u{1F6A3}\u{1F941}",
+            hints: [
+              "Rice dumplings\n\u7CBD\u5B50"
+            ],
+            answers: [
+              "Dragon Boat Festival",
+              "dragon boat",
+              "\u7AEF\u5348\u8282",
+              "\u8D5B\u9F99\u821F"
+            ]
+          },
+          {
+            prompt: "\u{1F9E7}\u{1F9E8}\u{1F981}",
+            hints: [
+              "15 days\n\u5341\u4E94\u5929"
+            ],
+            answers: [
+              "Chinese New Year",
+              "CNY",
+              "\u65B0\u5E74",
+              "\u519C\u5386\u65B0\u5E74",
+              "\u6625\u8282"
+            ]
+          },
+          {
+            prompt: "\u{1F470}\u{1F935}\u{1F37D}\uFE0F\u{1F9E7}",
+            hints: [
+              "It starts one hour late\n\u4E00\u5B9A\u8FDF\u4E00\u5C0F\u65F6"
+            ],
+            answers: [
+              "Wedding dinner",
+              "wedding",
+              "\u5A5A\u5BB4",
+              "\u5A5A\u793C",
+              "\u7ED3\u5A5A"
+            ]
+          },
+          {
+            prompt: "\u{1F697}\u{1F697}\u{1F697}\u{1F621}",
+            hints: [
+              "Every festival\n\u6BCF\u4E2A\u8282\u65E5\u90FD\u6709"
+            ],
+            answers: [
+              "Traffic jam",
+              "jam",
+              "\u585E\u8F66"
+            ]
+          },
+          {
+            prompt: "\u{1F4A1}\u274C\u{1F56F}\uFE0F",
+            hints: [
+              "Where is the torch?\n\u624B\u7535\u7B52\u5728\u54EA\uFF1F"
+            ],
+            answers: [
+              "Blackout",
+              "power cut",
+              "no electricity",
+              "\u505C\u7535"
+            ]
+          },
+          {
+            prompt: "\u{1F3A4}\u{1F37A}\u{1F319}",
+            hints: [
+              "Someone holds the mic all night\n\u6709\u4EBA\u6574\u665A\u9738\u9EA6"
+            ],
+            answers: [
+              "Karaoke",
+              "ktv",
+              "\u5531k",
+              "\u5361\u62C9ok"
+            ]
+          },
+          {
+            prompt: "\u{1F9F3}\u2708\uFE0F\u{1F3D6}\uFE0F",
+            hints: [
+              "Take leave first\n\u5148\u8BF7\u5047"
+            ],
+            answers: [
+              "Holiday",
+              "vacation",
+              "travel",
+              "trip",
+              "\u65C5\u884C",
+              "\u5EA6\u5047"
+            ]
+          },
+          {
+            prompt: "\u{1F4A4}\u23F0\u{1F631}",
+            hints: [
+              "Alarm rang five times\n\u95F9\u949F\u54CD\u4E86\u4E94\u6B21"
+            ],
+            answers: [
+              "Overslept",
+              "late",
+              "woke up late",
+              "\u7761\u8FC7\u5934",
+              "\u8FDF\u5230"
+            ]
+          },
+          {
+            prompt: "\u{1F9B7}\u{1F62D}\u{1F468}\u200D\u2695\uFE0F",
+            hints: [
+              "Open wide\n\u5F20\u5927\u5634\u5DF4"
+            ],
+            answers: [
+              "Dentist",
+              "toothache",
+              "\u7259\u533B",
+              "\u7259\u75DB",
+              "\u770B\u7259\u533B"
+            ]
+          },
+          {
+            prompt: "\u{1F327}\uFE0F\u{1F455}\u{1F629}",
+            hints: [
+              "Run outside!\n\u5FEB\u8DD1\u51FA\u53BB\uFF01"
+            ],
+            answers: [
+              "Laundry in the rain",
+              "rain on laundry",
+              "\u6536\u8863\u670D",
+              "\u8863\u670D\u6E7F\u4E86"
+            ]
+          },
+          {
+            prompt: "\u{1F4E6}\u{1F4E6}\u{1F4E6}\u{1F6CD}\uFE0F",
+            hints: [
+              "Another parcel\n\u53C8\u6709\u5305\u88F9"
+            ],
+            answers: [
+              "Online shopping",
+              "shopping",
+              "\u7F51\u8D2D",
+              "\u8D2D\u7269"
+            ]
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "one-letter-changed",
+        cat: "words",
+        name: "Santa's Typo",
+        nameZh: "\u5723\u8BDE\u8001\u4EBA\u6253\u9519\u5B57",
+        type: "guess",
+        icon: "\u2328\uFE0F",
+        tagline: "Autocorrect ruined Christmas",
+        taglineZh: "\u81EA\u52A8\u6539\u5B57\u6BC1\u4E86\u5723\u8BDE",
+        rules: [
+          "One letter in the phrase is wrong",
+          "Work out what Santa meant",
+          "Type it correctly"
+        ],
+        rulesZh: [
+          "\u53E5\u5B50\u91CC\u6709\u4E00\u4E2A\u5B57\u6BCD\u9519\u4E86",
+          "\u731C\u5723\u8BDE\u8001\u4EBA\u60F3\u6253\u4EC0\u4E48",
+          "\u6253\u51FA\u6B63\u786E\u7684"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated",
+          "money"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 25
+        },
+        content: [
+          {
+            prompt: "Merry Christmap",
+            hints: [
+              "Not a map\n\u4E0D\u662F\u5730\u56FE"
+            ],
+            answers: [
+              "Merry Christmas"
+            ]
+          },
+          {
+            prompt: "Santa Clams",
+            hints: [
+              "Not seafood\n\u4E0D\u662F\u6D77\u9C9C"
+            ],
+            answers: [
+              "Santa Claus"
+            ]
+          },
+          {
+            prompt: "Jingle Balls",
+            hints: [
+              "They ring\n\u4F1A\u54CD\u7684"
+            ],
+            answers: [
+              "Jingle Bells"
+            ]
+          },
+          {
+            prompt: "Nasi Lemon",
+            hints: [
+              "Coconut rice\n\u6930\u6D46\u996D"
+            ],
+            answers: [
+              "Nasi Lemak"
+            ]
+          },
+          {
+            prompt: "Teh Tarif",
+            hints: [
+              "Pull it\n\u8981\u62C9\u7684"
+            ],
+            answers: [
+              "Teh Tarik"
+            ]
+          },
+          {
+            prompt: "Snow Mad",
+            hints: [
+              "He melts\n\u4F1A\u878D\u5316"
+            ],
+            answers: [
+              "Snow Man",
+              "snowman",
+              "\u96EA\u4EBA"
+            ]
+          },
+          {
+            prompt: "Silent Fight",
+            hints: [
+              "24 December\n12 \u6708 24 \u65E5"
+            ],
+            answers: [
+              "Silent Night",
+              "\u5E73\u5B89\u591C"
+            ]
+          },
+          {
+            prompt: "Gong Xi Fat Chai",
+            hints: [
+              "Red packet, please\n\u7EA2\u5305\u62FF\u6765"
+            ],
+            answers: [
+              "Gong Xi Fa Cai",
+              "\u606D\u559C\u53D1\u8D22"
+            ]
+          },
+          {
+            prompt: "Roast Dock",
+            hints: [
+              "Quack\n\u5471\u5471"
+            ],
+            answers: [
+              "Roast Duck",
+              "\u70E7\u9E2D"
+            ]
+          },
+          {
+            prompt: "Bubble Pea",
+            hints: [
+              "Less sugar\n\u5C11\u7CD6"
+            ],
+            answers: [
+              "Bubble Tea",
+              "\u73CD\u73E0\u5976\u8336",
+              "\u73CD\u5976"
+            ]
+          },
+          {
+            prompt: "Mooncape",
+            hints: [
+              "Mid-Autumn\n\u4E2D\u79CB"
+            ],
+            answers: [
+              "Mooncake",
+              "\u6708\u997C"
+            ]
+          },
+          {
+            prompt: "Durian Partly",
+            hints: [
+              "Bring gloves\n\u5E26\u624B\u5957"
+            ],
+            answers: [
+              "Durian Party",
+              "\u69B4\u83B2\u6D3E\u5BF9"
+            ]
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "auntie-tribunal",
+        cat: "together",
+        name: "Auntie Tribunal",
+        nameZh: "\u5B89\u5A23\u6CD5\u5EAD",
+        type: "vote",
+        icon: "\u2696\uFE0F",
+        tagline: "Guilty until proven polite",
+        taglineZh: "\u4E0D\u793C\u8C8C\u5C31\u6709\u7F6A",
+        rules: [
+          "A crime is read to the court",
+          "Guilty or not guilty?",
+          "Match the majority to score"
+        ],
+        rulesZh: [
+          "\u5BA3\u8BFB\u4E00\u9879\u7F6A\u540D",
+          "\u6709\u7F6A\u8FD8\u662F\u65E0\u7F6A\uFF1F",
+          "\u548C\u591A\u6570\u4EBA\u4E00\u6837\u5C31\u5F97\u5206"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15,
+          of: "options",
+          win: "majority"
+        },
+        content: [
+          {
+            q: "He took the last piece without asking\n\u6CA1\u95EE\u5C31\u62FF\u8D70\u6700\u540E\u4E00\u5757",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "She left the party without saying bye\n\u6CA1\u8BF4\u518D\u89C1\u5C31\u5148\u8D70",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "He gave a used gift\n\u9001\u4E8C\u624B\u793C\u7269",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "She ate in the car and dropped crumbs\n\u5728\u8F66\u91CC\u5403\u4E1C\u897F\u6389\u5C51",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "He said 'reaching' while still bathing\n\u8FD8\u5728\u51B2\u51C9\u5C31\u8BF4\u5230\u4E86",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "She read the message and did not reply\n\u5DF2\u8BFB\u4E0D\u56DE",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "He sang ten songs in a row\n\u8FDE\u7EED\u5531\u5341\u9996\u6B4C",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "She sat on the bed in outside clothes\n\u7A7F\u5916\u51FA\u8863\u670D\u5750\u5E8A",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "He asked for ketchup with chicken rice\n\u5403\u9E21\u996D\u8981\u756A\u8304\u9171",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          },
+          {
+            q: "She parked across two spaces\n\u505C\u8F66\u5360\u4E24\u4E2A\u8F66\u4F4D",
+            options: [
+              "Guilty\n\u6709\u7F6A",
+              "Not guilty\n\u65E0\u7F6A"
+            ]
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "spend-santas-million",
+        cat: "together",
+        name: "Spend Santa's Million",
+        nameZh: "\u5E2E\u5723\u8BDE\u8001\u4EBA\u82B1\u4E00\u767E\u4E07",
+        type: "vote",
+        icon: "\u{1F4B5}",
+        tagline: "One million, one night, no receipts",
+        taglineZh: "\u4E00\u767E\u4E07\uFF0C\u4E00\u4E2A\u665A\u4E0A\uFF0C\u4E0D\u7528\u6536\u636E",
+        rules: [
+          "Santa has RM1,000,000 to spend",
+          "Pick what the group would buy",
+          "Match the majority to score"
+        ],
+        rulesZh: [
+          "\u5723\u8BDE\u8001\u4EBA\u6709\u4E00\u767E\u4E07\u8981\u82B1",
+          "\u9009\u5927\u5BB6\u4F1A\u4E70\u7684",
+          "\u548C\u591A\u6570\u4EBA\u4E00\u6837\u5C31\u5F97\u5206"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "calm",
+          "seated",
+          "local",
+          "animals"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15,
+          of: "options",
+          win: "majority"
+        },
+        content: [
+          {
+            q: "First thing\n\u7B2C\u4E00\u6837",
+            options: [
+              "House\n\u623F\u5B50",
+              "Car\n\u8F66",
+              "Gold\n\u9EC4\u91D1",
+              "Travel\n\u65C5\u884C"
+            ]
+          },
+          {
+            q: "For the family\n\u7ED9\u5BB6\u4EBA",
+            options: [
+              "Big TV\n\u5927\u7535\u89C6",
+              "Massage chair\n\u6309\u6469\u6905",
+              "Holiday\n\u65C5\u884C",
+              "Cash\n\u73B0\u91D1"
+            ]
+          },
+          {
+            q: "For Rudolph\n\u7ED9\u9C81\u9053\u592B",
+            options: [
+              "New nose\n\u65B0\u9F3B\u5B50",
+              "Air-con sleigh\n\u51B7\u6C14\u96EA\u6A47",
+              "Day off\n\u653E\u5047\u4E00\u5929",
+              "Gym\n\u5065\u8EAB\u623F"
+            ]
+          },
+          {
+            q: "For dinner\n\u665A\u9910",
+            options: [
+              "Abalone\n\u9C8D\u9C7C",
+              "Wagyu\n\u548C\u725B",
+              "Durian buffet\n\u69B4\u83B2\u81EA\u52A9\u9910",
+              "Still Maggi\n\u8FD8\u662F\u5FEB\u719F\u9762"
+            ]
+          },
+          {
+            q: "Transport\n\u4EA4\u901A",
+            options: [
+              "Sports car\n\u8DD1\u8F66",
+              "Private jet\n\u79C1\u4EBA\u98DE\u673A",
+              "Yacht\n\u6E38\u8247",
+              "Grab forever\n\u6C38\u8FDC\u642D Grab"
+            ]
+          },
+          {
+            q: "A silly buy\n\u4E71\u4E70\u7684\u4E1C\u897F",
+            options: [
+              "Gold slippers\n\u91D1\u62D6\u978B",
+              "A real lion\n\u771F\u72EE\u5B50",
+              "100 cats\n\u4E00\u767E\u53EA\u732B",
+              "A karaoke bus\n\u5361\u62C9OK\u5DF4\u58EB"
+            ]
+          },
+          {
+            q: "Hire someone to\n\u8BF7\u4EBA\u6765",
+            options: [
+              "Cook\n\u716E\u996D",
+              "Drive\n\u5F00\u8F66",
+              "Clean\n\u6253\u626B",
+              "Queue\n\u6392\u961F"
+            ]
+          },
+          {
+            q: "Leftover money\n\u5269\u4E0B\u7684\u94B1",
+            options: [
+              "Save\n\u5B58\u8D77\u6765",
+              "Donate\n\u6350\u51FA\u53BB",
+              "Invest\n\u6295\u8D44",
+              "Eat\n\u5403\u6389"
+            ]
+          },
+          {
+            q: "Invite to dinner\n\u8BF7\u8C01\u5403\u996D",
+            options: [
+              "Jay Chou\n\u5468\u6770\u4F26",
+              "The neighbours\n\u90BB\u5C45",
+              "The boss\n\u8001\u677F",
+              "Nobody\n\u4E0D\u8BF7"
+            ]
+          },
+          {
+            q: "Tell people?\n\u8981\u544A\u8BC9\u522B\u4EBA\u5417\uFF1F",
+            options: [
+              "Yes, everyone\n\u544A\u8BC9\u5168\u90E8\u4EBA",
+              "Only family\n\u53EA\u8DDF\u5BB6\u4EBA",
+              "Nobody\n\u8C01\u90FD\u4E0D\u8BF4"
+            ]
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "sneaky-parking",
+        cat: "together",
+        name: "Sneaky Sleigh Parking",
+        nameZh: "\u5077\u5077\u505C\u96EA\u6A47",
+        type: "vote",
+        icon: "\u{1F17F}\uFE0F",
+        tagline: "The whole mall wants the same spot",
+        taglineZh: "\u6574\u4E2A\u5546\u573A\u90FD\u8981\u540C\u4E00\u4E2A\u8F66\u4F4D",
+        rules: [
+          "Everyone picks a parking level",
+          "The least crowded level wins",
+          "Outsmart your relatives"
+        ],
+        rulesZh: [
+          "\u5927\u5BB6\u9009\u4E00\u5C42\u505C\u8F66",
+          "\u6700\u5C11\u4EBA\u505C\u7684\u90A3\u5C42\u8D62",
+          "\u6BD4\u4EB2\u621A\u66F4\u806A\u660E"
+        ],
+        minPlayers: 3,
+        tags: [
+          "competitive",
+          "luck",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15,
+          of: "options",
+          win: "minority"
+        },
+        content: [
+          {
+            q: "Christmas Eve, 7 PM\n\u5E73\u5B89\u591C\u665A\u4E0A\u4E03\u70B9",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "It is raining\n\u4E0B\u96E8\u4E86",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "You have ten bags\n\u4F60\u6709\u5341\u4E2A\u888B\u5B50",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "Grandma is with you\n\u963F\u5B37\u4E5F\u5728",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "Free parking today\n\u4ECA\u5929\u514D\u8D39\u505C\u8F66",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "One lift is broken\n\u6709\u4E00\u90E8\u7535\u68AF\u574F\u4E86",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "The guard is asleep\n\u4FDD\u5B89\u7761\u7740\u4E86",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "You drive a very small car\n\u4F60\u5F00\u5F88\u5C0F\u7684\u8F66",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "Everyone just heard the same tip\n\u5927\u5BB6\u90FD\u6536\u5230\u540C\u6837\u7684\u6D88\u606F",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          },
+          {
+            q: "Last car in\n\u6700\u540E\u4E00\u8F86\u8F66",
+            options: [
+              "B1",
+              "B2",
+              "B3",
+              "Roof\n\u5929\u53F0"
+            ]
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "which-emoji-are-you",
+        cat: "together",
+        name: "If We Were Emoji",
+        nameZh: "\u8C01\u6700\u50CF\u8FD9\u4E2A\u8868\u60C5",
+        type: "vote",
+        icon: "\u{1F60E}",
+        tagline: "Someone here is definitely \u{1F921}",
+        taglineZh: "\u8FD9\u91CC\u4E00\u5B9A\u6709\u4EBA\u662F\u{1F921}",
+        rules: [
+          "An emoji appears on the TV",
+          "Vote who it looks like most",
+          "Pick the winner to score"
+        ],
+        rulesZh: [
+          "\u7535\u89C6\u51FA\u73B0\u4E00\u4E2A\u8868\u60C5",
+          "\u6295\u7968\u9009\u6700\u50CF\u7684\u4EBA",
+          "\u6295\u4E2D\u5F53\u9009\u7684\u4EBA\u5C31\u5F97\u5206"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15,
+          of: "players",
+          win: "majority"
+        },
+        content: [
+          {
+            q: "Who is \u{1F634}?\n\u8C01\u662F \u{1F634}?"
+          },
+          {
+            q: "Who is \u{1F911}?\n\u8C01\u662F \u{1F911}?"
+          },
+          {
+            q: "Who is \u{1F921}?\n\u8C01\u662F \u{1F921}?"
+          },
+          {
+            q: "Who is \u{1F607}, but only in front of elders?\n\u8C01\u662F \u{1F607},\u53EA\u5728\u957F\u8F88\u9762\u524D\uFF1F"
+          },
+          {
+            q: "Who is \u{1F422}?\n\u8C01\u662F \u{1F422}?"
+          },
+          {
+            q: "Who is \u{1F525}?\n\u8C01\u662F \u{1F525}?"
+          },
+          {
+            q: "Who is \u{1F35A}?\n\u8C01\u662F \u{1F35A}?"
+          },
+          {
+            q: "Who is \u{1F4F5}?\n\u8C01\u662F \u{1F4F5}?"
+          },
+          {
+            q: "Who is \u{1F3A4}?\n\u8C01\u662F \u{1F3A4}?"
+          },
+          {
+            q: "Who is \u{1F9CA}?\n\u8C01\u662F \u{1F9CA}?"
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "tonight-awards",
+        cat: "together",
+        name: "Santa's Award Night",
+        nameZh: "\u5723\u8BDE\u9881\u5956\u793C",
+        type: "vote",
+        icon: "\u{1F3C6}",
+        tagline: "Please keep your speech under one hour",
+        taglineZh: "\u5F97\u5956\u611F\u8A00\u8BF7\u5C11\u8FC7\u4E00\u5C0F\u65F6",
+        rules: [
+          "An award is announced",
+          "Vote for the winner",
+          "Pick the winner to score"
+        ],
+        rulesZh: [
+          "\u5BA3\u5E03\u4E00\u4E2A\u5956\u9879",
+          "\u6295\u7968\u9009\u5F97\u5956\u4EBA",
+          "\u6295\u4E2D\u5F53\u9009\u7684\u4EBA\u5C31\u5F97\u5206"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15,
+          of: "players",
+          win: "majority"
+        },
+        content: [
+          {
+            q: "Best laugh tonight\n\u4ECA\u665A\u6700\u597D\u7B11\u58F0\u5956"
+          },
+          {
+            q: "Best dressed tonight\n\u4ECA\u665A\u6700\u4F73\u7A7F\u7740\u5956"
+          },
+          {
+            q: "Most competitive tonight\n\u4ECA\u665A\u6700\u7231\u8D62\u5956"
+          },
+          {
+            q: "Most food eaten tonight\n\u4ECA\u665A\u5403\u6700\u591A\u5956"
+          },
+          {
+            q: "Quietest but most dangerous\n\u6700\u5B89\u9759\u4F46\u6700\u5371\u9669\u5956"
+          },
+          {
+            q: "Best excuse for losing\n\u6700\u4F73\u8F93\u7684\u501F\u53E3\u5956"
+          },
+          {
+            q: "Loudest cheer\n\u6700\u5927\u58F0\u52A0\u6CB9\u5956"
+          },
+          {
+            q: "Most likely to ask for a rematch\n\u6700\u4F1A\u8981\u6C42\u518D\u6765\u4E00\u5C40\u5956"
+          },
+          {
+            q: "Best supporting snack carrier\n\u6700\u4F73\u96F6\u98DF\u642C\u8FD0\u5DE5\u5956"
+          },
+          {
+            q: "Fastest thumbs\n\u6700\u5FEB\u62C7\u6307\u5956"
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "text-back",
+        cat: "together",
+        name: "How Should Santa Reply?",
+        nameZh: "\u5723\u8BDE\u8001\u4EBA\u8BE5\u600E\u4E48\u56DE",
+        type: "vote",
+        icon: "\u{1F4F2}",
+        tagline: "The three dots have been there for an hour",
+        taglineZh: "\u300C\u6B63\u5728\u8F93\u5165\u300D\u5DF2\u7ECF\u4E00\u5C0F\u65F6",
+        rules: [
+          "A tricky message arrives",
+          "Pick the reply most people would send",
+          "Match the majority to score"
+        ],
+        rulesZh: [
+          "\u6536\u5230\u4E00\u6761\u96BE\u56DE\u7684\u8BAF\u606F",
+          "\u9009\u5927\u5BB6\u6700\u4F1A\u56DE\u7684",
+          "\u548C\u591A\u6570\u4EBA\u4E00\u6837\u5C31\u5F97\u5206"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 15,
+          of: "options",
+          win: "majority"
+        },
+        content: [
+          {
+            q: "'Can lend me RM500?'\n\u300C\u53EF\u4EE5\u501F\u6211\u4E94\u767E\u5417\uFF1F\u300D",
+            options: [
+              "Seen, no reply\n\u5DF2\u8BFB\u4E0D\u56DE",
+              "Next month\n\u4E0B\u4E2A\u6708",
+              "Send a sticker\n\u53D1\u8D34\u56FE"
+            ]
+          },
+          {
+            q: "'When are you getting married?'\n\u300C\u51E0\u65F6\u7ED3\u5A5A\uFF1F\u300D",
+            options: [
+              "Soon\n\u5FEB\u4E86",
+              "When you pay\n\u4F60\u4ED8\u94B1\u5C31\u7ED3",
+              "Change the topic\n\u6362\u8BDD\u9898"
+            ]
+          },
+          {
+            q: "'Free tomorrow? Help me move house'\n\u300C\u660E\u5929\u6709\u7A7A\u5417\uFF1F\u5E2E\u6211\u642C\u5BB6\u300D",
+            options: [
+              "Sick\n\u751F\u75C5\u4E86",
+              "OK",
+              "How many floors?\n\u51E0\u697C\uFF1F"
+            ]
+          },
+          {
+            q: "'We need to talk.'\n\u300C\u6211\u4EEC\u9700\u8981\u8C08\u8C08\u3002\u300D",
+            options: [
+              "Call at once\n\u9A6C\u4E0A\u6253\u53BB",
+              "What did I do?\n\u6211\u505A\u9519\u4EC0\u4E48\uFF1F",
+              "Sleep first\n\u5148\u7761\u89C9"
+            ]
+          },
+          {
+            q: "'Guess who?'\n\u300C\u731C\u731C\u6211\u662F\u8C01\uFF1F\u300D",
+            options: [
+              "Block\n\u5C01\u9501",
+              "Santa?\n\u5723\u8BDE\u8001\u4EBA\uFF1F",
+              "Wrong number\n\u6253\u9519\u4E86"
+            ]
+          },
+          {
+            q: "'Party at my house, 7 PM'\n\u300C\u6211\u5BB6\u6D3E\u5BF9\uFF0C\u665A\u4E0A\u4E03\u70B9\u300D",
+            options: [
+              "On the way (at 8)\n\u5728\u8DEF\u4E0A(\u516B\u70B9)",
+              "Got food?\n\u6709\u5403\u7684\u5417\uFF1F",
+              "Coming!\n\u6765\uFF01"
+            ]
+          },
+          {
+            q: "'You looked tired in that photo'\n\u300C\u4F60\u7167\u7247\u91CC\u770B\u8D77\u6765\u5F88\u7D2F\u300D",
+            options: [
+              "Thanks ya\n\u8C22\u8C22\u54E6",
+              "Delete photo\n\u5220\u7167\u7247",
+              "You too\n\u4F60\u4E5F\u662F"
+            ]
+          },
+          {
+            q: "Boss, 11 PM: 'Quick question'\n\u8001\u677F\u665A\u4E0A\u5341\u4E00\u70B9\uFF1A\u300C\u5FEB\u95EE\u4E00\u4E0B\u300D",
+            options: [
+              "Reply tomorrow\n\u660E\u5929\u56DE",
+              "Reply now\n\u73B0\u5728\u56DE",
+              "Phone died\n\u624B\u673A\u6CA1\u7535"
+            ]
+          },
+          {
+            q: "'I saw you at the mall!'\n\u300C\u6211\u5728\u5546\u573A\u770B\u5230\u4F60\uFF01\u300D",
+            options: [
+              "Not me\n\u4E0D\u662F\u6211",
+              "Why no say hi\n\u600E\u4E48\u6CA1\u6253\u62DB\u547C",
+              "With who?\n\u8DDF\u8C01\uFF1F"
+            ]
+          },
+          {
+            q: "Family group: 200 photos\n\u5BB6\u5EAD\u7FA4\uFF1A\u4E24\u767E\u5F20\u7167\u7247",
+            options: [
+              "Thumbs up\n\u6BD4\u8D5E",
+              "Mute\n\u9759\u97F3",
+              "Look at them all\n\u5168\u90E8\u770B\u5B8C"
+            ]
+          }
+        ],
+        minutes: 3,
+        ready: true
+      },
+      {
+        id: "santa-dating-profile",
+        cat: "laugh",
+        name: "Santa's Dating Profile",
+        nameZh: "\u5723\u8BDE\u8001\u4EBA\u7684\u4EA4\u53CB\u6863\u6848",
+        type: "caption",
+        icon: "\u{1F498}",
+        tagline: "Likes: milk, cookies, chimneys",
+        taglineZh: "\u559C\u6B22\uFF1A\u725B\u5976\u3001\u997C\u5E72\u3001\u70DF\u56F1",
+        rules: [
+          "You write the profile",
+          "Write the funniest answer you can",
+          "Everyone votes for a favourite"
+        ],
+        rulesZh: [
+          "\u7531\u4F60\u5199\u6863\u6848",
+          "\u5199\u51FA\u6700\u597D\u7B11\u7684\u7B54\u6848",
+          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u559C\u6B22\u7684"
+        ],
+        minPlayers: 3,
+        tags: [
+          "crazy",
+          "funny",
+          "seated"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 50
+        },
+        content: [
+          {
+            prompt: "Write Santa's one-line bio\n\u5199\u5723\u8BDE\u8001\u4EBA\u7684\u4E00\u53E5\u81EA\u6211\u4ECB\u7ECD"
+          },
+          {
+            prompt: "Santa's biggest red flag\n\u5723\u8BDE\u8001\u4EBA\u6700\u5927\u7684\u7F3A\u70B9"
+          },
+          {
+            prompt: "Santa's perfect first date\n\u5723\u8BDE\u8001\u4EBA\u7684\u5B8C\u7F8E\u7EA6\u4F1A"
+          },
+          {
+            prompt: "Write a dating bio for the turkey\n\u5E2E\u706B\u9E21\u5199\u81EA\u6211\u4ECB\u7ECD"
+          },
+          {
+            prompt: "Write a dating bio for Rudolph\n\u5E2E\u9C81\u9053\u592B\u5199\u81EA\u6211\u4ECB\u7ECD"
+          },
+          {
+            prompt: "The worst first message to send\n\u6700\u7CDF\u7CD5\u7684\u7B2C\u4E00\u6761\u8BAF\u606F"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "three-word-horror",
+        cat: "laugh",
+        name: "Three-Word Horror",
+        nameZh: "\u4E09\u4E2A\u8BCD\u9B3C\u6545\u4E8B",
+        type: "caption",
+        icon: "\u{1F47B}",
+        tagline: "'Mum found receipt'",
+        taglineZh: "\u5988\u5988\u53D1\u73B0\u6536\u636E",
+        rules: [
+          "Scare us in a few words",
+          "Write the funniest answer you can",
+          "Everyone votes for a favourite"
+        ],
+        rulesZh: [
+          "\u7528\u51E0\u4E2A\u5B57\u5413\u6211\u4EEC",
+          "\u5199\u51FA\u6700\u597D\u7B11\u7684\u7B54\u6848",
+          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u559C\u6B22\u7684"
+        ],
+        minPlayers: 3,
+        tags: [
+          "crazy",
+          "funny",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 50
+        },
+        content: [
+          {
+            prompt: "A horror story about WiFi\n\u5173\u4E8E\u7F51\u7EDC\u7684\u9B3C\u6545\u4E8B"
+          },
+          {
+            prompt: "A horror story about Christmas dinner\n\u5173\u4E8E\u5723\u8BDE\u5927\u9910\u7684\u9B3C\u6545\u4E8B"
+          },
+          {
+            prompt: "A horror story about the office\n\u5173\u4E8E\u529E\u516C\u5BA4\u7684\u9B3C\u6545\u4E8B"
+          },
+          {
+            prompt: "A horror story about the family group\n\u5173\u4E8E\u5BB6\u5EAD\u7FA4\u7684\u9B3C\u6545\u4E8B"
+          },
+          {
+            prompt: "A horror story about the toilet\n\u5173\u4E8E\u5395\u6240\u7684\u9B3C\u6545\u4E8B"
+          },
+          {
+            prompt: "A horror story about shopping\n\u5173\u4E8E\u8D2D\u7269\u7684\u9B3C\u6545\u4E8B"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "bad-advice",
+        cat: "laugh",
+        name: "Ask Bad Uncle",
+        nameZh: "\u4E71\u6765\u5B89\u54E5\u4FE1\u7BB1",
+        type: "caption",
+        icon: "\u{1F4F0}",
+        tagline: "Free advice, worth every sen",
+        taglineZh: "\u514D\u8D39\u610F\u89C1\uFF0C\u4E00\u5206\u94B1\u4E00\u5206\u8D27",
+        rules: [
+          "Someone writes in with a problem",
+          "Write the funniest answer you can",
+          "Everyone votes for a favourite"
+        ],
+        rulesZh: [
+          "\u6709\u4EBA\u5199\u4FE1\u6765\u6C42\u52A9",
+          "\u5199\u51FA\u6700\u597D\u7B11\u7684\u7B54\u6848",
+          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u559C\u6B22\u7684"
+        ],
+        minPlayers: 3,
+        tags: [
+          "funny",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 50
+        },
+        content: [
+          {
+            prompt: "'I cannot sleep.' Bad advice:\n\u300C\u6211\u7761\u4E0D\u7740\u3002\u300D\u4E71\u7ED9\u610F\u89C1\uFF1A"
+          },
+          {
+            prompt: "'My neighbour sings too loudly.' Bad advice:\n\u300C\u90BB\u5C45\u5531\u6B4C\u592A\u5927\u58F0\u3002\u300D\u4E71\u7ED9\u610F\u89C1\uFF1A"
+          },
+          {
+            prompt: "'I ate too much tonight.' Bad advice:\n\u300C\u6211\u4ECA\u665A\u5403\u592A\u591A\u3002\u300D\u4E71\u7ED9\u610F\u89C1\uFF1A"
+          },
+          {
+            prompt: "'I forgot my wife's birthday.' Bad advice:\n\u300C\u6211\u5FD8\u4E86\u592A\u592A\u751F\u65E5\u3002\u300D\u4E71\u7ED9\u610F\u89C1\uFF1A"
+          },
+          {
+            prompt: "'My boss added me on Facebook.' Bad advice:\n\u300C\u8001\u677F\u52A0\u6211\u8138\u4E66\u3002\u300D\u4E71\u7ED9\u610F\u89C1\uFF1A"
+          },
+          {
+            prompt: "'I want to lose 5 kg by tomorrow.' Bad advice:\n\u300C\u6211\u60F3\u660E\u5929\u7626\u4E94\u516C\u65A4\u3002\u300D\u4E71\u7ED9\u610F\u89C1\uFF1A"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "explain-to-grandma",
+        cat: "laugh",
+        name: "Explain It to Ah Ma",
+        nameZh: "\u89E3\u91CA\u7ED9\u963F\u5B37\u542C",
+        type: "caption",
+        icon: "\u{1F475}",
+        tagline: "She will ask three more questions",
+        taglineZh: "\u5979\u8FD8\u4F1A\u518D\u95EE\u4E09\u4E2A\u95EE\u9898",
+        rules: [
+          "Ah Ma asks what something is",
+          "Write the funniest answer you can",
+          "Everyone votes for a favourite"
+        ],
+        rulesZh: [
+          "\u963F\u5B37\u95EE\u8FD9\u662F\u4EC0\u4E48",
+          "\u5199\u51FA\u6700\u597D\u7B11\u7684\u7B54\u6848",
+          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u559C\u6B22\u7684"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "funny",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 50
+        },
+        content: [
+          {
+            prompt: "Explain WiFi to Ah Ma\n\u5411\u963F\u5B37\u89E3\u91CA WiFi"
+          },
+          {
+            prompt: "Explain AI to Ah Ma\n\u5411\u963F\u5B37\u89E3\u91CA\u4EBA\u5DE5\u667A\u80FD"
+          },
+          {
+            prompt: "Explain TikTok to Ah Ma\n\u5411\u963F\u5B37\u89E3\u91CA TikTok"
+          },
+          {
+            prompt: "Explain online meetings to Ah Ma\n\u5411\u963F\u5B37\u89E3\u91CA\u7EBF\u4E0A\u5F00\u4F1A"
+          },
+          {
+            prompt: "Explain Santa Claus to Ah Ma\n\u5411\u963F\u5B37\u89E3\u91CA\u5723\u8BDE\u8001\u4EBA"
+          },
+          {
+            prompt: "Explain why you are single to Ah Ma\n\u5411\u963F\u5B37\u89E3\u91CA\u4E3A\u4EC0\u4E48\u5355\u8EAB"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "movie-sequel",
+        cat: "laugh",
+        name: "Terrible Movie Sequels",
+        nameZh: "\u70C2\u7247\u7EED\u96C6",
+        type: "caption",
+        icon: "\u{1F3AC}",
+        tagline: "Titanic 2: The Ferry to Pangkor",
+        taglineZh: "\u6CF0\u5766\u5C3C\u514B2:\u90A6\u54AF\u5C9B\u6E21\u8F6E",
+        rules: [
+          "The TV asks for a new film",
+          "Write the funniest answer you can",
+          "Everyone votes for a favourite"
+        ],
+        rulesZh: [
+          "\u7535\u89C6\u8981\u4E00\u90E8\u65B0\u7535\u5F71",
+          "\u5199\u51FA\u6700\u597D\u7B11\u7684\u7B54\u6848",
+          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u559C\u6B22\u7684"
+        ],
+        minPlayers: 3,
+        tags: [
+          "funny",
+          "seated",
+          "shows"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 50
+        },
+        content: [
+          {
+            prompt: "Title for a Malaysian Christmas film\n\u5927\u9A6C\u5723\u8BDE\u7247\u7684\u7247\u540D"
+          },
+          {
+            prompt: "Title for a horror film in a mall\n\u5546\u573A\u6050\u6016\u7247\u7684\u7247\u540D"
+          },
+          {
+            prompt: "Title for a film about this party\n\u4ECA\u665A\u6D3E\u5BF9\u7684\u7247\u540D"
+          },
+          {
+            prompt: "A sequel to Titanic\n\u6CF0\u5766\u5C3C\u514B\u53F7\u7EED\u96C6"
+          },
+          {
+            prompt: "An action film starring an auntie\n\u5B89\u5A23\u5F53\u4E3B\u89D2\u7684\u52A8\u4F5C\u7247"
+          },
+          {
+            prompt: "A love story about two hawker stalls\n\u4E24\u4E2A\u5C0F\u8D29\u6863\u7684\u7231\u60C5\u7247"
+          }
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "phone-charge",
+        cat: "race",
+        name: "Charge Santa's Phone",
+        nameZh: "\u5E2E\u5723\u8BDE\u8001\u4EBA\u5145\u7535",
+        type: "mash",
+        icon: "\u{1F50C}",
+        tagline: "1% and he has no map",
+        taglineZh: "\u52691%,\u4ED6\u6CA1\u5730\u56FE\u4E86",
+        rules: [
+          "Shake your phone to make power",
+          "Fill the battery before the others",
+          "Full battery wins"
+        ],
+        rulesZh: [
+          "\u6447\u624B\u673A\u6765\u53D1\u7535",
+          "\u6BD4\u522B\u4EBA\u5148\u5145\u6EE1",
+          "\u5148\u5145\u6EE1\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "crazy",
+          "seated"
+        ],
+        options: {
+          seconds: 18,
+          gesture: "shake",
+          runner: "\u{1F50B}"
+        },
+        content: [],
+        minutes: 1,
+        ready: true
+      },
+      {
+        id: "firework-launch",
+        cat: "race",
+        name: "Launch the Fireworks",
+        nameZh: "\u653E\u70DF\u82B1",
+        type: "mash",
+        icon: "\u{1F680}",
+        tagline: "Neighbours are already filming",
+        taglineZh: "\u90BB\u5C45\u5DF2\u7ECF\u5728\u62CD\u4E86",
+        rules: [
+          "Tap left and right to light the fuse",
+          "Wrong rhythm slows you down",
+          "First firework in the sky wins"
+        ],
+        rulesZh: [
+          "\u5DE6\u53F3\u8F6E\u6D41\u70B9\u6765\u70B9\u706B",
+          "\u8282\u594F\u9519\u5C31\u4F1A\u6162",
+          "\u5148\u98DE\u4E0A\u5929\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "seated",
+          "shows"
+        ],
+        options: {
+          seconds: 18,
+          gesture: "alternate",
+          runner: "\u{1F386}"
+        },
+        content: [],
+        minutes: 1,
+        ready: true
+      },
+      {
+        id: "ang-pow-rain",
+        cat: "race",
+        name: "Ang Pow Rain",
+        nameZh: "\u7EA2\u5305\u96E8",
+        type: "react",
+        icon: "\u{1F327}\uFE0F",
+        tagline: "Like the app, but real shouting",
+        taglineZh: "\u50CF\u624B\u673A\u7EA2\u5305\u96E8\uFF0C\u4E0D\u8FC7\u771F\u7684\u4F1A\u558A",
+        rules: [
+          "Things fall from the sky on TV",
+          "Tap only when an ang pow falls",
+          "Fastest hand wins"
+        ],
+        rulesZh: [
+          "\u7535\u89C6\u4E0A\u5929\u7A7A\u6389\u4E1C\u897F",
+          "\u7EA2\u5305\u6389\u4E0B\u6765\u624D\u70B9",
+          "\u6700\u5FEB\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "easy",
+          "seated",
+          "money"
+        ],
+        options: {
+          rounds: 7,
+          target: "\u{1F9E7}",
+          decoys: [
+            "\u{1F341}",
+            "\u2744\uFE0F",
+            "\u{1F388}",
+            "\u{1F339}",
+            "\u{1F353}"
+          ]
+        },
+        content: [],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "flash-sale",
+        cat: "race",
+        name: "12.25 Flash Sale",
+        nameZh: "\u5723\u8BDE\u95EA\u8D2D",
+        type: "react",
+        icon: "\u{1F6D2}",
+        tagline: "Sold out in 0.4 seconds",
+        taglineZh: "0.4 \u79D2\u5356\u5B8C",
+        rules: [
+          "Stare at the TV",
+          "Tap when the cart appears",
+          "Fastest finger gets the deal"
+        ],
+        rulesZh: [
+          "\u76EF\u7740\u7535\u89C6",
+          "\u8D2D\u7269\u8F66\u51FA\u73B0\u5C31\u70B9",
+          "\u6700\u5FEB\u7684\u62A2\u5230"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "funny",
+          "seated",
+          "money"
+        ],
+        options: {
+          rounds: 7,
+          target: "\u{1F6D2}",
+          decoys: [
+            "\u{1F6CD}\uFE0F",
+            "\u{1F4E6}",
+            "\u{1F3F7}\uFE0F",
+            "\u{1F4B3}",
+            "\u{1F9FA}"
+          ]
+        },
+        content: [],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "selfie-timer",
+        cat: "memory",
+        name: "Group Selfie Timer",
+        nameZh: "\u5408\u7167\u5012\u6570",
+        type: "timing",
+        icon: "\u{1F933}",
+        tagline: "Uncle always blinks at two",
+        taglineZh: "\u5B89\u54E5\u6BCF\u6B21\u6570\u5230\u4E8C\u5C31\u7728\u773C",
+        rules: [
+          "The camera counts in silence",
+          "Tap at the exact moment",
+          "Closest to the click wins"
+        ],
+        rulesZh: [
+          "\u76F8\u673A\u9759\u9759\u5012\u6570",
+          "\u521A\u597D\u90A3\u4E00\u523B\u70B9",
+          "\u6700\u63A5\u8FD1\u5FEB\u95E8\u7684\u8D62"
+        ],
+        minPlayers: 1,
+        tags: [
+          "easy",
+          "funny",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 4
+        },
+        content: [
+          {
+            q: "Smile! 3 seconds\n\u7B11\u4E00\u4E2A\uFF013 \u79D2",
+            seconds: 3
+          },
+          {
+            q: "Everyone squeeze in: 8 seconds\n\u5927\u5BB6\u6324\u4E00\u70B9\uFF1A8 \u79D2",
+            seconds: 8
+          },
+          {
+            q: "Wait for Uncle: 10 seconds\n\u7B49\u5B89\u54E5\uFF1A10 \u79D2",
+            seconds: 10
+          },
+          {
+            q: "One more shot: 5 seconds\n\u518D\u6765\u4E00\u5F20\uFF1A5 \u79D2",
+            seconds: 5
+          },
+          {
+            q: "Funny face: 6 seconds\n\u9B3C\u8138\uFF1A6 \u79D2",
+            seconds: 6
+          },
+          {
+            q: "Grandma cannot see: 9 seconds\n\u963F\u5B37\u770B\u4E0D\u5230\uFF1A9 \u79D2",
+            seconds: 9
+          },
+          {
+            q: "Jump shot: 4 seconds\n\u8DF3\u8D77\u6765\u62CD\uFF1A4 \u79D2",
+            seconds: 4
+          },
+          {
+            q: "Last one, promise: 11 seconds\n\u771F\u7684\u6700\u540E\u4E00\u5F20\uFF1A11 \u79D2",
+            seconds: 11
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "low-battery-hot",
+        cat: "race",
+        name: "Who Has the Charger?",
+        nameZh: "\u8C01\u6709\u5145\u7535\u5668",
+        type: "hot",
+        icon: "\u{1F50C}",
+        tagline: "One charger, fifteen dying phones",
+        taglineZh: "\u4E00\u4E2A\u5145\u7535\u5668\uFF0C\u5341\u4E94\u53F0\u5FEB\u6CA1\u7535\u7684\u624B\u673A",
+        rules: [
+          "The faulty charger lands on you",
+          "Tap to pass it on fast",
+          "Holding it when it sparks loses"
+        ],
+        rulesZh: [
+          "\u574F\u6389\u7684\u5145\u7535\u5668\u5230\u4F60\u624B\u4E0A",
+          "\u70B9\u4E00\u4E0B\u5FEB\u70B9\u4F20\u8D70",
+          "\u5192\u706B\u82B1\u65F6\u62FF\u7740\u5C31\u8F93"
+        ],
+        minPlayers: 3,
+        tags: [
+          "competitive",
+          "funny",
+          "seated"
+        ],
+        options: {
+          rounds: 4,
+          item: "\u{1F50C}",
+          min: 6,
+          max: 17
+        },
+        content: [],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "auntie-calling",
+        cat: "race",
+        name: "Auntie Is Calling",
+        nameZh: "\u5B89\u5A23\u6765\u7535",
+        type: "hot",
+        icon: "\u{1F4DE}",
+        tagline: "Nobody pick up. Nobody.",
+        taglineZh: "\u8C01\u90FD\u4E0D\u8981\u63A5",
+        rules: [
+          "Auntie's call jumps between phones",
+          "Tap to send it to someone else",
+          "If she gets through, you lose"
+        ],
+        rulesZh: [
+          "\u5B89\u5A23\u7684\u7535\u8BDD\u8DF3\u6765\u8DF3\u53BB",
+          "\u70B9\u4E00\u4E0B\u8F6C\u7ED9\u522B\u4EBA",
+          "\u63A5\u901A\u4E86\u5C31\u8F93"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "funny",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 4,
+          item: "\u{1F4DE}",
+          min: 6,
+          max: 17
+        },
+        content: [],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "coin-under-bauble",
+        cat: "luck",
+        name: "Three Cups at the Pasar Malam",
+        nameZh: "\u591C\u5E02\u4E09\u4E2A\u676F",
+        type: "spot",
+        icon: "\u{1F964}",
+        tagline: "The man moves his hands very fast",
+        taglineZh: "\u90A3\u4E2A\u4EBA\u7684\u624B\u5F88\u5FEB",
+        rules: [
+          "The bomb is under one of three cups",
+          "Pick a cup you think is safe",
+          "No bomb, you score"
+        ],
+        rulesZh: [
+          "\u4E09\u4E2A\u676F\u5B50\uFF0C\u4E00\u4E2A\u85CF\u7740\u70B8\u5F39",
+          "\u9009\u4E00\u4E2A\u5B89\u5168\u7684\u676F\u5B50",
+          "\u6CA1\u70B8\u5F39\u5C31\u5F97\u5206"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "calm",
+          "luck",
+          "seated",
+          "local"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 10,
+          bad: 1
+        },
+        content: [
+          {
+            q: "The stall owner smiles.\n\u6863\u4E3B\u7B11\u4E86\u4E00\u4E0B\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "He moved them eleven times.\n\u4ED6\u6362\u4E86\u5341\u4E00\u6B21\u4F4D\u7F6E\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "One cup is ticking.\n\u6709\u4E00\u4E2A\u676F\u5B50\u5728\u54CD\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "A cat jumps on the table.\n\u4E00\u53EA\u732B\u8DF3\u4E0A\u684C\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "Uncle whispers 'red'.\n\u5B89\u54E5\u5C0F\u58F0\u8BF4\u300C\u7EA2\u8272\u300D\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "The lights blink.\n\u706F\u95EA\u4E86\u4E00\u4E0B\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "He offers you a discount.\n\u4ED6\u8BF4\u7ED9\u4F60\u6253\u6298\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "Someone in the crowd screams.\n\u4EBA\u7FA4\u91CC\u6709\u4EBA\u5C16\u53EB\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "You blinked.\n\u4F60\u7728\u773C\u4E86\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          },
+          {
+            q: "Last game before closing.\n\u6536\u6863\u524D\u6700\u540E\u4E00\u5C40\u3002",
+            options: [
+              "\u{1F534} Red cup\n\u7EA2\u676F",
+              "\u{1F7E2} Green cup\n\u7EFF\u676F",
+              "\u{1F7E1} Gold cup\n\u91D1\u676F"
+            ]
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "cut-the-wire",
+        cat: "luck",
+        name: "Cut the Christmas Wire",
+        nameZh: "\u526A\u54EA\u6761\u706F\u7EBF",
+        type: "spot",
+        icon: "\u2702\uFE0F",
+        tagline: "It is only fairy lights. Right?",
+        taglineZh: "\u53EA\u662F\u5F69\u706F\u800C\u5DF2\uFF0C\u5BF9\u5427\uFF1F",
+        rules: [
+          "Four wires, one trips the power",
+          "Choose a wire to cut",
+          "Lights stay on, you score"
+        ],
+        rulesZh: [
+          "\u56DB\u6761\u7EBF\uFF0C\u4E00\u6761\u4F1A\u8DF3\u7535",
+          "\u9009\u4E00\u6761\u6765\u526A",
+          "\u706F\u6CA1\u706D\u5C31\u5F97\u5206"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "funny",
+          "calm",
+          "luck",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 10,
+          bad: 1
+        },
+        content: [
+          {
+            q: "The instructions are in German.\n\u8BF4\u660E\u4E66\u662F\u5FB7\u6587\u7684\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "Uncle fixed it himself last year.\n\u53BB\u5E74\u5B89\u54E5\u81EA\u5DF1\u4FEE\u7684\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "The rice cooker is on the same plug.\n\u7535\u996D\u9505\u63D2\u5728\u540C\u4E00\u4E2A\u63D2\u5EA7\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "It smells a little burnt.\n\u6709\u4E00\u70B9\u70E7\u7126\u5473\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "Mum says call an electrician.\n\u5988\u5988\u8BF4\u53EB\u7535\u5DE5\u6765\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "The cat already bit one.\n\u732B\u5DF2\u7ECF\u54AC\u8FC7\u4E00\u6761\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "The KTV is running too.\nKTV \u4E5F\u5F00\u7740\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "Two wires are the same colour, almost.\n\u6709\u4E24\u6761\u989C\u8272\u5DEE\u4E0D\u591A\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "The torch has no battery.\n\u624B\u7535\u7B52\u6CA1\u7535\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          },
+          {
+            q: "The last bulb. Be brave.\n\u6700\u540E\u4E00\u7C92\u706F\uFF0C\u52C7\u6562\u70B9\u3002",
+            options: [
+              "Red wire\n\u7EA2\u7EBF",
+              "Green wire\n\u7EFF\u7EBF",
+              "Blue wire\n\u84DD\u7EBF",
+              "Yellow wire\n\u9EC4\u7EBF"
+            ]
+          }
+        ],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "undercover-apps",
+        cat: "bluff",
+        name: "Undercover App",
+        nameZh: "\u624B\u673A\u8F6F\u4EF6\u5367\u5E95",
+        type: "imposter",
+        icon: "\u{1F4F2}",
+        tagline: "Someone opened the wrong app",
+        taglineZh: "\u6709\u4EBA\u5F00\u9519\u8F6F\u4EF6",
+        rules: [
+          "Your phone shows an app, one differs",
+          "Say one thing you do with it",
+          "Vote for the odd one out"
+        ],
+        rulesZh: [
+          "\u624B\u673A\u663E\u793A\u4E00\u4E2A\u8F6F\u4EF6\uFF0C\u6709\u4EBA\u4E0D\u540C",
+          "\u8BF4\u4E00\u4EF6\u4F60\u7528\u5B83\u505A\u7684\u4E8B",
+          "\u6295\u7968\u627E\u51FA\u4E0D\u540C\u7684\u4EBA"
+        ],
+        minPlayers: 4,
+        tags: [
+          "competitive",
+          "funny",
+          "seated"
+        ],
+        options: {
+          rounds: 2,
+          talkSeconds: 90
+        },
+        content: [
+          {
+            word: "WhatsApp",
+            other: "WeChat\n\u5FAE\u4FE1"
+          },
+          {
+            word: "YouTube",
+            other: "TikTok"
+          },
+          {
+            word: "Facebook\n\u8138\u4E66",
+            other: "Instagram"
+          },
+          {
+            word: "Google Maps\n\u8C37\u6B4C\u5730\u56FE",
+            other: "Waze"
+          },
+          {
+            word: "Grab",
+            other: "Shopee\n\u867E\u76AE"
+          },
+          {
+            word: "Calculator\n\u8BA1\u7B97\u673A",
+            other: "Calendar\n\u65E5\u5386"
+          },
+          {
+            word: "Camera\n\u76F8\u673A",
+            other: "Photo album\n\u76F8\u518C"
+          },
+          {
+            word: "Alarm clock\n\u95F9\u949F",
+            other: "Timer\n\u8BA1\u65F6\u5668"
+          },
+          {
+            word: "Netflix",
+            other: "Karaoke app\n\u5531K\u8F6F\u4EF6"
+          },
+          {
+            word: "Online banking\n\u7F51\u4E0A\u94F6\u884C",
+            other: "E-wallet\n\u7535\u5B50\u94B1\u5305"
+          }
+        ],
+        minutes: 5,
+        ready: true
+      },
+      {
+        id: "undercover-emoji",
+        cat: "bluff",
+        name: "Undercover Emoji",
+        nameZh: "\u8868\u60C5\u5367\u5E95",
+        type: "imposter",
+        icon: "\u{1F978}",
+        tagline: "One face does not belong",
+        taglineZh: "\u6709\u4E00\u5F20\u8138\u4E0D\u5BF9",
+        rules: [
+          "Your phone shows an emoji, one differs",
+          "Say when you would send it",
+          "Vote for the odd one out"
+        ],
+        rulesZh: [
+          "\u624B\u673A\u663E\u793A\u4E00\u4E2A\u8868\u60C5\uFF0C\u6709\u4EBA\u4E0D\u540C",
+          "\u8BF4\u4F60\u4EC0\u4E48\u65F6\u5019\u4F1A\u53D1\u5B83",
+          "\u6295\u7968\u627E\u51FA\u4E0D\u540C\u7684\u4EBA"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "seated"
+        ],
+        options: {
+          rounds: 2,
+          talkSeconds: 90
+        },
+        content: [
+          {
+            word: "\u{1F602}",
+            other: "\u{1F62D}"
+          },
+          {
+            word: "\u{1F60D}",
+            other: "\u{1F929}"
+          },
+          {
+            word: "\u{1F634}",
+            other: "\u{1F971}"
+          },
+          {
+            word: "\u{1F621}",
+            other: "\u{1F624}"
+          },
+          {
+            word: "\u{1F64F}",
+            other: "\u{1F44F}"
+          },
+          {
+            word: "\u{1F44D}",
+            other: "\u{1F44C}"
+          },
+          {
+            word: "\u{1F389}",
+            other: "\u{1F382}"
+          },
+          {
+            word: "\u{1F605}",
+            other: "\u{1F630}"
+          },
+          {
+            word: "\u{1F914}",
+            other: "\u{1F644}"
+          },
+          {
+            word: "\u{1F631}",
+            other: "\u{1F633}"
+          }
+        ],
+        minutes: 5,
+        ready: true
+      },
+      {
+        id: "freeze-pose",
+        cat: "act",
+        name: "Freeze! What Am I?",
+        nameZh: "\u5B9A\u683C\u731C\u731C\u770B",
+        type: "act",
+        icon: "\u{1F9CD}",
+        tagline: "Hold it. Hold it. Do not fall.",
+        taglineZh: "\u522B\u52A8\uFF0C\u522B\u52A8\uFF0C\u522B\u8DCC\u5012",
+        rules: [
+          "One person's phone shows a secret",
+          "Hold one pose, no moving, no sound",
+          "Everyone taps the answer on their phone"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u663E\u793A\u79D8\u5BC6",
+          "\u6446\u4E00\u4E2A\u59FF\u52BF\uFF0C\u4E0D\u80FD\u52A8\u4E5F\u4E0D\u80FD\u51FA\u58F0",
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "funny",
+          "posing"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 30
+        },
+        content: [
+          "Taking a selfie\n\u81EA\u62CD",
+          "Lifting a heavy box\n\u642C\u5F88\u91CD\u7684\u7BB1\u5B50",
+          "Playing badminton\n\u6253\u7FBD\u6BDB\u7403",
+          "Sitting on the toilet\n\u5750\u9A6C\u6876",
+          "Proposing marriage\n\u6C42\u5A5A",
+          "Driving in a jam\n\u585E\u8F66\u4E2D\u5F00\u8F66",
+          "Fishing\n\u9493\u9C7C",
+          "Queueing in the rain\n\u4E0B\u96E8\u5929\u6392\u961F",
+          "Putting the star on the tree\n\u628A\u661F\u661F\u653E\u4E0A\u5723\u8BDE\u6811",
+          "Lion dance head\n\u821E\u72EE\u5934",
+          "Swimming\n\u6E38\u6CF3",
+          "Being chased by a dog\n\u88AB\u72D7\u8FFD"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "emoji-face",
+        cat: "act",
+        name: "Do the Emoji Face",
+        nameZh: "\u505A\u51FA\u90A3\u4E2A\u8868\u60C5",
+        type: "act",
+        icon: "\u{1F61C}",
+        tagline: "Your face is the screen now",
+        taglineZh: "\u4F60\u7684\u8138\u5C31\u662F\u5C4F\u5E55",
+        rules: [
+          "One person's phone shows a secret",
+          "Copy the emoji with your own face",
+          "Everyone taps the answer on their phone"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u663E\u793A\u79D8\u5BC6",
+          "\u7528\u4F60\u7684\u8138\u505A\u51FA\u8868\u60C5",
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "crazy",
+          "funny",
+          "posing"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 30
+        },
+        content: [
+          "\u{1F602}",
+          "\u{1F60D}",
+          "\u{1F631}",
+          "\u{1F621}",
+          "\u{1F634}",
+          "\u{1F922}",
+          "\u{1F914}",
+          "\u{1F60E}",
+          "\u{1F62D}",
+          "\u{1F61C}",
+          "\u{1F976}",
+          "\u{1F910}",
+          "\u{1F607}",
+          "\u{1F644}"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "act-the-animal",
+        cat: "act",
+        name: "Zoo on Mute",
+        nameZh: "\u9759\u97F3\u52A8\u7269\u56ED",
+        type: "act",
+        icon: "\u{1F412}",
+        tagline: "Santa needs new sleigh staff",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u8981\u8BF7\u65B0\u5458\u5DE5",
+        rules: [
+          "One person's phone shows a secret",
+          "Move like the animal, no sound",
+          "Everyone taps the answer on their phone"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u663E\u793A\u79D8\u5BC6",
+          "\u5B66\u52A8\u7269\u7684\u52A8\u4F5C\uFF0C\u4E0D\u80FD\u51FA\u58F0",
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
+        ],
+        minPlayers: 3,
+        tags: [
+          "easy",
+          "crazy",
+          "funny",
+          "animals",
+          "posing"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 30
+        },
+        content: [
+          "Reindeer\n\u9A6F\u9E7F",
+          "Chicken\n\u9E21",
+          "Monkey\n\u7334\u5B50",
+          "Penguin\n\u4F01\u9E45",
+          "Crab\n\u8783\u87F9",
+          "Elephant\n\u5927\u8C61",
+          "Snake\n\u86C7",
+          "Kangaroo\n\u888B\u9F20",
+          "Cat\n\u732B",
+          "Duck\n\u9E2D\u5B50",
+          "Crocodile\n\u9CC4\u9C7C",
+          "Butterfly\n\u8774\u8776"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "office-drama",
+        cat: "act",
+        name: "Work Drama, No Words",
+        nameZh: "\u4E0A\u73ED\u9ED8\u5267",
+        type: "act",
+        icon: "\u{1F4BC}",
+        tagline: "Santa's elves, Monday morning",
+        taglineZh: "\u7CBE\u7075\u4EEC\u7684\u661F\u671F\u4E00\u65E9\u4E0A",
+        rules: [
+          "One person's phone shows a secret",
+          "Act the moment, no words",
+          "Everyone taps the answer on their phone"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u7684\u624B\u673A\u663E\u793A\u79D8\u5BC6",
+          "\u6F14\u51FA\u90A3\u4E00\u523B\uFF0C\u4E0D\u80FD\u8BF4\u8BDD",
+          "\u5176\u4ED6\u4EBA\u5728\u624B\u673A\u4E0A\u70B9\u7B54\u6848"
+        ],
+        minPlayers: 3,
+        tags: [
+          "funny",
+          "shows",
+          "posing"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 30
+        },
+        content: [
+          "The printer is jammed\n\u6253\u5370\u673A\u5361\u7EB8",
+          "The boss is behind you\n\u8001\u677F\u5728\u4F60\u540E\u9762",
+          "Falling asleep in a meeting\n\u5F00\u4F1A\u7761\u7740",
+          "The lift is full\n\u7535\u68AF\u6EE1\u4E86",
+          "Payday\n\u53D1\u85AA\u65E5",
+          "Lost your access card\n\u4E0D\u89C1\u95E8\u5361",
+          "Coffee spilled on the laptop\n\u5496\u5561\u5012\u5728\u7535\u8111\u4E0A",
+          "Going home on time\n\u51C6\u65F6\u653E\u5DE5",
+          "Sending an email to the wrong person\n\u53D1\u9519\u7535\u90AE",
+          "Someone took your lunch\n\u6709\u4EBA\u62FF\u8D70\u4F60\u7684\u5348\u9910"
+        ],
+        minutes: 4,
+        ready: true
+      },
+      {
+        id: "movie-poster",
+        cat: "act",
+        name: "Movie Poster Pose",
+        nameZh: "\u7535\u5F71\u6D77\u62A5\u59FF\u52BF",
+        type: "room",
+        icon: "\u{1F3A5}",
+        tagline: "Look into the distance. Further.",
+        taglineZh: "\u770B\u8FDC\u65B9\uFF0C\u518D\u8FDC\u4E00\u70B9",
+        rules: [
+          "Everyone strikes a film poster pose",
+          "Hold it until the timer ends",
+          "Vote on your phone for the best"
+        ],
+        rulesZh: [
+          "\u5927\u5BB6\u6446\u4E00\u4E2A\u7535\u5F71\u6D77\u62A5\u59FF\u52BF",
+          "\u6491\u5230\u65F6\u95F4\u7ED3\u675F",
+          "\u7528\u624B\u673A\u6295\u7968\u9009\u6700\u597D\u7684"
+        ],
+        minPlayers: 4,
+        tags: [
+          "easy",
+          "funny",
+          "shows",
+          "posing"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 20,
+          judge: "vote",
           needs: [],
           performer: false
         },
         content: [],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "statue-museum",
+        cat: "act",
+        name: "Santa's Statue Museum",
+        nameZh: "\u5723\u8BDE\u96D5\u50CF\u9986",
+        type: "room",
+        icon: "\u{1F5FF}",
+        tagline: "Closed for cleaning. Do not blink.",
+        taglineZh: "\u6E05\u6D01\u4E2D\uFF0C\u8BF7\u52FF\u7728\u773C",
+        rules: [
+          "Turn into a statue doing something silly",
+          "Hold it until the timer ends",
+          "Vote on your phone for the best"
+        ],
+        rulesZh: [
+          "\u53D8\u6210\u4E00\u5EA7\u641E\u7B11\u96D5\u50CF",
+          "\u6491\u5230\u65F6\u95F4\u7ED3\u675F",
+          "\u7528\u624B\u673A\u6295\u7968\u9009\u6700\u597D\u7684"
+        ],
+        minPlayers: 4,
+        tags: [
+          "crazy",
+          "funny",
+          "posing"
+        ],
+        options: {
+          rounds: 2,
+          seconds: 20,
+          judge: "vote",
+          needs: [],
+          performer: false
+        },
+        content: [],
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-phone-thumb-war",
+        cat: "race",
+        name: "Phone Thumb War",
+        nameZh: "\u624B\u673A\u62C7\u6307\u5927\u6218",
+        type: "mash",
+        icon: "\u{1F44D}",
+        tagline: "No holding hands needed",
+        taglineZh: "\u4E0D\u7528\u7275\u624B",
+        rules: [
+          "Your thumb, your own phone",
+          "Tap to push the other thumb down",
+          "Most taps wins"
+        ],
+        rulesZh: [
+          "\u7528\u81EA\u5DF1\u7684\u62C7\u6307\u70B9\u81EA\u5DF1\u7684\u624B\u673A",
+          "\u72C2\u70B9\uFF0C\u628A\u5BF9\u65B9\u7684\u62C7\u6307\u538B\u4E0B\u53BB",
+          "\u70B9\u6700\u591A\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "easy",
+          "seated"
+        ],
+        options: {
+          seconds: 12,
+          gesture: "tap",
+          runner: "\u{1F44D}"
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-phone-arm-wrestle",
+        cat: "race",
+        name: "Phone Arm Wrestling",
+        nameZh: "\u624B\u673A\u63B0\u624B\u8155",
+        type: "mash",
+        icon: "\u{1F4AA}",
+        tagline: "All the drama, no sore wrist",
+        taglineZh: "\u591F\u523A\u6FC0\uFF0C\u624B\u4E0D\u4F1A\u75DB",
+        rules: [
+          "Tap left and right in turn",
+          "Steady rhythm beats panic",
+          "First to push through wins"
+        ],
+        rulesZh: [
+          "\u5DE6\u53F3\u8F6E\u6D41\u70B9",
+          "\u7A33\u5B9A\u8282\u594F\u80DC\u8FC7\u4E71\u70B9",
+          "\u5148\u538B\u8FC7\u53BB\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "seated",
+          "shows"
+        ],
+        options: {
+          seconds: 15,
+          gesture: "alternate",
+          runner: "\u{1F4AA}"
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-gift-grab-duel",
+        cat: "race",
+        name: "Last Gift on the Shelf",
+        nameZh: "\u6700\u540E\u4E00\u4EFD\u793C\u7269",
+        type: "react",
+        icon: "\u{1F381}",
+        tagline: "Two shoppers, one present",
+        taglineZh: "\u4E24\u4E2A\u5BA2\u4EBA\uFF0C\u4E00\u4EFD\u793C\u7269",
+        rules: [
+          "Things pass by on the TV",
+          "Tap when the present appears",
+          "Too early and you miss the round"
+        ],
+        rulesZh: [
+          "\u4E1C\u897F\u5728\u7535\u89C6\u4E0A\u7ECF\u8FC7",
+          "\u793C\u7269\u51FA\u73B0\u5C31\u70B9",
+          "\u592A\u65E9\u70B9\u8FD9\u5C40\u5C31\u6CA1\u4E86"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "seated",
+          "local",
+          "gifts"
+        ],
+        options: {
+          rounds: 5,
+          target: "\u{1F381}",
+          decoys: [
+            "\u{1F4E6}",
+            "\u{1F9FA}",
+            "\u{1F6CD}\uFE0F",
+            "\u{1F380}",
+            "\u{1F9F8}"
+          ]
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-durian-watch",
+        cat: "race",
+        name: "Falling Durian Watch",
+        nameZh: "\u5C0F\u5FC3\u69B4\u83B2",
+        type: "react",
+        icon: "\u{1F330}",
+        tagline: "Look up. Always look up.",
+        taglineZh: "\u62AC\u5934\uFF0C\u4E00\u5B9A\u8981\u62AC\u5934",
+        rules: [
+          "Many things fall from the tree",
+          "Tap when the star falls",
+          "Faster hand wins the round"
+        ],
+        rulesZh: [
+          "\u6811\u4E0A\u6389\u4E0B\u5F88\u591A\u4E1C\u897F",
+          "\u661F\u661F\u6389\u4E0B\u6765\u624D\u70B9",
+          "\u624B\u5FEB\u7684\u8D62\u8FD9\u5C40"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "easy",
+          "seated",
+          "food",
+          "local"
+        ],
+        options: {
+          rounds: 5,
+          target: "\u2B50",
+          decoys: [
+            "\u{1F342}",
+            "\u{1F965}",
+            "\u{1F34E}",
+            "\u{1F330}",
+            "\u{1F343}"
+          ]
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-poker-face-timer",
+        cat: "memory",
+        name: "Twelve Drummers Timer",
+        nameZh: "\u5341\u4E8C\u79D2\u5B9A\u529B",
+        type: "timing",
+        icon: "\u{1F941}",
+        tagline: "Longer than you think",
+        taglineZh: "\u6BD4\u4F60\u60F3\u7684\u8FD8\u4E45",
+        rules: [
+          "Count twelve seconds in your head",
+          "Tap when you think it is time",
+          "Closest wins the round"
+        ],
+        rulesZh: [
+          "\u5FC3\u91CC\u6570\u5341\u4E8C\u79D2",
+          "\u89C9\u5F97\u5230\u4E86\u5C31\u70B9",
+          "\u6700\u63A5\u8FD1\u7684\u8D62\u8FD9\u5C40"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "seated"
+        ],
+        options: {
+          rounds: 4,
+          min: 12,
+          max: 12
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-true-sum",
+        cat: "quiz",
+        name: "Naughty or Nice Sums",
+        nameZh: "\u4E56\u6570\u5B66\u574F\u6570\u5B66",
+        type: "choice",
+        icon: "\u2705",
+        tagline: "Santa's accountant makes mistakes",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u7684\u4F1A\u8BA1\u4F1A\u7B97\u9519",
+        rules: [
+          "A finished sum appears",
+          "Is the answer right or wrong?",
+          "First correct tap wins"
+        ],
+        rulesZh: [
+          "\u51FA\u73B0\u4E00\u9053\u7B97\u597D\u7684\u6570\u5B66\u9898",
+          "\u7B54\u6848\u5BF9\u8FD8\u662F\u9519\uFF1F",
+          "\u5148\u70B9\u5BF9\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "seated"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 8
+        },
+        content: [
+          {
+            q: "17 + 28 = 46",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "64 \u2212 19 = 45",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "45 + 36 = 80",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "100 \u2212 37 = 63",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "58 + 27 = 85",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "83 \u2212 46 = 37",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "29 + 33 = 62",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "71 \u2212 24 = 57",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "66 + 18 = 84",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "90 \u2212 55 = 35",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "39 + 47 = 96",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "52 \u2212 16 = 36",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "75 + 18 = 93",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "61 \u2212 35 = 27",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "24 + 59 = 84",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "88 \u2212 39 = 49",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "47 + 47 = 94",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "95 \u2212 28 = 69",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "36 + 57 = 92",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "120 \u2212 64 = 46",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "13 + 79 = 94",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "77 \u2212 38 = 39",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "55 + 26 = 81",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 0
+          },
+          {
+            q: "110 \u2212 43 = 77",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          },
+          {
+            q: "68 + 25 = 103",
+            options: [
+              "Right\n\u5BF9",
+              "Wrong\n\u9519"
+            ],
+            answer: 1
+          }
+        ],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-big-small-animals",
+        cat: "quiz",
+        name: "Bigger or Smaller, Rudolph?",
+        nameZh: "\u6BD4\u5927\u5C0F\u52A8\u7269\u7248",
+        type: "choice",
+        icon: "\u{1F418}",
+        tagline: "Read the question. Read it again.",
+        taglineZh: "\u770B\u6E05\u695A\u9898\u76EE\uFF0C\u518D\u770B\u4E00\u6B21",
+        rules: [
+          "Two animals appear",
+          "Sometimes bigger, sometimes smaller",
+          "First correct tap wins"
+        ],
+        rulesZh: [
+          "\u51FA\u73B0\u4E24\u53EA\u52A8\u7269",
+          "\u6709\u65F6\u70B9\u5927\u7684\uFF0C\u6709\u65F6\u70B9\u5C0F\u7684",
+          "\u5148\u70B9\u5BF9\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "easy",
+          "seated",
+          "animals"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 7
+        },
+        content: [
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u732B / \u8001\u9F20",
+            options: [
+              "Cat\n\u732B",
+              "Mouse\n\u8001\u9F20"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u871C\u8702 / \u8001\u9F20",
+            options: [
+              "Bee\n\u871C\u8702",
+              "Mouse\n\u8001\u9F20"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u871C\u8702 / \u8682\u8681",
+            options: [
+              "Bee\n\u871C\u8702",
+              "Ant\n\u8682\u8681"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u84DD\u9CB8 / \u72D7",
+            options: [
+              "Blue whale\n\u84DD\u9CB8",
+              "Dog\n\u72D7"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u7F8A / \u72EE\u5B50",
+            options: [
+              "Goat\n\u7F8A",
+              "Lion\n\u72EE\u5B50"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u7F8A / \u72D7",
+            options: [
+              "Goat\n\u7F8A",
+              "Dog\n\u72D7"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u732B / \u5927\u8C61",
+            options: [
+              "Cat\n\u732B",
+              "Elephant\n\u5927\u8C61"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u8682\u8681 / \u8001\u9F20",
+            options: [
+              "Ant\n\u8682\u8681",
+              "Mouse\n\u8001\u9F20"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u732B / \u871C\u8702",
+            options: [
+              "Cat\n\u732B",
+              "Bee\n\u871C\u8702"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u72EE\u5B50 / \u7F8A",
+            options: [
+              "Lion\n\u72EE\u5B50",
+              "Goat\n\u7F8A"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u732B / \u7280\u725B",
+            options: [
+              "Cat\n\u732B",
+              "Rhino\n\u7280\u725B"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u84DD\u9CB8 / \u8001\u9F20",
+            options: [
+              "Blue whale\n\u84DD\u9CB8",
+              "Mouse\n\u8001\u9F20"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u732B / \u8682\u8681",
+            options: [
+              "Cat\n\u732B",
+              "Ant\n\u8682\u8681"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u5927\u8C61 / \u8001\u9F20",
+            options: [
+              "Elephant\n\u5927\u8C61",
+              "Mouse\n\u8001\u9F20"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u7280\u725B / \u8682\u8681",
+            options: [
+              "Rhino\n\u7280\u725B",
+              "Ant\n\u8682\u8681"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u72D7 / \u8001\u9F20",
+            options: [
+              "Dog\n\u72D7",
+              "Mouse\n\u8001\u9F20"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u84DD\u9CB8 / \u72EE\u5B50",
+            options: [
+              "Blue whale\n\u84DD\u9CB8",
+              "Lion\n\u72EE\u5B50"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u84DD\u9CB8 / \u732B",
+            options: [
+              "Blue whale\n\u84DD\u9CB8",
+              "Cat\n\u732B"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u7280\u725B / \u72D7",
+            options: [
+              "Rhino\n\u7280\u725B",
+              "Dog\n\u72D7"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u7F8A / \u871C\u8702",
+            options: [
+              "Goat\n\u7F8A",
+              "Bee\n\u871C\u8702"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u84DD\u9CB8 / \u9A6C",
+            options: [
+              "Blue whale\n\u84DD\u9CB8",
+              "Horse\n\u9A6C"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u72D7 / \u5927\u8C61",
+            options: [
+              "Dog\n\u72D7",
+              "Elephant\n\u5927\u8C61"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u871C\u8702 / \u84DD\u9CB8",
+            options: [
+              "Bee\n\u871C\u8702",
+              "Blue whale\n\u84DD\u9CB8"
+            ],
+            answer: 0
+          },
+          {
+            q: "Tap the BIGGER animal\n\u70B9\u6BD4\u8F83\u5927\u7684\u52A8\u7269\n\u72D7 / \u9A6C",
+            options: [
+              "Dog\n\u72D7",
+              "Horse\n\u9A6C"
+            ],
+            answer: 1
+          },
+          {
+            q: "Tap the SMALLER animal\n\u70B9\u6BD4\u8F83\u5C0F\u7684\u52A8\u7269\n\u8682\u8681 / \u72D7",
+            options: [
+              "Ant\n\u8682\u8681",
+              "Dog\n\u72D7"
+            ],
+            answer: 0
+          }
+        ],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-next-number",
+        cat: "quiz",
+        name: "Next House Number",
+        nameZh: "\u4E0B\u4E00\u5BB6\u51E0\u53F7",
+        type: "choice",
+        icon: "\u{1F3D8}\uFE0F",
+        tagline: "Santa delivers in a pattern",
+        taglineZh: "\u5723\u8BDE\u8001\u4EBA\u6309\u89C4\u5F8B\u9001\u8D27",
+        rules: [
+          "House numbers follow a pattern",
+          "Work out the next house",
+          "First correct tap wins"
+        ],
+        rulesZh: [
+          "\u95E8\u724C\u53F7\u7801\u6709\u89C4\u5F8B",
+          "\u7B97\u51FA\u4E0B\u4E00\u5BB6",
+          "\u5148\u70B9\u5BF9\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "seated",
+          "family"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 14
+        },
+        content: [
+          {
+            q: "8 , 16 , 24 , 32 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "38",
+              "40",
+              "41",
+              "48"
+            ],
+            answer: 1
+          },
+          {
+            q: "14 , 21 , 28 , 35 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "49",
+              "42",
+              "40",
+              "43"
+            ],
+            answer: 1
+          },
+          {
+            q: "15 , 24 , 33 , 42 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "52",
+              "49",
+              "60",
+              "51"
+            ],
+            answer: 3
+          },
+          {
+            q: "33 , 30 , 27 , 24 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "18",
+              "21",
+              "19",
+              "22"
+            ],
+            answer: 1
+          },
+          {
+            q: "32 , 29 , 26 , 23 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "18",
+              "20",
+              "17",
+              "21"
+            ],
+            answer: 1
+          },
+          {
+            q: "2 , 4 , 6 , 8 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "12",
+              "11",
+              "10",
+              "8"
+            ],
+            answer: 2
+          },
+          {
+            q: "5 , 9 , 13 , 17 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "21",
+              "19",
+              "25",
+              "22"
+            ],
+            answer: 0
+          },
+          {
+            q: "47 , 44 , 41 , 38 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "35",
+              "36",
+              "33",
+              "32"
+            ],
+            answer: 0
+          },
+          {
+            q: "3 , 7 , 11 , 15 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "23",
+              "17",
+              "20",
+              "19"
+            ],
+            answer: 3
+          },
+          {
+            q: "2 , 6 , 10 , 14 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "18",
+              "16",
+              "19",
+              "22"
+            ],
+            answer: 0
+          },
+          {
+            q: "3 , 10 , 17 , 24 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "38",
+              "31",
+              "32",
+              "29"
+            ],
+            answer: 1
+          },
+          {
+            q: "8 , 15 , 22 , 29 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "37",
+              "43",
+              "34",
+              "36"
+            ],
+            answer: 3
+          },
+          {
+            q: "16 , 18 , 20 , 22 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "24",
+              "26",
+              "25",
+              "22"
+            ],
+            answer: 0
+          },
+          {
+            q: "5 , 8 , 11 , 14 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "17",
+              "15",
+              "18",
+              "20"
+            ],
+            answer: 0
+          },
+          {
+            q: "20 , 24 , 28 , 32 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "34",
+              "40",
+              "36",
+              "37"
+            ],
+            answer: 2
+          },
+          {
+            q: "4 , 12 , 20 , 28 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "37",
+              "44",
+              "34",
+              "36"
+            ],
+            answer: 3
+          },
+          {
+            q: "12 , 15 , 18 , 21 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "22",
+              "24",
+              "27",
+              "25"
+            ],
+            answer: 1
+          },
+          {
+            q: "18 , 22 , 26 , 30 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "34",
+              "32",
+              "38",
+              "35"
+            ],
+            answer: 0
+          },
+          {
+            q: "2 , 5 , 8 , 11 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "17",
+              "12",
+              "14",
+              "15"
+            ],
+            answer: 2
+          },
+          {
+            q: "8 , 10 , 12 , 14 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "17",
+              "18",
+              "16",
+              "14"
+            ],
+            answer: 2
+          },
+          {
+            q: "18 , 25 , 32 , 39 , ?\n\u4E0B\u4E00\u4E2A\u662F\uFF1F",
+            options: [
+              "47",
+              "44",
+              "46",
+              "53"
+            ],
+            answer: 2
+          }
+        ],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-opposite-characters",
+        cat: "words",
+        name: "Opposite Characters",
+        nameZh: "\u53CD\u4E49\u5B57\u5BF9\u51B3",
+        type: "choice",
+        icon: "\u2194\uFE0F",
+        tagline: "Primary One homework, party speed",
+        taglineZh: "\u4E00\u5E74\u7EA7\u529F\u8BFE\uFF0C\u6D3E\u5BF9\u901F\u5EA6",
+        rules: [
+          "One character appears",
+          "Tap its opposite",
+          "First correct tap wins"
+        ],
+        rulesZh: [
+          "\u51FA\u73B0\u4E00\u4E2A\u5B57",
+          "\u70B9\u5B83\u7684\u53CD\u4E49\u5B57",
+          "\u5148\u70B9\u5BF9\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "easy",
+          "seated",
+          "chinese"
+        ],
+        options: {
+          rounds: 5,
+          seconds: 7
+        },
+        content: [
+          {
+            q: "\u524D \u2194 ?",
+            options: [
+              "\u5047",
+              "\u540E",
+              "\u5173",
+              "\u5973"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u5DE6 \u2194 ?",
+            options: [
+              "\u591C",
+              "\u53F3",
+              "\u77ED",
+              "\u4F4E"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u9AD8 \u2194 ?",
+            options: [
+              "\u5C11",
+              "\u5F31",
+              "\u65E7",
+              "\u4F4E"
+            ],
+            answer: 3
+          },
+          {
+            q: "\u80D6 \u2194 ?",
+            options: [
+              "\u665A",
+              "\u7626",
+              "\u4F4E",
+              "\u53F3"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u65B0 \u2194 ?",
+            options: [
+              "\u5356",
+              "\u65E7",
+              "\u897F",
+              "\u4F4E"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u65E9 \u2194 ?",
+            options: [
+              "\u665A",
+              "\u91CD",
+              "\u897F",
+              "\u767D"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u51B7 \u2194 ?",
+            options: [
+              "\u5173",
+              "\u591C",
+              "\u5730",
+              "\u70ED"
+            ],
+            answer: 3
+          },
+          {
+            q: "\u5FEB \u2194 ?",
+            options: [
+              "\u7B11",
+              "\u4E0B",
+              "\u6162",
+              "\u5916"
+            ],
+            answer: 2
+          },
+          {
+            q: "\u8F7B \u2194 ?",
+            options: [
+              "\u91CD",
+              "\u82E6",
+              "\u767D",
+              "\u5047"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u5F00 \u2194 ?",
+            options: [
+              "\u5173",
+              "\u91CD",
+              "\u5F31",
+              "\u767D"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u4E0A \u2194 ?",
+            options: [
+              "\u91CD",
+              "\u540E",
+              "\u897F",
+              "\u4E0B"
+            ],
+            answer: 3
+          },
+          {
+            q: "\u91CC \u2194 ?",
+            options: [
+              "\u5916",
+              "\u5047",
+              "\u540E",
+              "\u4F4E"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u7537 \u2194 ?",
+            options: [
+              "\u5973",
+              "\u70ED",
+              "\u5F31",
+              "\u82E6"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u9ED1 \u2194 ?",
+            options: [
+              "\u77ED",
+              "\u767D",
+              "\u91CD",
+              "\u5916"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u751C \u2194 ?",
+            options: [
+              "\u5F31",
+              "\u5916",
+              "\u4F4E",
+              "\u82E6"
+            ],
+            answer: 3
+          },
+          {
+            q: "\u771F \u2194 ?",
+            options: [
+              "\u5F31",
+              "\u4E0B",
+              "\u5047",
+              "\u5C11"
+            ],
+            answer: 2
+          },
+          {
+            q: "\u8F93 \u2194 ?",
+            options: [
+              "\u8D62",
+              "\u4E0B",
+              "\u591C",
+              "\u91CD"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u4E70 \u2194 ?",
+            options: [
+              "\u5356",
+              "\u665A",
+              "\u767D",
+              "\u82E6"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u54ED \u2194 ?",
+            options: [
+              "\u7626",
+              "\u5916",
+              "\u7B11",
+              "\u77ED"
+            ],
+            answer: 2
+          },
+          {
+            q: "\u5F3A \u2194 ?",
+            options: [
+              "\u77ED",
+              "\u82E6",
+              "\u65E7",
+              "\u5F31"
+            ],
+            answer: 3
+          },
+          {
+            q: "\u957F \u2194 ?",
+            options: [
+              "\u767D",
+              "\u77ED",
+              "\u5916",
+              "\u5F31"
+            ],
+            answer: 1
+          },
+          {
+            q: "\u8001 \u2194 ?",
+            options: [
+              "\u5C11",
+              "\u540E",
+              "\u5973",
+              "\u5F31"
+            ],
+            answer: 0
+          },
+          {
+            q: "\u5929 \u2194 ?",
+            options: [
+              "\u53F3",
+              "\u91CD",
+              "\u5730",
+              "\u7B11"
+            ],
+            answer: 2
+          },
+          {
+            q: "\u65E5 \u2194 ?",
+            options: [
+              "\u53F3",
+              "\u5356",
+              "\u591C",
+              "\u8D62"
+            ],
+            answer: 2
+          },
+          {
+            q: "\u4E1C \u2194 ?",
+            options: [
+              "\u5973",
+              "\u897F",
+              "\u53F3",
+              "\u540E"
+            ],
+            answer: 1
+          }
+        ],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-typing-tongue",
+        cat: "words",
+        name: "Mandarin Typing Sprint",
+        nameZh: "\u4E2D\u6587\u6253\u5B57\u51B2\u523A",
+        type: "guess",
+        icon: "\u{1F004}",
+        tagline: "Autocorrect is your enemy",
+        taglineZh: "\u81EA\u52A8\u6539\u5B57\u662F\u4F60\u7684\u654C\u4EBA",
+        rules: [
+          "A Chinese phrase appears",
+          "Type exactly the same",
+          "First correct one wins"
+        ],
+        rulesZh: [
+          "\u51FA\u73B0\u4E00\u53E5\u4E2D\u6587",
+          "\u6253\u51FA\u4E00\u6837\u7684\u5B57",
+          "\u6700\u5148\u6253\u5BF9\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "seated",
+          "chinese",
+          "childhood"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 30
+        },
+        content: [
+          {
+            prompt: "\u5723\u8BDE\u8001\u4EBA\u5403\u69B4\u83B2",
+            hints: [],
+            answers: [
+              "\u5723\u8BDE\u8001\u4EBA\u5403\u69B4\u83B2"
+            ]
+          },
+          {
+            prompt: "\u9A6F\u9E7F\u4ECA\u5929\u8BF7\u5047",
+            hints: [],
+            answers: [
+              "\u9A6F\u9E7F\u4ECA\u5929\u8BF7\u5047"
+            ]
+          },
+          {
+            prompt: "\u96EA\u4EBA\u4E0D\u8981\u6652\u592A\u9633",
+            hints: [],
+            answers: [
+              "\u96EA\u4EBA\u4E0D\u8981\u6652\u592A\u9633"
+            ]
+          },
+          {
+            prompt: "\u7EA2\u5305\u62FF\u6765",
+            hints: [],
+            answers: [
+              "\u7EA2\u5305\u62FF\u6765"
+            ]
+          },
+          {
+            prompt: "\u4ECA\u665A\u8C01\u4ED8\u94B1",
+            hints: [],
+            answers: [
+              "\u4ECA\u665A\u8C01\u4ED8\u94B1"
+            ]
+          },
+          {
+            prompt: "\u963F\u5B37\u6700\u6F02\u4EAE",
+            hints: [],
+            answers: [
+              "\u963F\u5B37\u6700\u6F02\u4EAE"
+            ]
+          },
+          {
+            prompt: "\u518D\u6765\u4E00\u76D8\u6C99\u7239",
+            hints: [],
+            answers: [
+              "\u518D\u6765\u4E00\u76D8\u6C99\u7239"
+            ]
+          },
+          {
+            prompt: "\u6211\u6CA1\u6709\u559D\u9189",
+            hints: [],
+            answers: [
+              "\u6211\u6CA1\u6709\u559D\u9189"
+            ]
+          },
+          {
+            prompt: "\u706B\u9E21\u592A\u5927\u53EA\u4E86",
+            hints: [],
+            answers: [
+              "\u706B\u9E21\u592A\u5927\u53EA\u4E86"
+            ]
+          },
+          {
+            prompt: "\u793C\u7269\u5728\u54EA\u91CC",
+            hints: [],
+            answers: [
+              "\u793C\u7269\u5728\u54EA\u91CC"
+            ]
+          },
+          {
+            prompt: "\u5988\u5988\u6211\u56DE\u6765\u4E86",
+            hints: [],
+            answers: [
+              "\u5988\u5988\u6211\u56DE\u6765\u4E86"
+            ]
+          },
+          {
+            prompt: "\u4E0D\u8981\u62A2\u6211\u7684\u9E21\u817F",
+            hints: [],
+            answers: [
+              "\u4E0D\u8981\u62A2\u6211\u7684\u9E21\u817F"
+            ]
+          },
+          {
+            prompt: "\u660E\u5929\u5F00\u59CB\u51CF\u80A5",
+            hints: [],
+            answers: [
+              "\u660E\u5929\u5F00\u59CB\u51CF\u80A5"
+            ]
+          },
+          {
+            prompt: "\u5723\u8BDE\u6811\u4EAE\u8D77\u6765",
+            hints: [],
+            answers: [
+              "\u5723\u8BDE\u6811\u4EAE\u8D77\u6765"
+            ]
+          },
+          {
+            prompt: "\u6211\u771F\u7684\u6CA1\u6709\u8F93",
+            hints: [],
+            answers: [
+              "\u6211\u771F\u7684\u6CA1\u6709\u8F93"
+            ]
+          },
+          {
+            prompt: "\u9EBB\u5C06\u4E09\u7F3A\u4E00",
+            hints: [],
+            answers: [
+              "\u9EBB\u5C06\u4E09\u7F3A\u4E00"
+            ]
+          },
+          {
+            prompt: "\u4ECA\u665A\u4E0D\u9189\u4E0D\u5F52",
+            hints: [],
+            answers: [
+              "\u4ECA\u665A\u4E0D\u9189\u4E0D\u5F52"
+            ]
+          },
+          {
+            prompt: "\u795D\u4F60\u8D8A\u6765\u8D8A\u6709\u94B1",
+            hints: [],
+            answers: [
+              "\u795D\u4F60\u8D8A\u6765\u8D8A\u6709\u94B1"
+            ]
+          },
+          {
+            prompt: "\u96EA\u6A47\u6CA1\u6709\u51B7\u6C14",
+            hints: [],
+            answers: [
+              "\u96EA\u6A47\u6CA1\u6709\u51B7\u6C14"
+            ]
+          },
+          {
+            prompt: "\u5927\u5BB6\u4E00\u8D77\u6765\u5531\u6B4C",
+            hints: [],
+            answers: [
+              "\u5927\u5BB6\u4E00\u8D77\u6765\u5531\u6B4C"
+            ]
+          }
+        ],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-times-guess",
+        cat: "quiz",
+        name: "Closest Guess Times Table",
+        nameZh: "\u4E58\u6CD5\u4F30\u4E00\u4F30",
+        type: "number",
+        icon: "\u2716\uFE0F",
+        tagline: "Nobody learned this one",
+        taglineZh: "\u8FD9\u4E2A\u6CA1\u6709\u4EBA\u80CC\u8FC7",
+        rules: [
+          "A hard sum appears",
+          "No time to work it out",
+          "Closest guess wins"
+        ],
+        rulesZh: [
+          "\u51FA\u73B0\u4E00\u9053\u5F88\u96BE\u7684\u4E58\u6CD5",
+          "\u6CA1\u65F6\u95F4\u6162\u6162\u7B97",
+          "\u6700\u63A5\u8FD1\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "seated"
+        ],
+        options: {
+          rounds: 3,
+          seconds: 12
+        },
+        content: [
+          {
+            q: "15 \xD7 19 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 285
+          },
+          {
+            q: "26 \xD7 27 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 702
+          },
+          {
+            q: "12 \xD7 23 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 276
+          },
+          {
+            q: "15 \xD7 17 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 255
+          },
+          {
+            q: "14 \xD7 25 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 350
+          },
+          {
+            q: "16 \xD7 26 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 416
+          },
+          {
+            q: "14 \xD7 27 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 378
+          },
+          {
+            q: "13 \xD7 20 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 260
+          },
+          {
+            q: "11 \xD7 11 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 121
+          },
+          {
+            q: "20 \xD7 23 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 460
+          },
+          {
+            q: "20 \xD7 25 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 500
+          },
+          {
+            q: "12 \xD7 24 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 288
+          },
+          {
+            q: "25 \xD7 29 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 725
+          },
+          {
+            q: "16 \xD7 22 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 352
+          },
+          {
+            q: "13 \xD7 17 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 221
+          },
+          {
+            q: "11 \xD7 17 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 187
+          },
+          {
+            q: "16 \xD7 25 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 400
+          },
+          {
+            q: "14 \xD7 24 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 336
+          },
+          {
+            q: "13 \xD7 14 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 182
+          },
+          {
+            q: "17 \xD7 20 \u2248 ?\nClosest guess, no calculator!\n\u731C\u6700\u63A5\u8FD1\u7684\uFF0C\u4E0D\u80FD\u7528\u8BA1\u7B97\u673A\uFF01",
+            answer: 340
+          }
+        ],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-which-hand-coin",
+        cat: "luck",
+        name: "Which Hand, Santa?",
+        nameZh: "\u731C\u7CD6\u5728\u54EA\u8FB9",
+        type: "duelpick",
+        icon: "\u{1F36C}",
+        tagline: "The oldest poker face in the family",
+        taglineZh: "\u5168\u5BB6\u6700\u4F1A\u88C5\u7684\u8138",
+        rules: [
+          "One hides a sweet: left, middle, right",
+          "The other guesses where",
+          "Three hides each, fewest found wins"
+        ],
+        rulesZh: [
+          "\u4E00\u4E2A\u4EBA\u85CF\u7CD6\uFF1A\u5DE6\u3001\u4E2D\u3001\u53F3",
+          "\u53E6\u4E00\u4E2A\u4EBA\u731C\u5728\u54EA\u8FB9",
+          "\u6BCF\u4EBA\u85CF\u4E09\u6B21\uFF0C\u5C11\u88AB\u731C\u4E2D\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "calm",
+          "luck",
+          "seated",
+          "family"
+        ],
+        options: {
+          mode: "penalty",
+          shots: 3,
+          seconds: 8
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-five-card-showdown",
+        cat: "luck",
+        name: "Five Card Christmas",
+        nameZh: "\u4E94\u5F20\u724C\u5927\u5BF9\u51B3",
+        type: "duelpick",
+        icon: "\u{1F0CF}",
+        tagline: "Save your King. Or do not.",
+        taglineZh: "\u7559\u7740\u4F60\u7684K,\u8FD8\u662F\u4E0D\u7559",
+        rules: [
+          "Each gets five secret cards",
+          "Play one at the same time",
+          "Higher card wins; best of five"
+        ],
+        rulesZh: [
+          "\u6BCF\u4EBA\u4E94\u5F20\u79D8\u5BC6\u724C",
+          "\u540C\u65F6\u51FA\u4E00\u5F20",
+          "\u5927\u7684\u8D62\uFF0C\u4E94\u5C40\u6BD4\u9AD8\u4F4E"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "luck",
+          "seated"
+        ],
+        options: {
+          mode: "cards",
+          cards: 5
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-all-in-stocking",
+        cat: "luck",
+        name: "One Greedy Stocking",
+        nameZh: "\u4E00\u6B21\u8D2A\u5230\u5E95",
+        type: "duelpick",
+        icon: "\u{1F9E6}",
+        tagline: "One round. No second chance.",
+        taglineZh: "\u53EA\u6709\u4E00\u8F6E\uFF0C\u6CA1\u6709\u7B2C\u4E8C\u6B21",
+        rules: [
+          "Open ang pows, the money adds up",
+          "Stop when you dare",
+          "One empty packet and it is all gone"
+        ],
+        rulesZh: [
+          "\u62C6\u7EA2\u5305\uFF0C\u94B1\u4F1A\u7D2F\u79EF",
+          "\u6562\u505C\u5C31\u505C",
+          "\u62C6\u5230\u7A7A\u7684\u5C31\u5168\u6CA1\u4E86"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "crazy",
+          "luck",
+          "seated",
+          "gifts"
+        ],
+        options: {
+          mode: "greedy",
+          rounds: 1,
+          seconds: 8
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-four-by-four",
+        cat: "luck",
+        name: "Four in a Square",
+        nameZh: "\u5723\u8BDE\u56DB\u5B50\u68CB",
+        type: "board",
+        icon: "\u{1F7E5}",
+        tagline: "Five by five, and very sneaky",
+        taglineZh: "\u4E94\u4E58\u4E94\uFF0C\u5F88\u9634\u9669",
+        rules: [
+          "Take turns on a 5 by 5 board",
+          "Four in a line wins",
+          "Block, block, block"
+        ],
+        rulesZh: [
+          "\u4E94\u4E58\u4E94\u68CB\u76D8\u8F6E\u6D41\u653E",
+          "\u56DB\u4E2A\u8FDE\u6210\u4E00\u7EBF\u5C31\u8D62",
+          "\u6321\u3001\u6321\u3001\u6321"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "luck",
+          "seated"
+        ],
+        options: {
+          cols: 5,
+          rows: 5,
+          line: 4,
+          marks: [
+            "\u{1F514}",
+            "\u{1F381}"
+          ]
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-falling-three",
+        cat: "luck",
+        name: "Falling Snow Three",
+        nameZh: "\u843D\u96EA\u4E09\u8FDE",
+        type: "board",
+        icon: "\u{1F328}\uFE0F",
+        tagline: "Small board, big mistakes",
+        taglineZh: "\u68CB\u76D8\u5F88\u5C0F\uFF0C\u9519\u8BEF\u5F88\u5927",
+        rules: [
+          "Pieces fall to the bottom",
+          "Three in a row wins",
+          "Only your last four stay"
+        ],
+        rulesZh: [
+          "\u68CB\u5B50\u4F1A\u843D\u5230\u6700\u4E0B\u9762",
+          "\u4E09\u4E2A\u8FDE\u6210\u4E00\u7EBF\u5C31\u8D62",
+          "\u53EA\u7559\u4F60\u6700\u540E\u56DB\u4E2A"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "easy",
+          "luck",
+          "seated"
+        ],
+        options: {
+          cols: 4,
+          rows: 4,
+          line: 3,
+          drop: true,
+          keep: 4,
+          marks: [
+            "\u2744\uFE0F",
+            "\u{1F525}"
+          ]
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-hawker-pairs",
+        cat: "memory",
+        name: "Hawker Memory Match",
+        nameZh: "\u5C0F\u8D29\u7FFB\u7FFB\u4E50",
+        type: "pairs",
+        icon: "\u{1F35C}",
+        tagline: "Same table, same stall, twice",
+        taglineZh: "\u540C\u6837\u7684\u6863\u53E3\uFF0C\u4E24\u6B21",
+        rules: [
+          "Turn over two cards on your phone",
+          "A pair is yours, and go again",
+          "Most pairs wins"
+        ],
+        rulesZh: [
+          "\u7528\u624B\u673A\u7FFB\u4E24\u5F20\u724C",
+          "\u6210\u5BF9\u5F52\u4F60\uFF0C\u518D\u7FFB\u4E00\u6B21",
+          "\u6700\u591A\u5BF9\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "seated",
+          "food",
+          "local"
+        ],
+        options: {
+          pairs: 6,
+          cols: 4,
+          faces: [
+            "\u{1F35C}",
+            "\u{1F362}",
+            "\u{1F357}",
+            "\u{1F95F}",
+            "\u{1F9CB}",
+            "\u{1F367}"
+          ]
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-zodiac-pairs",
+        cat: "memory",
+        name: "Zodiac Memory Match",
+        nameZh: "\u751F\u8096\u7FFB\u7FFB\u4E50",
+        type: "pairs",
+        icon: "\u{1F42F}",
+        tagline: "The Rat hid behind the Ox",
+        taglineZh: "\u8001\u9F20\u8EB2\u5728\u725B\u540E\u9762",
+        rules: [
+          "Turn over two cards on your phone",
+          "Remember where the animals hide",
+          "Most pairs wins"
+        ],
+        rulesZh: [
+          "\u7528\u624B\u673A\u7FFB\u4E24\u5F20\u724C",
+          "\u8BB0\u4F4F\u52A8\u7269\u8EB2\u5728\u54EA\u91CC",
+          "\u6700\u591A\u5BF9\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "seated",
+          "animals"
+        ],
+        options: {
+          pairs: 8,
+          cols: 4,
+          faces: [
+            "\u{1F400}",
+            "\u{1F402}",
+            "\u{1F405}",
+            "\u{1F407}",
+            "\u{1F409}",
+            "\u{1F40D}",
+            "\u{1F40E}",
+            "\u{1F413}"
+          ]
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-number-bomb-200",
+        cat: "luck",
+        name: "Big Number Bomb",
+        nameZh: "\u5927\u6570\u5B57\u70B8\u5F39",
+        type: "bomb",
+        icon: "\u{1F387}",
+        tagline: "Two hundred ways to lose",
+        taglineZh: "\u4E24\u767E\u79CD\u8F93\u6CD5",
+        rules: [
+          "A bomb hides from 1 to 200",
+          "Take turns; the range shrinks",
+          "Say the bomb and you lose"
+        ],
+        rulesZh: [
+          "\u70B8\u5F39\u85CF\u57281\u5230200",
+          "\u8F6E\u6D41\u731C\uFF0C\u8303\u56F4\u8D8A\u6765\u8D8A\u5C0F",
+          "\u731C\u4E2D\u70B8\u5F39\u5C31\u8F93"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "calm",
+          "luck",
+          "seated"
+        ],
+        options: {
+          min: 1,
+          max: 200
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-three-dice-liar",
+        cat: "luck",
+        name: "Quick Liar's Dice",
+        nameZh: "\u5FEB\u901F\u5439\u725B",
+        type: "dice",
+        icon: "\u{1F3AF}",
+        tagline: "Three dice, no mercy",
+        taglineZh: "\u4E09\u7C92\u9AB0\u5B50\uFF0C\u4E0D\u7559\u60C5",
+        rules: [
+          "Three hidden dice each",
+          "Bid higher or call the bluff",
+          "Wrong call loses"
+        ],
+        rulesZh: [
+          "\u6BCF\u4EBA\u4E09\u7C92\u79D8\u5BC6\u9AB0\u5B50",
+          "\u5F80\u4E0A\u558A\uFF0C\u6216\u5F00\u5BF9\u65B9",
+          "\u5F00\u9519\u5C31\u8F93"
+        ],
+        minPlayers: 2,
+        tags: [
+          "competitive",
+          "luck",
+          "seated"
+        ],
+        options: {
+          dice: 3
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-pose-off",
+        cat: "act",
+        name: "Christmas Pose-Off",
+        nameZh: "\u5723\u8BDE\u59FF\u52BF\u5BF9\u51B3",
+        type: "room",
+        icon: "\u{1F57A}",
+        tagline: "Two poses, one winner, many photos",
+        taglineZh: "\u4E24\u4E2A\u59FF\u52BF\uFF0C\u4E00\u4E2A\u8D62\u5BB6\uFF0C\u5F88\u591A\u7167\u7247",
+        rules: [
+          "Both strike a pose on 'go'",
+          "Hold it for twenty seconds",
+          "Everyone votes for the best pose"
+        ],
+        rulesZh: [
+          "\u558A\u5F00\u59CB\u5C31\u6446\u59FF\u52BF",
+          "\u6491\u4E8C\u5341\u79D2",
+          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u597D\u7684\u59FF\u52BF"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "crazy",
+          "funny",
+          "posing"
+        ],
+        options: {
+          rounds: 1,
+          seconds: 20,
+          judge: "vote",
+          needs: [],
+          performer: false
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-impression-battle",
+        cat: "act",
+        name: "Family Impression Battle",
+        nameZh: "\u6A21\u4EFF\u4EB2\u621A\u5927\u8D5B",
+        type: "room",
+        icon: "\u{1F3AD}",
+        tagline: "Everybody knows exactly who that is",
+        taglineZh: "\u5927\u5BB6\u90FD\u77E5\u9053\u4F60\u5728\u6F14\u8C01",
+        rules: [
+          "Both imitate the same family member",
+          "Voice, face and walk all count",
+          "Everyone votes for the best one"
+        ],
+        rulesZh: [
+          "\u4E24\u4EBA\u6A21\u4EFF\u540C\u4E00\u4E2A\u5BB6\u4EBA",
+          "\u58F0\u97F3\u3001\u8868\u60C5\u3001\u8D70\u8DEF\u90FD\u7B97",
+          "\u5927\u5BB6\u6295\u7968\u9009\u6700\u50CF\u7684"
+        ],
+        minPlayers: 2,
+        tags: [
+          "crazy",
+          "funny",
+          "family",
+          "posing"
+        ],
+        options: {
+          rounds: 1,
+          seconds: 45,
+          judge: "vote",
+          needs: [],
+          performer: false
+        },
+        content: [],
+        duel: true,
+        maxPlayers: 2,
+        minutes: 2,
+        ready: true
+      },
+      {
+        id: "duel-memory-quick",
+        cat: "memory",
+        name: "Who Moved My Kuih?",
+        nameZh: "\u8C01\u52A8\u4E86\u6211\u7684\u7CD5\u70B9",
+        type: "memory",
+        icon: "\u{1F370}",
+        tagline: "You looked away for one second",
+        taglineZh: "\u4F60\u624D\u770B\u5F00\u4E00\u79D2",
+        rules: [
+          "Eight things appear on the TV",
+          "One disappears",
+          "First correct tap wins"
+        ],
+        rulesZh: [
+          "\u7535\u89C6\u51FA\u73B0\u516B\u6837\u4E1C\u897F",
+          "\u6709\u4E00\u6837\u4E0D\u89C1\u4E86",
+          "\u5148\u70B9\u5BF9\u7684\u8D62"
+        ],
+        minPlayers: 2,
+        tags: [
+          "easy",
+          "seated",
+          "food"
+        ],
+        options: {
+          rounds: 4,
+          seconds: 9
+        },
+        content: [
+          {
+            items: [
+              "\u{1F35C}",
+              "\u{1F362}",
+              "\u{1F357}",
+              "\u{1F95F}",
+              "\u{1F35A}",
+              "\u{1F95A}",
+              "\u{1F990}",
+              "\u{1F361}"
+            ],
+            more: [
+              "\u{1F372}",
+              "\u{1F336}\uFE0F",
+              "\u{1F95E}",
+              "\u{1F980}",
+              "\u{1F364}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F354}",
+              "\u{1F35F}",
+              "\u{1F32D}",
+              "\u{1F355}",
+              "\u{1F96A}",
+              "\u{1F32E}",
+              "\u{1F968}",
+              "\u{1F37F}"
+            ],
+            more: [
+              "\u{1F369}",
+              "\u{1F953}",
+              "\u{1F96F}",
+              "\u{1F9C7}",
+              "\u{1F356}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F366}",
+              "\u{1F369}",
+              "\u{1F36A}",
+              "\u{1F370}",
+              "\u{1F36B}",
+              "\u{1F36C}",
+              "\u{1F36E}",
+              "\u{1F382}"
+            ],
+            more: [
+              "\u{1F36D}",
+              "\u{1F36F}",
+              "\u{1F967}",
+              "\u{1F9C1}",
+              "\u{1F367}"
+            ]
+          },
+          {
+            items: [
+              "\u2615",
+              "\u{1F375}",
+              "\u{1F95B}",
+              "\u{1F9C3}",
+              "\u{1F964}",
+              "\u{1F376}",
+              "\u{1F9C9}",
+              "\u{1F9CA}"
+            ],
+            more: [
+              "\u{1F37A}",
+              "\u{1F965}",
+              "\u{1F379}",
+              "\u{1F37C}",
+              "\u{1F4A7}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F96C}",
+              "\u{1F955}",
+              "\u{1F33D}",
+              "\u{1F344}",
+              "\u{1F9C5}",
+              "\u{1F9C4}",
+              "\u{1F954}",
+              "\u{1F346}"
+            ],
+            more: [
+              "\u{1F966}",
+              "\u{1F345}",
+              "\u{1F952}",
+              "\u{1F336}\uFE0F",
+              "\u{1F383}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F34E}",
+              "\u{1F34C}",
+              "\u{1F349}",
+              "\u{1F347}",
+              "\u{1F353}",
+              "\u{1F351}",
+              "\u{1F34D}",
+              "\u{1F96D}"
+            ],
+            more: [
+              "\u{1F350}",
+              "\u{1F34B}",
+              "\u{1F352}",
+              "\u{1F95D}",
+              "\u{1F348}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F363}",
+              "\u{1F371}",
+              "\u{1F359}",
+              "\u{1F358}",
+              "\u{1F365}",
+              "\u{1F962}",
+              "\u{1F364}",
+              "\u{1F35B}"
+            ],
+            more: [
+              "\u{1F95F}",
+              "\u{1F35C}",
+              "\u{1F960}",
+              "\u{1F96E}",
+              "\u{1F362}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F950}",
+              "\u{1F956}",
+              "\u{1F95E}",
+              "\u{1F9C7}",
+              "\u{1F9C0}",
+              "\u{1F953}",
+              "\u{1F373}",
+              "\u{1F96F}"
+            ],
+            more: [
+              "\u{1F35E}",
+              "\u{1F968}",
+              "\u{1F96A}",
+              "\u{1F36A}",
+              "\u{1F95A}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F41F}",
+              "\u{1F990}",
+              "\u{1F980}",
+              "\u{1F991}",
+              "\u{1F419}",
+              "\u{1F99E}",
+              "\u{1F41A}",
+              "\u{1F364}"
+            ],
+            more: [
+              "\u{1F421}",
+              "\u{1F420}",
+              "\u{1F422}",
+              "\u{1F988}",
+              "\u{1F42C}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F34B}",
+              "\u{1F965}",
+              "\u{1F348}",
+              "\u{1F352}",
+              "\u{1F95D}",
+              "\u{1F350}",
+              "\u{1F34A}",
+              "\u{1F34F}"
+            ],
+            more: [
+              "\u{1F349}",
+              "\u{1F347}",
+              "\u{1F96D}",
+              "\u{1F34C}",
+              "\u{1F353}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F98C}",
+              "\u{1F404}",
+              "\u{1F416}",
+              "\u{1F411}",
+              "\u{1F413}",
+              "\u{1F40E}",
+              "\u{1F986}",
+              "\u{1F410}"
+            ],
+            more: [
+              "\u{1F407}",
+              "\u{1F415}",
+              "\u{1F408}",
+              "\u{1F983}",
+              "\u{1F402}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F400}",
+              "\u{1F402}",
+              "\u{1F405}",
+              "\u{1F407}",
+              "\u{1F409}",
+              "\u{1F40D}",
+              "\u{1F40E}",
+              "\u{1F410}"
+            ],
+            more: [
+              "\u{1F412}",
+              "\u{1F413}",
+              "\u{1F415}",
+              "\u{1F416}",
+              "\u{1F98C}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F981}",
+              "\u{1F42F}",
+              "\u{1F43B}",
+              "\u{1F43C}",
+              "\u{1F428}",
+              "\u{1F435}",
+              "\u{1F98A}",
+              "\u{1F43A}"
+            ],
+            more: [
+              "\u{1F42E}",
+              "\u{1F437}",
+              "\u{1F438}",
+              "\u{1F414}",
+              "\u{1F430}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F418}",
+              "\u{1F992}",
+              "\u{1F993}",
+              "\u{1F98F}",
+              "\u{1F40A}",
+              "\u{1F406}",
+              "\u{1F42B}",
+              "\u{1F98D}"
+            ],
+            more: [
+              "\u{1F422}",
+              "\u{1F998}",
+              "\u{1F99B}",
+              "\u{1F9A5}",
+              "\u{1F405}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F41D}",
+              "\u{1F98B}",
+              "\u{1F41E}",
+              "\u{1F41C}",
+              "\u{1F997}",
+              "\u{1F577}\uFE0F",
+              "\u{1F982}",
+              "\u{1F40C}"
+            ],
+            more: [
+              "\u{1F41B}",
+              "\u{1F99F}",
+              "\u{1F40D}",
+              "\u{1F98E}",
+              "\u{1F438}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F427}",
+              "\u{1F989}",
+              "\u{1F985}",
+              "\u{1F986}",
+              "\u{1F99C}",
+              "\u{1F99A}",
+              "\u{1F9A2}",
+              "\u{1F413}"
+            ],
+            more: [
+              "\u{1F54A}\uFE0F",
+              "\u{1F983}",
+              "\u{1F424}",
+              "\u{1F9A9}",
+              "\u{1F987}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F433}",
+              "\u{1F42C}",
+              "\u{1F41F}",
+              "\u{1F419}",
+              "\u{1F980}",
+              "\u{1F422}",
+              "\u{1F988}",
+              "\u{1F421}"
+            ],
+            more: [
+              "\u{1F420}",
+              "\u{1F990}",
+              "\u{1F991}",
+              "\u{1F41A}",
+              "\u{1F99E}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F436}",
+              "\u{1F431}",
+              "\u{1F42D}",
+              "\u{1F439}",
+              "\u{1F430}",
+              "\u{1F43B}",
+              "\u{1F438}",
+              "\u{1F414}"
+            ],
+            more: [
+              "\u{1F437}",
+              "\u{1F435}",
+              "\u{1F42E}",
+              "\u{1F98A}",
+              "\u{1F43C}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F385}",
+              "\u{1F936}",
+              "\u{1F9DD}",
+              "\u26C4",
+              "\u{1F98C}",
+              "\u{1F47C}",
+              "\u{1F9F8}",
+              "\u{1F427}"
+            ],
+            more: [
+              "\u{1F9D9}",
+              "\u{1F9DA}",
+              "\u{1F916}",
+              "\u{1F47B}",
+              "\u{1F47D}"
+            ]
+          },
+          {
+            items: [
+              "\u{1F43F}\uFE0F",
+              "\u{1F994}",
+              "\u{1F9A1}",
+              "\u{1F9A6}",
+              "\u{1F401}",
+              "\u{1F99D}",
+              "\u{1F9A8}",
+              "\u{1F400}"
+            ],
+            more: [
+              "\u{1F987}",
+              "\u{1F407}",
+              "\u{1F408}",
+              "\u{1F412}",
+              "\u{1F415}"
+            ]
+          }
+        ],
         duel: true,
         maxPlayers: 2,
         minutes: 2,
@@ -26268,6 +30284,25 @@ var init_extra = __esm({
           await g.show({ ...head, answer, picks: [...got].map(([pid, a]) => ({ pid, text: (a.ms / 1e3).toFixed(1) + "s" })) }, 6, (pid) => ({ ui: "verdict", good: got.has(pid), text: answer }));
         }
       },
+      /** content: secrets, "English\n中文". One person's phone shows a secret; they act, pose or hum it, and everyone else picks from four on their phones. */
+      async act(g) {
+        const rounds = g.opt("rounds", 5), seconds = g.opt("seconds", 30), line_ = shuffle([...g.phones]), all = g.def.content, items = g.content(rounds);
+        for (const [i, word] of items.entries()) {
+          const star = Array.from({ length: line_.length }, (_, k) => line_[(i + k) % line_.length]).find((p) => g.players.includes(p));
+          if (!star) return;
+          const name = g.name(star), head = { round: i + 1, rounds: items.length }, secret = { ui: "secret", label: "Only you can see this\n\u53EA\u6709\u4F60\u770B\u5F97\u5230", text: word };
+          const options = shuffle([word, ...shuffle(all.filter((w) => w !== word)).slice(0, 3)]), answer = options.indexOf(word);
+          await g.show({ ...head, scene: "say", pids: [star], title: `${name} is on!
+\u8F6E\u5230 ${name}\uFF01`, text: "Get ready, and watch closely\n\u51C6\u5907\u597D\uFF0C\u770B\u6E05\u695A" }, 6, (pid) => pid === star ? secret : { ui: "look" });
+          const tv = { ...head, scene: "choice", q: `What is ${name} doing?
+${name} \u5728\u6F14\u4EC0\u4E48\uFF1F`, options };
+          const got = await g.ask({ tv, who: g.phones.filter((p) => p !== star), seconds, rest: () => secret, phone: () => ({ ui: "buttons", q: tv.q, options }), check: oneOf(options.length) });
+          const right = [...got].filter(([, a]) => a.v === answer);
+          for (const [pid, a] of right) g.add(pid, speed(a.ms, seconds));
+          if (right.length) g.add(star, 400 + Math.round(600 * right.length / Math.max(1, got.size)));
+          await g.show({ ...tv, answer, picks: [...got].map(([pid, a]) => ({ pid, v: a.v })) }, 6, (pid) => ({ ui: "verdict", good: pid === star ? right.length > 0 : got.get(pid)?.v === answer, text: word }));
+        }
+      },
       /** Somebody in the room knows the number and types it in secret. options: by ("host" or each player in turn), unit, noOver, ask, guess. */
       async known(g) {
         const rounds = g.opt("rounds", 4), unit = g.opt("unit", ""), hostId = g.room.s.hostId, line_ = shuffle([...g.phones]);
@@ -26281,7 +30316,7 @@ ${g.name(pid)} \u5077\u5077\u8F93\u5165\u7B54\u6848` },
             crowd: true,
             seconds: 90,
             phone: () => ({ ui: "number", q: g.opt("secret", "What did it cost? Keep it secret\n\u591A\u5C11\u94B1\uFF1F\u522B\u8BA9\u4EBA\u770B\u5230"), unit }),
-            check: (v) => amount(v) ? v : void 0
+            check: amount
           });
           if (!got.has(pid)) continue;
           await closest(g, head, { q: g.opt("guess", "What did it cost?\n\u731C\u731C\u591A\u5C11\u94B1\uFF1F"), unit, answer: got.get(pid).v, noOver: g.opt("noOver", false), seconds: g.opt("seconds", 25), who: g.phones.filter((p) => p !== pid) });
@@ -27133,6 +31168,71 @@ var init_scoring = __esm({
   }
 });
 
+// src/lineup.js
+function lineup(s) {
+  if (!s.lineup) {
+    const ids = [.../* @__PURE__ */ new Set([...s.queue ?? [], ...Object.keys(s.wishes ?? {})])], had = /* @__PURE__ */ new Set();
+    s.lineup = ids.map((id) => {
+      const by = s.wishes?.[id] ?? [], from = by.find((p) => !had.has(p)) ?? null;
+      had.add(from);
+      return { id, by, from, host: s.queue?.includes(id) || void 0 };
+    });
+    delete s.queue;
+    delete s.wishes;
+  }
+  return s.lineup;
+}
+function ask(s, pid, id, swap = false, waits = () => true) {
+  const there = find(s, id);
+  if (there) {
+    if (!there.by.includes(pid)) there.by.push(pid);
+    return "joined";
+  }
+  const own = lineup(s).find((e) => e.from === pid && waits(e.id));
+  if (own && !swap) return "full";
+  if (own) leave(s, pid, own.id);
+  s.lineup.push({ id, by: [pid], from: pid });
+  return own ? "swapped" : "added";
+}
+function leave(s, pid, id) {
+  const e = find(s, id);
+  if (!e) return;
+  e.by = e.by.filter((p) => p !== pid);
+  if (e.from === pid) e.from = null;
+  tidy(s);
+}
+function add2(s, id) {
+  const e = find(s, id);
+  if (e) e.host = true;
+  else s.lineup.push({ id, by: [], from: null, host: true });
+}
+function first(s, id) {
+  if (!find(s, id)) add2(s, id);
+  const e = find(s, id);
+  s.lineup = [e, ...s.lineup.filter((x) => x !== e)];
+}
+function move(s, id, by, skip = null) {
+  const seen = lineup(s).filter((e) => e.id !== skip), i = seen.findIndex((e) => e.id === id), j = i + Math.sign(by);
+  if (i < 0 || !seen[j] || i === j) return;
+  [seen[i], seen[j]] = [seen[j], seen[i]];
+  s.lineup = [...s.lineup.filter((e) => e.id === skip), ...seen];
+}
+var find, tidy, forget, remove;
+var init_lineup = __esm({
+  "src/lineup.js"() {
+    find = (s, id) => lineup(s).find((e) => e.id === id);
+    tidy = (s) => {
+      s.lineup = lineup(s).filter((e) => e.host || e.by.length);
+    };
+    forget = (s, pid) => {
+      for (const e of [...lineup(s)]) leave(s, pid, e.id);
+    };
+    remove = (s, id) => {
+      s.lineup = lineup(s).filter((e) => e.id !== id);
+    };
+  }
+});
+
 // public/suggest.js
 function similarity(a, b) {
   if (a.id === b.id) return 0;
@@ -27159,9 +31259,9 @@ function suggestions({ all, pool, played, loves, gap = 2, enough = 1, limit = 3 
     if (best) found.push({ ...best, score: best.score * (0.8 + 0.4 * chance(g.id + played.length)) });
   }
   found.sort((a, b) => b.score - a.score);
-  const first = [], rest = [], used = /* @__PURE__ */ new Set();
-  for (const f of found) (used.has(f.because) ? rest : (used.add(f.because), first)).push(f);
-  return [...first, ...rest].slice(0, limit).map(({ id, because }) => ({ id, because }));
+  const first2 = [], rest = [], used = /* @__PURE__ */ new Set();
+  for (const f of found) (used.has(f.because) ? rest : (used.add(f.because), first2)).push(f);
+  return [...first2, ...rest].slice(0, limit).map(({ id, because }) => ({ id, because }));
 }
 var PLAIN, useful, chance;
 var init_suggest = __esm({
@@ -27185,6 +31285,7 @@ var init_room = __esm({
     init_types();
     init_util();
     init_scoring();
+    init_lineup();
     init_suggest();
     PLAYABLE = games_default.filter((g) => TYPES[g.type]);
     card = (g) => ({
@@ -27359,7 +31460,7 @@ var init_room = __esm({
         if (m.t === "in") return this.signup(c.pid, m.on !== false);
         if (m.t === "pick") return this.pickVote(c.pid, m.id);
         if (m.t === "emote" || m.t === "cheer") return this.emote(c.pid, m);
-        if (m.t === "wish") return this.wish(c.pid, m.id);
+        if (m.t === "ask") return this.ask(c.pid, m);
         if (m.t === "love") return this.love(c.pid, m.id, m.on !== false);
         if (m.t === "challenge") return this.challenge(c.pid, m);
         if (m.t === "answer") return this.answerChallenge(c.pid, m);
@@ -27413,15 +31514,23 @@ var init_room = __esm({
         last2.set(key, now);
         this.toTV({ t: m.t, pid, v: m.v, to: typeof m.to === "string" && Object.hasOwn(this.s.players, m.to) ? m.to : void 0 });
       }
-      /** A guest asks for a game, or takes it back. The host sees the hearts. */
-      wish(pid, id) {
-        if (!PLAYABLE.some((g) => g.id === id)) return;
-        const all = this.s.wishes ??= {}, w = all[id] ??= [], i = w.indexOf(pid);
-        if (i < 0) w.push(pid);
-        else w.splice(i, 1);
-        if (!w.length) delete all[id];
+      /** A guest asks for a game, joins someone else's request, or takes theirs back. */
+      ask(pid, m) {
+        const g = this.catalog().find((x) => x.id === m.id);
+        if (m.on === false) leave(this.s, pid, m.id);
+        else if (!g || this.s.requests === false) return;
+        else {
+          const was = lineup(this.s).find((e) => e.id === g.id)?.by.includes(pid), done = ask(this.s, pid, g.id, !!m.swap, (id) => this.waiting().some((e) => e.id === id));
+          if (done === "full") return this.toPlayer(pid, { t: "toast", text: "\u4F60\u5DF2\u7ECF\u6709\u4E00\u4E2A\u6E38\u620F\u5728\u6392\u961F You already have a game waiting" });
+          if (!was) this.toTV({ t: "asked", pid, id: g.id });
+        }
         this.save();
         this.syncSoon();
+      }
+      /** What is waiting, without the game on now and games the host has hidden. */
+      waiting() {
+        const ok = new Set(this.catalog().map((g) => g.id));
+        return lineup(this.s).filter((e) => e.id !== this.run?.def?.id && ok.has(e.id));
       }
       /** A heart for a game that was played tonight, from anyone, also those who only watched. */
       love(pid, id, on) {
@@ -27435,7 +31544,7 @@ var init_room = __esm({
       }
       /** Games like the loved ones, once a few others have been played in between. In a crowd one heart is not enough. */
       suggest() {
-        const { loves = {}, played, queue = [], custom, family } = this.s, crowd = Object.keys(this.s.players).length;
+        const { loves = {}, played, custom, family } = this.s, queue = lineup(this.s).map((e) => e.id), crowd = Object.keys(this.s.players).length;
         const key = JSON.stringify([loves, played.length, queue, family, crowd, Object.keys(custom).filter((id) => custom[id].off)]);
         if (this.suggested?.key !== key) this.suggested = { key, list: suggestions({ all: CATALOG, pool: this.catalog().filter((g) => !g.duel && !queue.includes(g.id) && g.minPlayers <= crowd), played, loves, enough: crowd > 3 ? 2 : 1 }) };
         return this.suggested.list;
@@ -27470,15 +31579,29 @@ var init_room = __esm({
             }
             return;
           }
-          case "queue":
-          case "queueUp": {
-            const q = this.s.queue ??= [], i = q.indexOf(m.game);
-            if (m.cmd === "queueUp") {
-              if (i > 0) [q[i - 1], q[i]] = [q[i], q[i - 1]];
-            } else if (i >= 0) q.splice(i, 1);
-            else if (PLAYABLE.some((g) => g.id === m.game && !g.duel)) q.push(m.game);
+          case "lineAdd":
+          case "lineTop":
+            if (this.catalog().some((g) => g.id === m.game)) (m.cmd === "lineAdd" ? add2 : first)(this.s, m.game);
             break;
+          case "lineOut":
+            remove(this.s, m.game);
+            break;
+          case "lineMove":
+            move(this.s, m.game, Number(m.by) || 0, this.run?.def?.id);
+            break;
+          case "lineClear":
+            this.s.lineup = lineup(this.s).filter((e) => e.id === this.run?.def?.id);
+            break;
+          case "lineNext": {
+            const e = this.waiting()[0];
+            return e && this.startGame(e.id);
           }
+          case "lineBoard":
+            if (!this.run) this.show({ screen: "lineup" });
+            break;
+          case "requests":
+            this.s.requests = this.s.requests === false;
+            break;
           case "tvAnswer":
             for (const [ws, c] of this.sockets) if (c.asking) {
               this.mark(ws, { asking: false });
@@ -27588,6 +31711,7 @@ var init_room = __esm({
           else delete this.s.loves[id];
         }
         this.run?.players.delete(pid);
+        forget(this.s, pid);
         for (const [ws, c] of this.sockets) if (c.pid === pid) this.mark(ws, { pid: void 0 });
         if (this.s.hostId === pid) this.s.hostId = Object.values(this.s.players).find((q) => !q.noPhone && this.online(q.id))?.id ?? null;
         this.live?.check?.();
@@ -27620,7 +31744,7 @@ var init_room = __esm({
       async startBallot() {
         if (this.run) return;
         const recent = new Set(this.s.played.slice(-10));
-        const pool = this.catalog();
+        const lined = new Set(this.waiting().map((e) => e.id)), pool = this.catalog().filter((g) => !lined.has(g.id));
         const fresh = pool.filter((g) => !recent.has(g.id));
         const idea = this.suggest()[0], liked = idea && pool.find((g) => g.id === idea.id);
         const others = shuffle((fresh.length >= 3 ? fresh : pool).filter((g) => g !== liked)).slice(0, liked ? 2 : 3);
@@ -27692,11 +31816,11 @@ var init_room = __esm({
         const base = this.catalog().find((g) => g.id === id) && PLAYABLE.find((g) => g.id === id);
         if (!base) return;
         const def = this.customised(base);
-        this.s.queue = (this.s.queue ?? []).filter((x) => x !== id);
-        if (this.s.wishes) delete this.s.wishes[id];
+        const asked = [...lineup(this.s).find((e) => e.id === id)?.by ?? []];
         return this.guard(async (run) => {
           const info = card(def);
           run.def = def;
+          run.asked = asked;
           for (let tries = 1; ; tries++) {
             await this.step({ screen: "signup", game: info }, 25);
             if (run.players.size >= info.minPlayers) break;
@@ -27704,6 +31828,8 @@ var init_room = __esm({
             this.toTV({ t: "toast", text: `\u81F3\u5C11\u8981 ${info.minPlayers} \u4E2A\u4EBA Needs ${info.minPlayers} players` });
           }
           await this.step({ screen: "intro", game: info }, 15);
+          remove(this.s, id);
+          this.save();
           const g = new Game(this, run, def);
           await TYPES[def.type](g);
           const rows = rankGame(g.results());
@@ -27870,12 +31996,13 @@ var init_room = __esm({
           awards: l?.awards,
           cheers: this.s.emotes !== false,
           emotes: this.s.emotes !== false,
-          wishes: this.s.wishes ?? {},
+          lineup: this.waiting(),
+          requests: this.s.requests !== false,
+          asked: this.run?.asked?.filter((x) => this.s.players[x]) ?? [],
           loves: this.s.loves ?? {},
           played: this.s.played,
           last: this.s.played.at(-1) ?? null,
           suggest: this.suggest(),
-          queue: this.s.queue ?? [],
           unit: l?.unit,
           wasDouble: l?.double,
           won: l?.won,

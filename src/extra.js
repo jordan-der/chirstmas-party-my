@@ -66,6 +66,24 @@ export const EXTRA_TYPES = {
     }
   },
 
+  /** content: secrets, "English\n中文". One person's phone shows a secret; they act, pose or hum it, and everyone else picks from four on their phones. */
+  async act(g) {
+    const rounds = g.opt("rounds", 5), seconds = g.opt("seconds", 30), line_ = shuffle([...g.phones]), all = g.def.content, items = g.content(rounds);
+    for (const [i, word] of items.entries()) {
+      const star = Array.from({ length: line_.length }, (_, k) => line_[(i + k) % line_.length]).find((p) => g.players.includes(p));
+      if (!star) return;
+      const name = g.name(star), head = { round: i + 1, rounds: items.length }, secret = { ui: "secret", label: "Only you can see this\n只有你看得到", text: word };
+      const options = shuffle([word, ...shuffle(all.filter((w) => w !== word)).slice(0, 3)]), answer = options.indexOf(word);
+      await g.show({ ...head, scene: "say", pids: [star], title: `${name} is on!\n轮到 ${name}！`, text: "Get ready, and watch closely\n准备好，看清楚" }, 6, (pid) => (pid === star ? secret : { ui: "look" }));
+      const tv = { ...head, scene: "choice", q: `What is ${name} doing?\n${name} 在演什么？`, options };
+      const got = await g.ask({ tv, who: g.phones.filter((p) => p !== star), seconds, rest: () => secret, phone: () => ({ ui: "buttons", q: tv.q, options }), check: oneOf(options.length) });
+      const right = [...got].filter(([, a]) => a.v === answer);
+      for (const [pid, a] of right) g.add(pid, speed(a.ms, seconds));
+      if (right.length) g.add(star, 400 + Math.round(600 * right.length / Math.max(1, got.size)));
+      await g.show({ ...tv, answer, picks: [...got].map(([pid, a]) => ({ pid, v: a.v })) }, 6, (pid) => ({ ui: "verdict", good: pid === star ? right.length > 0 : got.get(pid)?.v === answer, text: word }));
+    }
+  },
+
   /** Somebody in the room knows the number and types it in secret. options: by ("host" or each player in turn), unit, noOver, ask, guess. */
   async known(g) {
     const rounds = g.opt("rounds", 4), unit = g.opt("unit", ""), hostId = g.room.s.hostId, line_ = shuffle([...g.phones]);
@@ -73,7 +91,7 @@ export const EXTRA_TYPES = {
       const pid = g.opt("by") === "host" && hostId && g.room.online(hostId) ? hostId : line_[i % line_.length];
       const head = { round: i + 1, rounds }, title = g.opt("ask", "Show everyone one thing you bought\n拿出一样你买的东西给大家看");
       const got = await g.ask({ tv: { ...head, scene: "say", pids: [pid], title, text: `${g.name(pid)} types the answer in secret\n${g.name(pid)} 偷偷输入答案` }, who: [pid], crowd: true, seconds: 90,
-        phone: () => ({ ui: "number", q: g.opt("secret", "What did it cost? Keep it secret\n多少钱？别让人看到"), unit }), check: (v) => (amount(v) ? v : undefined) });
+        phone: () => ({ ui: "number", q: g.opt("secret", "What did it cost? Keep it secret\n多少钱？别让人看到"), unit }), check: amount });
       if (!got.has(pid)) continue;
       await closest(g, head, { q: g.opt("guess", "What did it cost?\n猜猜多少钱？"), unit, answer: got.get(pid).v, noOver: g.opt("noOver", false), seconds: g.opt("seconds", 25), who: g.phones.filter((p) => p !== pid) });
     }

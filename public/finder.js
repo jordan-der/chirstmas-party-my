@@ -10,7 +10,7 @@ const heart = () => { const t = document.createElement("template"); t.innerHTML 
 export const LISTS = await fetch("/shelves.json").then((r) => r.json()).catch(() => ({ categories: [], tags: [] }));
 const FILTERS = [...EXTRA, ...LISTS.tags], FIRST = ["loved", "new"], AFTER = ["quick", "bare"];
 /** English and Chinese together. A text node, so kit.js does not add its own Chinese a second time. */
-const two = (en, zh) => [document.createTextNode(en), zh && plain("span.zh", { lang: "zh-Hans" }, zh)];
+export const two = (en, zh) => [document.createTextNode(en), zh && plain("span.zh", { lang: "zh-Hans" }, zh)];
 const button = (cls, on, onClick, ...kids) => h(`button.${cls}`, { type: "button", "aria-pressed": on == null ? null : String(on), onClick }, ...kids);
 
 /** The small line under each game: how long, how many people, what it needs, and whether it was played or loved. */
@@ -24,10 +24,13 @@ function facts(g, s) {
 /**
  * Search box, moods, category shelves and results. Replaces gameFinder in kit.js.
  * find: an object the page keeps, so the search survives a redraw. row(game): draws one button. keep(game): false hides it.
+ * more.top: anything to show first, above the categories.
  * more.s: the party's state. more.open(id): opens a game from "You might like". more.mine: suggest from this guest's own hearts.
  */
 export function gameFinder(find, row, keep, more = {}) {
-  find.on ??= [];
+  // A search remembered from before may name a category or filter that is gone.
+  find.on = (find.on ?? []).filter((id) => FILTERS.some((f) => f.id === id));
+  if (find.cat && !LISTS.categories.some((c) => c.id === find.cat) && find.cat !== "other") find.cat = "";
   const { s, open, mine } = more, chips = h("div.chips.moods"), body = h("div.finder"), kinds = h("div.kinds");
   const input = h("input.field", { type: "search", id: "gq", enterKeyHint: "search", "aria-label": "Search games", placeholder: `Search ${data.games.size} games`, value: find.q ?? "", onInput: (e) => { find.q = e.target.value; fill(); } });
   const scroller = () => body.closest(".main") ?? body.closest("#panel");
@@ -55,11 +58,12 @@ export function gameFinder(find, row, keep, more = {}) {
     if (home) {
       const like = open && (mine ? forYou(s, keep) : s?.suggest ?? []);
       return void body.replaceChildren(...[
+        more.top,
         like?.length > 0 && likeStrip(like, open),
         h("h3", {}, two("What kind of game?", "想玩哪一类？")),
         h("div.shelves", {}, groups.map((c) => button("shelf", null, () => set({ cat: c.id }), h("span.gi", {}, c.icon), h("b", {}, two(c.en, c.zh)), h("em", {}, c.games.length)))),
         about.length > 0 && [h("h3", {}, two("Or pick a theme", "或选一个主题")), h("div.wrap", {}, about.map(chip))],
-        btn(two(`See all ${side.length} games`, "全部游戏"), "sm plain", () => set({ all: true }))].flat().filter(Boolean));
+        btn(two(`See all ${side.length} games`, "全部游戏"), "sm plain", () => set({ all: true }))].flat(3).filter(Boolean));
     }
     const found = typed ? search(passing, typed, LISTS) : pool, shelf = !typed && find.cat && LISTS.categories.find((c) => c.id === find.cat);
     if (find.on.includes("loved")) found.sort((a, b) => (s?.loves?.[b.id]?.length ?? 0) - (s?.loves?.[a.id]?.length ?? 0));

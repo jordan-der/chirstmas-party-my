@@ -5,6 +5,8 @@ import { createCast } from "./cast.js";
 import * as TV from "./screens.js";
 import { h, data, loadData, connect, toast } from "./common.js";
 import { hostPanel } from "./host.js";
+import { btn, icon, h as say } from "./kit.js";
+import { keepPlace } from "./place.js";
 import { sound, wakeSound } from "./sound.js";
 import { parties, useParty, newParty, forget, askForParty } from "./party.js";
 
@@ -19,33 +21,45 @@ function character(id, mood) {
   return art.get(k);
 }
 
+const practice = new URLSearchParams(location.search).has("practice");
 let s, send, room, update = () => {}, known = 0, lastStep = -1, lastTick = 0, paused = false;
 const categories = await fetch("/shelves.json").then((r) => r.json()).then((d) => d.categories ?? d).catch(() => []);
 TV.mount(root, { games: [...data.games.values()], categories, character, emote, onAction });
 const cast = createCast(root); // guests' emotes, snowballs and cheers
 
+// The settings menu: closed with its own button, Esc, H, or a click anywhere on the TV picture.
+const panelBody = h("div"), menu = (open) => { panel.hidden = !open; if (!open) document.activeElement?.blur(); };
+const fullScreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())?.catch(() => {});
+panel.append(say("header.top", {}, say("h2", {}, "Host controls"), btn([icon("x"), "Close"], "sm", () => menu(false))), h("div.main", {}, panelBody));
+root.addEventListener("click", (e) => { if (!panel.hidden && e.target.closest("[data-act]")?.dataset.act !== "panel") menu(false); });
+
+// After a refresh: the same party, menu, search and game.
+const place = keepPlace(practice ? "tv-practice" : "tv", () => s && { code: room.code, menu: !panel.hidden, host: update.place(), tv: TV.place() });
+
 function onAction(name, value) {
   const cmd = (c, more = {}) => send({ t: "host", cmd: c, ...more });
-  if (name === "panel") panel.hidden = !panel.hidden;
+  if (name === "panel") menu(panel.hidden);
   else if (name === "start") cmd("start", { game: value });
   else if (name === "judge") cmd("judge", { v: value });
+  else if (name === "lineAdd" || name === "lineOut") cmd(name, { game: value });
   else if (name === "custom") cmd("custom", value);
   else if (name === "duelStart") cmd("duelStart", { id: value });
-  else cmd(name); // next, pause, stop, hide, ballot, board, duelBoard, undo, lobby, awards
+  else cmd(name); // next, lineNext, lineBoard, pause, stop, hide, ballot, board, duelBoard, undo, lobby, awards
 }
 
 addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !panel.hidden) return menu(false);
   if (!s || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (TV.key(e.key)) return e.preventDefault();
   const k = e.key.toLowerCase();
-  if (k === "h") panel.hidden = !panel.hidden;
+  if (k === "h") menu(panel.hidden);
   else if (k === "g" && !s.running) TV.pickGame(true), TV.draw();
   else if (k === "p" && s.running) onAction("pause");
   else if (k === "n" && s.running) onAction("next");
-  else if (k === "f") document.documentElement.requestFullscreen?.().catch(() => {});
+  else if (k === "f") fullScreen();
 });
 
-function begin(party) {
+function begin(party, was) {
   const q = qrcode(0, "M"); q.addData(`${(window.PARTY_ADDRESS ?? location.origin)}/${party.code}`); q.make();
   room = { code: party.code, host: (window.PARTY_ADDRESS ?? location.origin).split("//")[1], qr: q.createSvgTag({ scalable: true, margin: 0 }) };
   wakeSound(); sound.start();
@@ -54,7 +68,13 @@ function begin(party) {
   awake(); document.addEventListener("visibilitychange", () => document.hidden || awake());
   document.querySelector(".begin")?.remove();
   send = connect(party.code, () => ({ t: "tv", key: party.key }), onMessage, (ok) => { if (!ok) toast("Reconnecting… 重新连接中"); });
-  update = hostPanel(panel, (m) => send(m));
+  update = hostPanel(panelBody, (m) => send(m), { was: was?.host, tv: { code: party.code, full: fullScreen, leave: () => { s = null; place.forget(); location.reload(); } } });
+  TV.restore(was?.tv);
+  if (was?.menu) menu(true);
+  if (was) { // the browser allows sound and full screen only after a click or a key
+    addEventListener("pointerdown", wakeSound, { once: true }); addEventListener("keydown", wakeSound, { once: true });
+    if (!practice) toast("Press F for full screen 按 F 全屏");
+  }
 }
 
 // The first screen: carry on with tonight's party, start a new one, or fetch a party from another laptop.
@@ -80,7 +100,9 @@ function welcome() {
     h("details", {}, h("summary", {}, "Bring a party back on this laptop 从别的电脑找回派对"), h("form", { onSubmit: fetchBack }, code, h("button.xm-btn", { type: "submit" }, "Bring it back 找回"))), note));
 }
 // The practice page shows this page inside a frame, with a party of its own.
-if (new URLSearchParams(location.search).has("practice")) begin(JSON.parse(localStorage.getItem("practice")));
+const before = practice ? JSON.parse(localStorage.getItem("practice")) : parties().find((p) => p.code === place.was?.code);
+if (practice) begin(before, place.was?.code === before.code ? place.was : null);
+else if (before) begin(useParty(before), place.was);
 else welcome();
 
 function onMessage(m) {
@@ -91,6 +113,7 @@ function onMessage(m) {
     const def = data.games.get(m.game?.id);
     const fresh = m.step !== lastStep;
     if (m.tv?.art === undefined && m.step === s?.step && s.tv?.art) m.tv.art = s.tv.art; // drawings come once a step
+    if (s && m.running && !s.running) menu(false); // the game needs the whole screen
     s = { ...m, at: Date.now(), room, options: def?.options ?? {} };
     if (fresh && m.step) {
       if (["result", "duelround", "duelresult"].includes(m.screen)) sound.win();
@@ -105,7 +128,8 @@ function onMessage(m) {
     return cast.update(s);
   }
   if (m.t === "toast") return toast(m.text);
-  if (m.t === "denied") { forget(room.code); return location.reload(); }
+  if (m.t === "asked") { sound.tick(); return TV.asked(m); }
+  if (m.t === "denied") { s = null; forget(room.code); place.forget(); return location.reload(); }
   if (!s?.tv) return;
   if (m.t === "pong") return TV.pong(m);
   if (m.t === "stroke") s.tv.strokes?.push(m.stroke);

@@ -3,6 +3,7 @@ import CHARACTER_IDS from "../data/character-ids.json";
 import { TYPES } from "./types.js";
 import { shuffle, clean } from "./util.js";
 import * as Score from "./scoring.js";
+import * as Line from "./lineup.js";
 import { suggestions } from "../public/suggest.js";
 
 const PLAYABLE = games.filter((g) => TYPES[g.type]);
@@ -125,7 +126,7 @@ export class Room {
     if (m.t === "in") return this.signup(c.pid, m.on !== false);
     if (m.t === "pick") return this.pickVote(c.pid, m.id);
     if (m.t === "emote" || m.t === "cheer") return this.emote(c.pid, m);
-    if (m.t === "wish") return this.wish(c.pid, m.id);
+    if (m.t === "ask") return this.ask(c.pid, m);
     if (m.t === "love") return this.love(c.pid, m.id, m.on !== false);
     if (m.t === "challenge") return this.challenge(c.pid, m);
     if (m.t === "answer") return this.answerChallenge(c.pid, m);
@@ -183,14 +184,23 @@ export class Room {
     this.toTV({ t: m.t, pid, v: m.v, to: typeof m.to === "string" && Object.hasOwn(this.s.players, m.to) ? m.to : undefined });
   }
 
-  /** A guest asks for a game, or takes it back. The host sees the hearts. */
-  wish(pid, id) {
-    if (!PLAYABLE.some((g) => g.id === id)) return;
-    const all = (this.s.wishes ??= {}), w = (all[id] ??= []), i = w.indexOf(pid);
-    if (i < 0) w.push(pid); else w.splice(i, 1);
-    if (!w.length) delete all[id];
+  /** A guest asks for a game, joins someone else's request, or takes theirs back. */
+  ask(pid, m) {
+    const g = this.catalog().find((x) => x.id === m.id);
+    if (m.on === false) Line.leave(this.s, pid, m.id);
+    else if (!g || this.s.requests === false) return;
+    else {
+      const was = Line.lineup(this.s).find((e) => e.id === g.id)?.by.includes(pid), done = Line.ask(this.s, pid, g.id, !!m.swap, (id) => this.waiting().some((e) => e.id === id));
+      if (done === "full") return this.toPlayer(pid, { t: "toast", text: "你已经有一个游戏在排队 You already have a game waiting" });
+      if (!was) this.toTV({ t: "asked", pid, id: g.id });
+    }
     this.save();
     this.syncSoon();
+  }
+  /** What is waiting, without the game on now and games the host has hidden. */
+  waiting() {
+    const ok = new Set(this.catalog().map((g) => g.id));
+    return Line.lineup(this.s).filter((e) => e.id !== this.run?.def?.id && ok.has(e.id));
   }
 
   /** A heart for a game that was played tonight, from anyone, also those who only watched. */
@@ -205,7 +215,7 @@ export class Room {
 
   /** Games like the loved ones, once a few others have been played in between. In a crowd one heart is not enough. */
   suggest() {
-    const { loves = {}, played, queue = [], custom, family } = this.s, crowd = Object.keys(this.s.players).length;
+    const { loves = {}, played, custom, family } = this.s, queue = Line.lineup(this.s).map((e) => e.id), crowd = Object.keys(this.s.players).length;
     const key = JSON.stringify([loves, played.length, queue, family, crowd, Object.keys(custom).filter((id) => custom[id].off)]);
     if (this.suggested?.key !== key) this.suggested = { key, list: suggestions({ all: CATALOG, pool: this.catalog().filter((g) => !g.duel && !queue.includes(g.id) && g.minPlayers <= crowd), played, loves, enough: crowd > 3 ? 2 : 1 }) };
     return this.suggested.list;
@@ -223,13 +233,13 @@ export class Room {
       case "hide": if (this.live) { this.live.hidden = !this.live.hidden; this.sync(); } return;
       case "stop": return this.stopGame();
       case "more": { const l = this.live; if (l?.deadline && l.arm) { l.deadline += 15000; l.seconds += 15; if (!l.pausedAt) l.arm(); this.sync(); } return; }
-      case "queue": case "queueUp": {
-        const q = (this.s.queue ??= []), i = q.indexOf(m.game);
-        if (m.cmd === "queueUp") { if (i > 0) [q[i - 1], q[i]] = [q[i], q[i - 1]]; }
-        else if (i >= 0) q.splice(i, 1);
-        else if (PLAYABLE.some((g) => g.id === m.game && !g.duel)) q.push(m.game);
-        break;
-      }
+      case "lineAdd": case "lineTop": if (this.catalog().some((g) => g.id === m.game)) (m.cmd === "lineAdd" ? Line.add : Line.first)(this.s, m.game); break;
+      case "lineOut": Line.remove(this.s, m.game); break;
+      case "lineMove": Line.move(this.s, m.game, Number(m.by) || 0, this.run?.def?.id); break;
+      case "lineClear": this.s.lineup = Line.lineup(this.s).filter((e) => e.id === this.run?.def?.id); break;
+      case "lineNext": { const e = this.waiting()[0]; return e && this.startGame(e.id); }
+      case "lineBoard": if (!this.run) this.show({ screen: "lineup" }); break;
+      case "requests": this.s.requests = this.s.requests === false; break;
       case "tvAnswer":
         for (const [ws, c] of this.sockets) if (c.asking) { this.mark(ws, { asking: false }); this.send(ws, m.yes ? { t: "tvKey", key: this.s.tvKey } : { t: "denied" }); }
         return this.sync();
@@ -303,6 +313,7 @@ export class Room {
     delete this.s.players[pid];
     for (const [id, who] of Object.entries(this.s.loves ?? {})) if (who.includes(pid)) { const rest = who.filter((x) => x !== pid); if (rest.length) this.s.loves[id] = rest; else delete this.s.loves[id]; }
     this.run?.players.delete(pid);
+    Line.forget(this.s, pid);
     for (const [ws, c] of this.sockets) if (c.pid === pid) this.mark(ws, { pid: undefined });
     if (this.s.hostId === pid) this.s.hostId = Object.values(this.s.players).find((q) => !q.noPhone && this.online(q.id))?.id ?? null;
     this.live?.check?.();
@@ -332,7 +343,7 @@ export class Room {
   async startBallot() {
     if (this.run) return;
     const recent = new Set(this.s.played.slice(-10));
-    const pool = this.catalog();
+    const lined = new Set(this.waiting().map((e) => e.id)), pool = this.catalog().filter((g) => !lined.has(g.id)); // those are coming up anyway
     const fresh = pool.filter((g) => !recent.has(g.id));
     const idea = this.suggest()[0], liked = idea && pool.find((g) => g.id === idea.id);
     const others = shuffle((fresh.length >= 3 ? fresh : pool).filter((g) => g !== liked)).slice(0, liked ? 2 : 3);
@@ -397,11 +408,11 @@ export class Room {
     const base = this.catalog().find((g) => g.id === id) && PLAYABLE.find((g) => g.id === id);
     if (!base) return;
     const def = this.customised(base);
-    this.s.queue = (this.s.queue ?? []).filter((x) => x !== id);
-    if (this.s.wishes) delete this.s.wishes[id];
+    const asked = [...(Line.lineup(this.s).find((e) => e.id === id)?.by ?? [])];
     return this.guard(async (run) => {
       const info = card(def);
       run.def = def;
+      run.asked = asked;
       for (let tries = 1; ; tries++) {
         await this.step({ screen: "signup", game: info }, 25);
         if (run.players.size >= info.minPlayers) break;
@@ -409,6 +420,8 @@ export class Room {
         this.toTV({ t: "toast", text: `至少要 ${info.minPlayers} 个人 Needs ${info.minPlayers} players` });
       }
       await this.step({ screen: "intro", game: info }, 15);
+      Line.remove(this.s, id); // stopped before this point, it keeps its place in the line
+      this.save();
 
       const g = new Game(this, run, def);
       await TYPES[def.type](g);
@@ -534,7 +547,7 @@ export class Room {
       t: "state", now, players, hostId: this.s.hostId, family: this.s.family, double: !!this.s.double, running: !!this.run,
       screen: l?.screen ?? "lobby", off: Object.keys(this.s.custom).filter((id) => this.s.custom[id].off), step: l?.step ?? 0, left: l?.deadline ? l.deadline - (l.pausedAt ?? now) : null, seconds: l?.seconds,
       paused: !!l?.pausedAt, game: l?.game ?? (this.run?.def && card(this.run.def)), playing: this.run ? [...this.run.players] : [],
-      choices: l?.choices, votes: l?.votes, rows: l?.rows, awards: l?.awards, cheers: this.s.emotes !== false, emotes: this.s.emotes !== false, wishes: this.s.wishes ?? {}, loves: this.s.loves ?? {}, played: this.s.played, last: this.s.played.at(-1) ?? null, suggest: this.suggest(), queue: this.s.queue ?? [], unit: l?.unit, wasDouble: l?.double,
+      choices: l?.choices, votes: l?.votes, rows: l?.rows, awards: l?.awards, cheers: this.s.emotes !== false, emotes: this.s.emotes !== false, lineup: this.waiting(), requests: this.s.requests !== false, asked: this.run?.asked?.filter((x) => this.s.players[x]) ?? [], loves: this.s.loves ?? {}, played: this.s.played, last: this.s.played.at(-1) ?? null, suggest: this.suggest(), unit: l?.unit, wasDouble: l?.double,
       won: l?.won, duel: this.run?.duel, rivals: Score.rivalries(this.s), duelGames: this.duelCatalog().map((g) => g.id),
       challenges: Score.openDuels(this.s, now).map((d) => ({ ...d, left: d.status === "asked" ? d.at + Score.ASK_MS - now : null })),
     };

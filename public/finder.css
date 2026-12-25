@@ -21,3 +21,15 @@
 .lovecard { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--snow); color: var(--ink); border: var(--line) solid var(--blush, var(--ink)); border-radius: 24px; padding: 12px 14px; } .lovecard b { font-weight: 600; font-size: 19px; line-height: 1.15; } .lovecard small { display: block; font-size: 15px; line-height: 1.25; } .lovecard small .zh { display: inline-block; margin-right: .35em; }
 .lovebtn { width: 76px; height: 76px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #ffe3e8; border: 3px solid var(--berry); } .lovebtn .ic { width: 42px; height: 42px; } .lovecard.on .ic, .lovebtn.beat .ic { fill: currentColor; } .lovebtn.beat .ic, .lovebtn:active .ic { transform: scale(1.25); transition: transform .15s; }
 .shelf, .likecard, .lovecard { background: var(--sheen, none), var(--snow); box-shadow: var(--cut, none); } .shelves, .likes { gap: 16px; }
+
+/* The line-up */
+.row.split { padding: 0 12px 0 0; } .row.split > button:first-child { flex: 1; min-width: 0; min-height: 64px; padding: 7px 0 7px 14px; display: flex; align-items: center; gap: 11px; text-align: left; } .row.split .t { flex: 1; line-height: 1.22; }
+.ib.on { background: var(--berry); color: #fff; }
+.lfaces { display: flex; margin-top: 3px; } .lfaces .pic { width: 30px; height: 30px; margin-right: -5px; }
+.lineup .pos { flex: none; } .lineup small .zh { display: block; }
+.entry { border-bottom: 2px solid var(--ice); } .entry:last-child { border-bottom: 0; } .entry .row { border-bottom: 0; }
+.moves { display: flex; align-items: center; justify-content: flex-end; gap: 9px; padding: 2px 12px 14px; } .moves .btn { font-size: 15px; padding-inline: 9px; white-space: nowrap; } .moves .btn:first-child { margin-right: auto; } .moves .btn .zh { display: block; margin: 0; }
+.note small { display: block; } .seg .count { display: inline-grid; place-items: center; min-width: 21px; height: 21px; padding: 0 5px; margin-left: 3px; border-radius: 99px; background: var(--gold); color: var(--ink); font-size: 14px; line-height: 1; }
+.host .seg button { position: relative; padding-inline: 2px; font-size: 15px; } .seg .count { position: absolute; top: -7px; right: -2px; }
+.row small.asked, .note small.asked { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-weight: 600; } .asked .ic { width: 17px; height: 17px; color: var(--berry); } .note .asked { justify-content: center; } .note.good .asked .ic { color: inherit; }
+.note.long .zh { display: block; white-space: normal; margin: 4px 0 0; }

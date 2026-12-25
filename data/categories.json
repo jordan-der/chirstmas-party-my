@@ -24,6 +24,14 @@
   "blurbZh": "表情、成语、谜语和藏起来的字"
  },
  {
+  "id": "memory",
+  "name": "Eyes, Memory and Timing",
+  "nameZh": "眼力记性手感",
+  "icon": "👁️",
+  "blurb": "Spot it, remember it, or stop at the right second",
+  "blurbZh": "看清楚、记得住、停得准"
+ },
+ {
   "id": "draw",
   "name": "Drawing",
   "nameZh": "画画",
@@ -33,11 +41,11 @@
  },
  {
   "id": "act",
-  "name": "Act It Out",
-  "nameZh": "表演模仿",
+  "name": "Act, Pose and Talk",
+  "nameZh": "表演摆姿势",
   "icon": "🎭",
-  "blurb": "Perform, copy and guess",
-  "blurbZh": "演出来，学出来，猜出来"
+  "blurb": "Your phone gives the secret, everyone votes or guesses on theirs",
+  "blurbZh": "手机给秘密，大家用手机猜或投票"
  },
  {
   "id": "laugh",
@@ -68,24 +76,8 @@
   "name": "Music and KTV",
   "nameZh": "音乐与KTV",
   "icon": "🎤",
-  "blurb": "Sing, hum and dance",
-  "blurbZh": "唱歌、哼歌、跳舞"
- },
- {
-  "id": "move",
-  "name": "Get Up and Move",
-  "nameZh": "动起来",
-  "icon": "🏃",
-  "blurb": "Races and games on your feet",
-  "blurbZh": "站起来比赛"
- },
- {
-  "id": "skill",
-  "name": "Steady Hands",
-  "nameZh": "巧手挑战",
-  "icon": "🥢",
-  "blurb": "Balance, throw, stack and wrap",
-  "blurbZh": "平衡、投掷、叠高、包装"
+  "blurb": "Name the song, or sing for votes",
+  "blurbZh": "猜歌名，或唱歌拉票"
  },
  {
   "id": "luck",
@@ -94,13 +86,5 @@
   "icon": "🍀",
   "blurb": "Trust your luck, or play a classic table game",
   "blurbZh": "靠运气，或玩经典棋牌"
- },
- {
-  "id": "talk",
-  "name": "Talking Games",
-  "nameZh": "动口不动手",
-  "icon": "💬",
-  "blurb": "Quick words, chains and stories",
-  "blurbZh": "快嘴、接龙、讲故事"
  }
 ]

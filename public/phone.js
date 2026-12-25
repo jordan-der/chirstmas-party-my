@@ -1,7 +1,9 @@
 import { data, connect, snow, paintStroke, clearCanvas, inks } from "./common.js";
 import { hostPanel } from "./host.js";
+import { keepPlace } from "./place.js";
 import { stackPad, dodgePad } from "./pads.js";
-import { gameFinder, loveCard } from "./finder.js";
+import { gameFinder, loveCard, two } from "./finder.js";
+import { lineList, askBox, hand, waiting, names, myPlace } from "./lineup.js";
 import { h, lines, face, toast, gameName, gameTag, gameRules, icon, shape, pic, btn, ib, nth, num, charName, CHARACTERS, medal, medals, EMOTES, playEmote, feel, between, faceOff, matchSetup } from "./kit.js";
 
 const code = location.pathname.slice(1).toUpperCase();
@@ -11,12 +13,15 @@ const store = { get: (k) => { try { return localStorage.getItem(as + k); } catch
 let secret = store.get("secret");
 if (!secret) store.set("secret", secret = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""));
 
-let s, tab = location.hash === "#host" ? "host" : "play", drawn = "", cleanup = () => {}, motion = false;
-let picking = false, reading = null, answered = "", lastStep = 0;
-let aiming = false, looking = null, asking = null, finding = false, boardOf = "group"; // the person on screen, a challenge being set up, choosing who to challenge
-const draft = { name: store.get("name") ?? "", char: null }, find = {}, findChar = { q: "", group: "" };
+// After a refresh: the same tab, search and game.
+const place = keepPlace(`phone/${as}${code}`, () => s && { tab, picking, reading, looking, asking, finding, boardOf, lastStep, draft, find: { ...find, y: undefined }, findChar, host: updateHost.place(), y: app.querySelector(".main")?.scrollTop }), was = place.was ?? {};
+let s, tab = was.tab ?? (location.hash === "#host" ? "host" : "play"), drawn = "", cleanup = () => {}, motion = false;
+let picking = !!was.picking, reading = was.reading ?? null, answered = "", lastStep = was.lastStep ?? 0;
+let aiming = false, looking = was.looking ?? null, asking = was.asking ?? null, finding = !!was.finding, boardOf = was.boardOf ?? "group"; // the person on screen, a challenge being set up, choosing who to challenge
+const draft = { name: store.get("name") ?? "", char: null, ...was.draft }, find = { ...was.find }, findChar = { q: "", group: "", ...was.findChar };
 // Phones draw characters from characters.js, so they skip the 1 MB characters.json.
 for (const g of await fetch("/catalog.json").then((r) => r.json())) data.games.set(g.id, g);
+if (!data.games.has(reading)) reading = null; // the game open before a refresh may be gone
 
 const bigText = (on) => { store.set("big", on ? "1" : ""); document.body.classList.toggle("bigger", on); };
 bigText(!!store.get("big"));
@@ -37,7 +42,7 @@ const home1 = () => { looking = asking = reading = null; finding = aiming = fals
 const redraw = () => { drawn = ""; draw(); };
 
 const hostRoot = h("div");
-const updateHost = hostPanel(hostRoot, send);
+const updateHost = hostPanel(hostRoot, send, { was: was.host });
 
 let autoJoined = !as;
 function onMessage(m) {
@@ -93,6 +98,7 @@ function emotes() {
 function draw() {
   if (!s) return;
   updateHost(s);
+  if (tab === "host" && s.me && !s.host) tab = "play"; // the controls were given to someone else
   const p = me(), playing = s.playing.includes(s.me), voting = s.screen === "play" && !playing && s.ui && s.ui.ui !== "look"; // watchers can vote in a match
   const busy = p && (["signup", "ballot", "awards", "versus", "duelround", "duelresult"].includes(s.screen) || voting || (playing && ["intro", "play", "result"].includes(s.screen)));
   const full = p && s.screen === "play" && (playing || voting) && tab !== "host"; // no tab bar while playing, so thumbs can't slip
@@ -101,7 +107,7 @@ function draw() {
   const showing = !p ? "join" : picking ? "picker" : asked ? "invited" : asking ? "setup" : looking ? "person" : finding ? "rivals" : tab !== "play" ? tab : busy ? "stage" : "home";
   const key = JSON.stringify([showing, picking, reading, looking, boardOf, asked?.id, asking && [asking.to, s.duelGames], ["home", "person"].includes(showing) && [s.challenges.map((c) => [c.id, c.status]), s.duel && s.playing], s.host, s.screen, full, showing === "host" ? 0 : [s.step, s.paused],
     ["stage"].includes(showing) ? [s.ui && { ...s.ui, strokes: 0 }, playing, s.votes, s.screen === "signup" && s.playing] : 0,
-    ["board", "me", "home", "join", "picker", "person", "rivals"].includes(showing) ? [s.players.map(({ online, ...x }) => x), s.history?.length] : 0, showing === "games" ? [s.off, s.wishes] : 0, ["games", "home", "stage"].includes(showing) ? [s.loves, s.last, s.played] : 0]);
+    ["board", "me", "home", "join", "picker", "person", "rivals"].includes(showing) ? [s.players.map(({ online, ...x }) => x), s.history?.length] : 0, showing === "games" ? s.off : 0, ["games", "home", "stage"].includes(showing) ? [s.lineup, s.requests, s.asked] : 0, ["games", "home", "stage"].includes(showing) ? [s.loves, s.last, s.played] : 0]);
   if (showing === "host") document.getElementById("here")?.replaceChildren(...lines(`${s.players.length} here`));
   if (key === drawn) return;
   const old = app.querySelector(".main"), same = app.dataset.view === showing, y = same ? old?.scrollTop : 0;
@@ -114,8 +120,19 @@ function draw() {
   document.querySelectorAll("body > div[aria-hidden]").forEach((x) => x.remove()); // stars and confetti left over from the last screen
   app.replaceChildren(...[view, tabs].flat().filter(Boolean));
   const main = app.querySelector(".main"); if (main && y) main.scrollTop = y;
+  if (main && !old && was.y && tab !== "host") requestAnimationFrame(() => { main.scrollTop = was.y; });
+  if (p && deep() && !history.state?.deep) history.pushState({ deep: true }, "");
   if (focus) { const f = document.getElementById(focus); if (f) { f.focus(); f.value = value; } }
 }
+
+/** The phone's own back button goes one step up, instead of leaving the party. */
+const deep = () => picking || asking || looking || finding || reading || tab !== "play";
+addEventListener("popstate", () => {
+  if (!s || !deep()) return;
+  if (picking) { picking = false; findChar.chosen = null; } else if (asking) asking = null; else if (looking) looking = null; else if (finding) finding = false; else if (reading) reading = null;
+  else if (tab !== "host" || !updateHost.back()) tab = "play";
+  redraw();
+});
 
 // ---------- joining and characters ----------
 
@@ -158,12 +175,15 @@ const wins = () => h("span.pill", {}, medal(1), String(me().first));
 const status = (c) => { const other = player(isMe(c.from) ? c.to : c.from); return c.status === "ready" ? `${other?.name} said yes! ${hostName()} will start it.` : `Waiting for ${other?.name} to answer`; };
 /** The heart for the game that just ended, while its result or the leaderboard is up. */
 const love = () => ["result", "duelresult", "board", "duelboard"].includes(s.screen) && loveCard(s, send);
+const openGame = (id) => { tab = "games"; home1(); reading = id; redraw(); };
 function home() {
   const p = me(), on = s.running && s.game, mine = s.challenges.filter((c) => (isMe(c.from) || (isMe(c.to) && c.status === "ready")));
   const [mood, title, text] = s.paused ? ["sleep", "Paused", "Back in a moment"] : inDuel() ? ["happy", `${player(s.duel.a)?.name} vs ${player(s.duel.b)?.name}`, "Watch the TV and cheer for your favourite."] : on ? ["sleep", "You're watching this one", "Join in when the next game comes up."] : ["idle", "You're in the party!", `${hostName()} is choosing the next game. Watch the TV.`];
   return [top(on ? gameName(s.game) : `Hi, ${p.name}`, wins()), h("div.main.flush", {}, hero(p.char, mood, title, text, love(), on && emotes(),
     mine.map((c) => h("div.note", { class: c.status === "ready" ? "good" : "" }, icon("duel"), h("span", {}, status(c)), isMe(c.from) && btn("Cancel", "sm plain", () => send({ t: "answer", id: c.id, yes: false })))),
-    !outgoing() && s.players.length > 1 && btn([icon("duel"), "Challenge someone"], "", () => { finding = true; redraw(); }), !on && emotes()))];
+    !on && waiting(s).length > 0 && h("div.sub", {}, h("h3", {}, two("Coming up", "接下来")), lineList(s, send, openGame, 4), myPlace(s, 4)),
+    !on && s.requests !== false && btn([icon("hand"), h("span", {}, two("Ask for a game", "点游戏"))], "", () => { tab = "games"; home1(); redraw(); }),
+    !outgoing() && s.players.length > 1 && btn([icon("duel"), "Challenge someone"], "plain", () => { finding = true; redraw(); }), !on && emotes()))];
 }
 const moved = (p) => p.was && p.rank && p.was !== p.rank && h("span", { class: p.rank < p.was ? "up" : "down", "aria-label": p.rank < p.was ? "Moved up" : "Moved down" }, p.rank < p.was ? "▲" : "▼");
 const look = (p) => () => { looking = p.id; redraw(); };
@@ -201,14 +221,13 @@ function invited() {
 }
 const places = (p) => h("div.stats", {}, [[1, p.first, "1st places"], [2, p.second, "2nd places"], [3, p.third, "3rd places"]].map(([k, n, l]) => h("div", {}, medal(k), h("b", {}, String(n)), l)));
 function games() {
-  const want = (id) => s.wishes?.[id] ?? [];
   if (reading) {
-    const g = data.games.get(reading), on = want(g.id).includes(s.me);
+    const g = data.games.get(reading);
     return [h("header.top", {}, ib("back", "Back to games", () => { reading = null; redraw(); }), h("h2", {}, gameName(g))), h("div.main", {}, h("div.gi.big", {}, g.icon), h("p.centre.strong", {}, gameTag(g)),
       h("div.card", {}, h("h3", {}, "How to play"), gameRules(g), h("p", {}, g.duel ? "For two players" : `${g.minPlayers} or more players. No limit.`)), loveCard(s, send, g.id),
-      g.duel ? btn([icon("duel"), "Challenge someone"], "", () => { reading = null; finding = true; redraw(); }) : s.wishes && [btn([icon("hand"), on ? "You asked for this" : "I want to play this"], on ? "" : "berry", () => { buzz(20); send({ t: "wish", id: g.id }); }), h("p.centre", {}, want(g.id).length ? `${want(g.id).length} asked for it. ` : "", `${hostName()} picks what's next.`)])];
+      g.duel ? btn([icon("duel"), "Challenge someone"], "", () => { reading = null; finding = true; redraw(); }) : askBox(s, send, g))];
   }
-  return [top("Games"), h("div.main", {}, gameFinder(find, (g) => h("button.row", { type: "button", onClick: () => { reading = g.id; redraw(); } }, h("span.gi", {}, g.icon), h("span.t", {}, h("b", {}, gameName(g)), h("small", {}, gameTag(g))), want(g.id).length > 0 && h("span.pill", {}, icon("hand"), want(g.id).length)), (g) => !s.off.includes(g.id) && !(s.family && g.tags.includes("adults")), { s, mine: true, open: (id) => { reading = id; redraw(); } }))];
+  return [top("Games"), h("div.main", {}, gameFinder(find, (g) => h("div.row.split", {}, h("button", { type: "button", onClick: () => { reading = g.id; redraw(); } }, h("span.gi", {}, g.icon), h("span.t", {}, h("b", {}, gameName(g)), h("small", {}, gameTag(g)))), hand(s, send, g, openGame)), (g) => !s.off.includes(g.id) && !(s.family && g.tags.includes("adults")), { s, mine: true, open: openGame, top: waiting(s).length > 0 && [h("h3", {}, two(`Coming up (${waiting(s).length})`, "接下来")), lineList(s, send, openGame)] }))];
 }
 function profile() {
   const p = me();
@@ -234,7 +253,7 @@ function stage() {
   if (s.screen === "signup") {
     const on = s.playing.includes(s.me), people = s.playing.map((id) => s.players.find((x) => x.id === id)).filter(Boolean);
     return [top("Next game", clock()), h("div.main", {}, h("div.grow.centre", { style: { display: "grid", "align-content": "center", gap: "10px" } }, h("div.gi.big", {}, s.game.icon), h("h1", {}, gameName(s.game)), h("p", { style: { "font-size": "19px" } }, gameTag(s.game)),
-      h("div.faces", {}, people.map((x) => pic(x.char, "happy", isMe(x.id) ? "star" : ""))), h("p.strong", {}, people.length ? `${people.length} playing so far` : "Be the first one in")),
+      h("div.faces", {}, people.map((x) => pic(x.char, "happy", isMe(x.id) ? "star" : ""))), h("p.strong", {}, people.length ? `${people.length} playing so far` : "Be the first one in"), s.asked?.length > 0 && h("p", {}, two("Asked for by 点的人: ", ""), document.createTextNode(names(s, s.asked)))),
       on ? [h("div.note.good", {}, icon("check"), h("span", {}, "You're in! Watch the TV.")), emotes(), btn("Sit this one out", "plain", () => send({ t: "in", on: false }))]
         : btn("I'm in!", "berry capped", async () => { buzz(30); if (data.games.get(s.game.id)?.options?.gesture === "shake") await askMotion(); send({ t: "in", on: true }); }))];
   }

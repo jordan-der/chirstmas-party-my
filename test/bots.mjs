@@ -49,7 +49,7 @@ await sleep(1500);
 expect(state.players.length === N, `expected ${N} players, saw ${state.players.length}`);
 expect(new Set(state.players.map((p) => p.char)).size === N, "characters repeat");
 
-const list = process.argv.length > 2 ? process.argv.slice(2) : [...new Map(games.map((g) => [g.type, g.id])).values()].filter((id) => games.find((g) => g.id === id).type !== "new");
+const list = process.argv.length > 2 ? process.argv.slice(2) : [...new Map(games.filter((g) => !g.duel).map((g) => [g.type, g.id])).values()].filter((id) => games.find((g) => g.id === id).type !== "new");
 for (const id of list) {
   game = games.find((g) => g.id === id);
   const before = Object.fromEntries(state.players.map((p) => [p.id, p.score]));

@@ -20,7 +20,7 @@ export const fits = (g, chosen, s) => chosen.every((id) => { const x = EXTRA.fin
 
 /** Everyday words people may type, and the category or tag they mean. */
 const ALSO = { race: "fast reaction speed tap 快 反应", quiz: "question trivia 问题 常识", words: "puzzle guess riddle emoji 猜 谜语 成语", draw: "paint picture doodle 画", act: "charades mime 演", laugh: "joke write caption 笑", bluff: "undercover spy lie imposter werewolf 卧底 狼人", together: "vote friends 投票",
-  music: "song sing karaoke dance ktv 歌 唱 跳舞", move: "run race physical exercise 跑 运动", skill: "hands balance throw chopsticks 手", luck: "lucky 赌", talk: "speak story tongue 讲 说", food: "eat makan drink 吃 喝", money: "angpow hongbao duit 钱", gifts: "present 礼物", teams: "group team 组 队", easy: "simple grandma auntie uncle 简单 老人", crazy: "wild mad 疯", competitive: "compete win 比赛", calm: "relax rest 休息", local: "malaysia malaysian 马来西亚" };
+  music: "song sing karaoke dance ktv 歌 唱 跳舞", memory: "remember eyes spot look stop time 记忆 眼睛 时间", posing: "pose photo camera face selfie 摆姿势 拍照 表情", luck: "lucky 赌", talking: "speak story 讲 说", food: "eat makan drink 吃 喝", money: "angpow hongbao duit 钱", gifts: "present 礼物", easy: "simple grandma auntie uncle 简单 老人", crazy: "wild mad 疯", competitive: "compete win 比赛", calm: "relax rest 休息", local: "malaysia malaysian 马来西亚" };
 const flat = (v) => String(v ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const cache = new WeakMap();
 function words(g, lists) {

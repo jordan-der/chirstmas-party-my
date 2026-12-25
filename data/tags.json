@@ -28,13 +28,6 @@
   "kind": "mood"
  },
  {
-  "id": "teams",
-  "name": "Team up",
-  "nameZh": "组队",
-  "icon": "🤝",
-  "kind": "mood"
- },
- {
   "id": "calm",
   "name": "Take a breather",
   "nameZh": "轻松休息",
@@ -105,10 +98,10 @@
   "kind": "about"
  },
  {
-  "id": "active",
-  "name": "Moving around",
-  "nameZh": "动来动去",
-  "icon": "🏃",
+  "id": "posing",
+  "name": "Acting and posing",
+  "nameZh": "表演和姿势",
+  "icon": "🕺",
   "kind": "how"
  },
  {
